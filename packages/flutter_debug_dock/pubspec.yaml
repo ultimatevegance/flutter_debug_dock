@@ -1,0 +1,47 @@
+name: flutter_debug_dock
+description: An in-app Flutter debug panel for inspecting HTTP requests, logs, frame timings, widget layout, colors and storage on your device.
+version: 0.1.0
+repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock
+issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
+
+topics:
+  - debugging
+  - inspector
+  - devtools
+  - network
+  - performance
+
+screenshots:
+  - description: Open Debug Dock over the running app to choose a tool.
+    path: screenshots/dock.png
+  - description: Compare status codes and response times for Dio requests.
+    path: screenshots/network.png
+  - description: Inspect a widget and its bounds on the current screen.
+    path: screenshots/inspector.png
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  cupertino_ui: ^1.1.0
+  flutter:
+    sdk: flutter
+  material_ui: ^1.7.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

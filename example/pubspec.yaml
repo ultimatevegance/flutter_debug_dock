@@ -1,0 +1,26 @@
+name: flutter_debug_dock_example
+description: Interactive playground showcasing flutter_debug_dock and flutter_debug_dock_dio.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  dio: ^5.4.0
+  flutter:
+    sdk: flutter
+  flutter_debug_dock: ^0.1.0
+  flutter_debug_dock_dio: ^0.1.0
+  material_ui: ^1.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
