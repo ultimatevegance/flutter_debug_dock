@@ -6,7 +6,7 @@ A checkout request failed. Open **Network**, select the request and expand **Res
 
 <img src="https://raw.githubusercontent.com/ultimatevegance/flutter_debug_dock/main/packages/flutter_debug_dock_dio/screenshots/response.png" width="300" alt="A failed checkout response in Debug Dock">
 
-[Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [中文介绍](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/README.zh-CN.md) · [Offline demo](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
+[Website](https://ultimatevegance.github.io/flutter_debug_dock/) · [Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [中文介绍](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/README.zh-CN.md) · [Offline demo](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
 
 ## Connect your existing Dio client
 

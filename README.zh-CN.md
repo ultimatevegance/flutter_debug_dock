@@ -1,6 +1,6 @@
 # Debug Dock
 
-[English](README.md) · **简体中文** · [主包](https://pub.dev/packages/flutter_debug_dock) · [Dio](https://pub.dev/packages/flutter_debug_dock_dio) · [Bloc 与 Cubit](https://pub.dev/packages/flutter_debug_dock_bloc) · [Riverpod](https://pub.dev/packages/flutter_debug_dock_riverpod) · [体验示例](example)
+[English](README.md) · **简体中文** · [官网](https://ultimatevegance.github.io/flutter_debug_dock/?lang=zh) · [主包](https://pub.dev/packages/flutter_debug_dock) · [Dio](https://pub.dev/packages/flutter_debug_dock_dio) · [Bloc 与 Cubit](https://pub.dev/packages/flutter_debug_dock_bloc) · [Riverpod](https://pub.dev/packages/flutter_debug_dock_riverpod) · [体验示例](example)
 
 **在 Flutter 应用里，直接查看刚才发生了什么。**
 

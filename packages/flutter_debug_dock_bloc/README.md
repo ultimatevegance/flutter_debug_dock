@@ -9,7 +9,7 @@ with its own instance number.
 
 <img src="https://raw.githubusercontent.com/ultimatevegance/flutter_debug_dock/main/packages/flutter_debug_dock_bloc/screenshots/checkout.png" width="300" alt="Two fields changed after PlaceOrder. The order failed with PAYMENT_GATEWAY_TIMEOUT.">
 
-[Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [Cubit example](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/packages/flutter_debug_dock_bloc/example/main.dart) · [Try the offline checkout](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
+[Website](https://ultimatevegance.github.io/flutter_debug_dock/) · [Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [Cubit example](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/packages/flutter_debug_dock_bloc/example/main.dart) · [Try the offline checkout](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
 
 ## Connect your existing app
 

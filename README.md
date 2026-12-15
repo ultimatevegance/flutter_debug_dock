@@ -1,6 +1,6 @@
 # Debug Dock
 
-**English** · [简体中文](README.zh-CN.md) · [pub.dev][core] ·
+**English** · [简体中文](README.zh-CN.md) · [Website][website] · [pub.dev][core] ·
 [Dio][dio] · [Bloc & Cubit][bloc] · [Riverpod][riverpod] · [Offline demo](example)
 
 **Inspect a Flutter app without leaving the screen you’re testing.**
@@ -188,6 +188,7 @@ account and endpoint.
 [Full example](example/lib/main.dart) · [Contributing](CONTRIBUTING.md) ·
 [MIT license](LICENSE)
 
+[website]: https://ultimatevegance.github.io/flutter_debug_dock/
 [core]: https://pub.dev/packages/flutter_debug_dock
 [dio]: https://pub.dev/packages/flutter_debug_dock_dio
 [bloc]: https://pub.dev/packages/flutter_debug_dock_bloc

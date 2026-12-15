@@ -8,7 +8,7 @@ the same. Tap **Changes only** to focus on the values that moved.
 
 <img src="https://raw.githubusercontent.com/ultimatevegance/flutter_debug_dock/main/packages/flutter_debug_dock_riverpod/screenshots/cart.png" width="300" alt="Riverpod cart update with a subtotal change and a nested delivery fee dropping to zero">
 
-[Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [Notifier example](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/packages/flutter_debug_dock_riverpod/example/main.dart) · [Try the offline cart](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
+[Website](https://ultimatevegance.github.io/flutter_debug_dock/) · [Debug Dock](https://pub.dev/packages/flutter_debug_dock) · [Notifier example](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/packages/flutter_debug_dock_riverpod/example/main.dart) · [Try the offline cart](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
 
 ## Connect your root scope
 

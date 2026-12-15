@@ -1,6 +1,7 @@
 name: flutter_debug_dock_bloc
 description: Inspect Bloc events, Cubit updates, state changes and errors inside Flutter Debug Dock without replacing your existing observers.
 version: 0.2.0
+homepage: https://ultimatevegance.github.io/flutter_debug_dock/
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_bloc
 issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
 

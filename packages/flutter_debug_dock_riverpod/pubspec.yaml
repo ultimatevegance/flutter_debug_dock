@@ -1,6 +1,7 @@
 name: flutter_debug_dock_riverpod
 description: Inspect Riverpod provider updates, failures and lifecycles in Flutter Debug Dock without keeping providers alive.
 version: 0.2.0
+homepage: https://ultimatevegance.github.io/flutter_debug_dock/
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_riverpod
 issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
 
