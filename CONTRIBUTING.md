@@ -37,6 +37,8 @@ Each package has its own [GitHub Actions workflow](https://github.com/ultimateve
 | --- | --- | --- |
 | `flutter_debug_dock` | `vX.Y.Z` | [Publish Debug Dock](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-core.yml) |
 | `flutter_debug_dock_dio` | `dio-vX.Y.Z` | [Publish Debug Dock for Dio](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-dio.yml) |
+| `flutter_debug_dock_bloc` | `bloc-vX.Y.Z` | [Publish Debug Dock for Bloc](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-bloc.yml) |
+| `flutter_debug_dock_riverpod` | `riverpod-vX.Y.Z` | [Publish Debug Dock for Riverpod](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-riverpod.yml) |
 
 1. Update the package’s `pubspec.yaml` version. Put a non-empty `## X.Y.Z` section first in its `CHANGELOG.md`. This section becomes the GitHub Release notes.
 2. Run `./tool/check.sh`. Review the example, screenshots and files included in the package using the applicable command below.
@@ -49,7 +51,7 @@ dart pub publish --dry-run -C packages/flutter_debug_dock_riverpod
 ```
 
 3. Merge the change into `main`. To rehearse, open the package workflow and select **Run workflow**. This runs both Flutter versions, validates the package and inspects the archive. Manual runs cannot upload to pub.dev or create a GitHub Release.
-4. To publish, tag the tested commit on `main` and push only that tag. Replace `X.Y.Z` with the actual version. Use `dio-vX.Y.Z` for the adapter.
+4. To publish, tag the tested commit on `main` and push only that tag. Replace `X.Y.Z` with the actual version. Use the matching prefix from the table for an adapter.
 
 ```sh
 git switch main
@@ -69,6 +71,13 @@ The [Dart publishing guide](https://dart.dev/tools/pub/automated-publishing) req
 
 ### Maintainer settings
 
-Both packages use [pub.dev automated publishing](https://dart.dev/tools/pub/automated-publishing) with short-lived GitHub OIDC credentials. The repository is `ultimatevegance/flutter_debug_dock`. The [core settings](https://pub.dev/packages/flutter_debug_dock/admin#github-actions) use `v{{version}}` and the [Dio settings](https://pub.dev/packages/flutter_debug_dock_dio/admin#github-actions) use `dio-v{{version}}`. Both require the `pub.dev` environment and only allow push events. Keep its deployment policies restricted to tags matching `v*.*.*` and `dio-v*.*.*`.
+For each package, enable [pub.dev automated publishing](https://dart.dev/tools/pub/automated-publishing) with short-lived GitHub OIDC credentials. Allow only push events from `ultimatevegance/flutter_debug_dock` in the `pub.dev` environment. Keep its deployment policies restricted to the corresponding tag patterns.
+
+| Package settings | Tag pattern on pub.dev | Allowed tag in the GitHub environment |
+| --- | --- | --- |
+| [Debug Dock](https://pub.dev/packages/flutter_debug_dock/admin#github-actions) | `v{{version}}` | `v*.*.*` |
+| [Dio](https://pub.dev/packages/flutter_debug_dock_dio/admin#github-actions) | `dio-v{{version}}` | `dio-v*.*.*` |
+| [Bloc and Cubit](https://pub.dev/packages/flutter_debug_dock_bloc/admin#github-actions) | `bloc-v{{version}}` | `bloc-v*.*.*` |
+| [Riverpod](https://pub.dev/packages/flutter_debug_dock_riverpod/admin#github-actions) | `riverpod-v{{version}}` | `riverpod-v*.*.*` |
 
 Treat permission to push release tags as permission to publish. If you add more contributors with write access, restrict release tag creation with a GitHub ruleset. Keep personal Dart credentials out of the repository and Actions secrets.
