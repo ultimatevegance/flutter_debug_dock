@@ -1,0 +1,79 @@
+name: Publish one Dart package
+
+on:
+  workflow_call:
+    inputs:
+      package:
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: pub-${{ inputs.package }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Verify package and changelog
+    if: >-
+      github.repository == 'ultimatevegance/flutter_debug_dock' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'push' && github.ref_type == 'tag' && github.event.created))
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      title: ${{ steps.metadata.outputs.title }}
+      notes: ${{ steps.metadata.outputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a commit from main for a live release
+        if: github.event_name == 'push'
+        run: git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
+      - name: Check the version and prepare release notes
+        id: metadata
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: ruby tool/prepare_release.rb
+
+  checks:
+    needs: prepare
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: [prepare, checks]
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+    with:
+      working-directory: packages/${{ inputs.package }}
+      use-flutter: true
+      environment: ${{ github.event_name == 'push' && 'pub.dev' || '' }}
+      test-run: ${{ github.event_name != 'push' }}
+
+  release:
+    name: Create GitHub Release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [prepare, publish]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Publish the changelog for this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ needs.prepare.outputs.title }}
+          NOTES: ${{ needs.prepare.outputs.notes }}
+          LATEST: ${{ inputs.package == 'flutter_debug_dock' }}
+        run: |
+          printf '%s\n' "$NOTES" | gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TITLE" \
+            --latest="$LATEST" --notes-file -

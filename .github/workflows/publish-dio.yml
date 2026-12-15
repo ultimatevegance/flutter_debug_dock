@@ -1,0 +1,17 @@
+name: Publish Debug Dock for Dio
+
+on:
+  push:
+    tags: ['dio-v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch: # Rehearsal only
+
+permissions: {}
+
+jobs:
+  dio:
+    uses: ./.github/workflows/publish.yml
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      package: flutter_debug_dock_dio

@@ -17,13 +17,40 @@ flutter test test/collectors/http_overrides_test.dart
 
 From the repository root, run `flutter pub get`, then `cd example` and `flutter run`. See the [playground guide](example/README.md) for reproducible examples. Use mock data for screenshots and issue reports.
 
-## Before publishing
+## Publish a release
 
-Check each package’s version, changelog, screenshots and example. Review the files printed by both commands.
+Each package has its own [GitHub Actions workflow](https://github.com/ultimatevegance/flutter_debug_dock/actions). A new stable version tag releases one package. Regular pushes to `main` and pull requests only run CI.
+
+| Package | Tag format | Rehearse on GitHub |
+| --- | --- | --- |
+| `flutter_debug_dock` | `vX.Y.Z` | [Publish Debug Dock](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-core.yml) |
+| `flutter_debug_dock_dio` | `dio-vX.Y.Z` | [Publish Debug Dock for Dio](https://github.com/ultimatevegance/flutter_debug_dock/actions/workflows/publish-dio.yml) |
+
+1. Update the package’s `pubspec.yaml` version. Put a non-empty `## X.Y.Z` section first in its `CHANGELOG.md`. This section becomes the GitHub Release notes.
+2. Run `./tool/check.sh`. Review the example, screenshots and files included in the package using the applicable command below.
 
 ```sh
 dart pub publish --dry-run -C packages/flutter_debug_dock
 dart pub publish --dry-run -C packages/flutter_debug_dock_dio
 ```
 
-Publish the core package first. Check that pub.dev can resolve its new version outside the workspace before publishing the Dio adapter. Verify the two packages in a fresh app and tag the tested commit.
+3. Merge the change into `main`. To rehearse, open the package workflow and select **Run workflow**. This runs both Flutter versions, validates the package and inspects the archive. Manual runs cannot upload to pub.dev or create a GitHub Release.
+4. To publish, tag the tested commit on `main` and push only that tag. Replace `X.Y.Z` with the actual version. Use `dio-vX.Y.Z` for the adapter.
+
+```sh
+git switch main
+git pull --ff-only
+tag=vX.Y.Z
+git tag -a "$tag" -m "$tag"
+git push origin "refs/tags/$tag"
+```
+
+The workflow checks the tag, package name and changelog, runs the CI matrix, then calls the [Dart publishing workflow](https://github.com/dart-lang/setup-dart/blob/main/.github/workflows/publish.yml). A successful upload creates a GitHub Release. The core package owns the repository’s **Latest** badge. If the adapter needs a new core version, publish the core first and confirm the version resolves from pub.dev outside the workspace.
+
+If the upload succeeds but the GitHub Release step fails, use **Re-run failed jobs** on that run. Published versions are immutable. Fix package contents in a new version.
+
+### Maintainer settings
+
+Both packages use [pub.dev automated publishing](https://dart.dev/tools/pub/automated-publishing) with short-lived GitHub OIDC credentials. The repository is `ultimatevegance/flutter_debug_dock`. The [core settings](https://pub.dev/packages/flutter_debug_dock/admin#github-actions) use `v{{version}}` and the [Dio settings](https://pub.dev/packages/flutter_debug_dock_dio/admin#github-actions) use `dio-v{{version}}`. Both require the `pub.dev` environment and only allow push events. Keep its deployment policies restricted to tags matching `v*.*.*` and `dio-v*.*.*`.
+
+Treat permission to push release tags as permission to publish. If you add more contributors with write access, restrict release tag creation with a GitHub ruleset. Keep personal Dart credentials out of the repository and Actions secrets.
