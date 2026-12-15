@@ -953,4 +953,79 @@ class DockLocalizationsFr extends DockLocalizations {
 
   @override
   String get copySubtree => 'Copier le sous-arbre du widget';
+
+  @override
+  String get stateInspector => 'Inspecteur d’état';
+
+  @override
+  String get stateInspectorHint => 'Bloc, Cubit et Riverpod';
+
+  @override
+  String get stateSearch => 'Rechercher une instance, un événement ou un type…';
+
+  @override
+  String get stateCreated => 'Création';
+
+  @override
+  String get stateChanged => 'Modification';
+
+  @override
+  String get stateEvent => 'Événement';
+
+  @override
+  String get stateDisposed => 'Libération';
+
+  @override
+  String get stateEmpty => 'Aucun changement d’état';
+
+  @override
+  String get stateConnect =>
+      'Ajoutez un observateur Bloc ou Riverpod, puis utilisez votre application.';
+
+  @override
+  String get stateNoResults => 'Aucune activité correspondante';
+
+  @override
+  String get stateTimeline => 'Retour à la chronologie';
+
+  @override
+  String get stateInstance => 'Cette instance uniquement';
+
+  @override
+  String get stateBefore => 'Avant';
+
+  @override
+  String get stateAfter => 'Après';
+
+  @override
+  String get stateDiff => 'Champs modifiés';
+
+  @override
+  String get stateChangedOnly => 'Modifications uniquement';
+
+  @override
+  String get stateNoChanges => 'Les champs enregistrés sont inchangés.';
+
+  @override
+  String get stateMetadata =>
+      'Seuls les types sont enregistrés. Sélectionnez les champs avec StateCollector(snapshot: …) pour comparer les valeurs.';
+
+  @override
+  String get statePartial =>
+      'Aperçu limité. Certains champs ou valeurs sont omis.';
+
+  @override
+  String get stateFailed => 'Impossible d’enregistrer les champs sélectionnés.';
+
+  @override
+  String get stateNoBefore => 'Aucun instantané précédent fiable.';
+
+  @override
+  String get stateCleared => 'Historique des états effacé';
+
+  @override
+  String get stateCopy => 'Copier l’entrée';
+
+  @override
+  String get stateCopied => 'Entrée copiée';
 }

@@ -947,4 +947,77 @@ class DockLocalizationsKo extends DockLocalizations {
 
   @override
   String get copySubtree => '위젯 하위 트리 복사';
+
+  @override
+  String get stateInspector => '상태 검사기';
+
+  @override
+  String get stateInspectorHint => 'Bloc, Cubit 및 Riverpod';
+
+  @override
+  String get stateSearch => '인스턴스, 이벤트 또는 타입 검색…';
+
+  @override
+  String get stateCreated => '생성됨';
+
+  @override
+  String get stateChanged => '변경됨';
+
+  @override
+  String get stateEvent => '이벤트';
+
+  @override
+  String get stateDisposed => '해제됨';
+
+  @override
+  String get stateEmpty => '아직 상태 변경이 없습니다';
+
+  @override
+  String get stateConnect => 'Bloc 또는 Riverpod 옵저버를 추가한 후 앱을 사용해 보세요.';
+
+  @override
+  String get stateNoResults => '일치하는 기록이 없습니다';
+
+  @override
+  String get stateTimeline => '타임라인으로 돌아가기';
+
+  @override
+  String get stateInstance => '이 인스턴스만 보기';
+
+  @override
+  String get stateBefore => '이전';
+
+  @override
+  String get stateAfter => '이후';
+
+  @override
+  String get stateDiff => '필드 변경 사항';
+
+  @override
+  String get stateChangedOnly => '변경 사항만';
+
+  @override
+  String get stateNoChanges => '기록한 필드에 변경 사항이 없습니다.';
+
+  @override
+  String get stateMetadata =>
+      '타입만 기록했습니다. 값을 비교하려면 StateCollector(snapshot: …)에서 필드를 선택하세요.';
+
+  @override
+  String get statePartial => '미리보기에서 일부 필드 또는 값을 생략했습니다.';
+
+  @override
+  String get stateFailed => '선택한 필드를 기록할 수 없습니다.';
+
+  @override
+  String get stateNoBefore => '신뢰할 수 있는 이전 스냅샷이 없습니다.';
+
+  @override
+  String get stateCleared => '상태 기록을 지웠습니다';
+
+  @override
+  String get stateCopy => '기록 복사';
+
+  @override
+  String get stateCopied => '기록을 복사했습니다';
 }

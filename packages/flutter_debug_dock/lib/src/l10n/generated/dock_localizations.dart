@@ -1821,6 +1821,150 @@ abstract class DockLocalizations {
   /// In en, this message translates to:
   /// **'Copy widget subtree'**
   String get copySubtree;
+
+  /// No description provided for @stateInspector.
+  ///
+  /// In en, this message translates to:
+  /// **'State Inspector'**
+  String get stateInspector;
+
+  /// No description provided for @stateInspectorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloc, Cubit and Riverpod'**
+  String get stateInspectorHint;
+
+  /// No description provided for @stateSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search instances, events or types…'**
+  String get stateSearch;
+
+  /// No description provided for @stateCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get stateCreated;
+
+  /// No description provided for @stateChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get stateChanged;
+
+  /// No description provided for @stateEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get stateEvent;
+
+  /// No description provided for @stateDisposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disposed'**
+  String get stateDisposed;
+
+  /// No description provided for @stateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No state changes yet'**
+  String get stateEmpty;
+
+  /// No description provided for @stateConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a Bloc or Riverpod observer, then interact with your app.'**
+  String get stateConnect;
+
+  /// No description provided for @stateNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching activity'**
+  String get stateNoResults;
+
+  /// No description provided for @stateTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to timeline'**
+  String get stateTimeline;
+
+  /// No description provided for @stateInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this instance'**
+  String get stateInstance;
+
+  /// No description provided for @stateBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get stateBefore;
+
+  /// No description provided for @stateAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get stateAfter;
+
+  /// No description provided for @stateDiff.
+  ///
+  /// In en, this message translates to:
+  /// **'Field changes'**
+  String get stateDiff;
+
+  /// No description provided for @stateChangedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes only'**
+  String get stateChangedOnly;
+
+  /// No description provided for @stateNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes in the captured fields.'**
+  String get stateNoChanges;
+
+  /// No description provided for @stateMetadata.
+  ///
+  /// In en, this message translates to:
+  /// **'Only types recorded. Select fields with StateCollector(snapshot: …) to compare values.'**
+  String get stateMetadata;
+
+  /// No description provided for @statePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview limited. Some fields or values were omitted.'**
+  String get statePartial;
+
+  /// No description provided for @stateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not capture the selected fields.'**
+  String get stateFailed;
+
+  /// No description provided for @stateNoBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable earlier snapshot is available.'**
+  String get stateNoBefore;
+
+  /// No description provided for @stateCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'State history cleared'**
+  String get stateCleared;
+
+  /// No description provided for @stateCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy record'**
+  String get stateCopy;
+
+  /// No description provided for @stateCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Record copied'**
+  String get stateCopied;
 }
 
 class _DockLocalizationsDelegate

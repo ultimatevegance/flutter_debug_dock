@@ -6,7 +6,9 @@ require "yaml"
 package = ENV.fetch("PACKAGE")
 prefix, product = {
   "flutter_debug_dock" => ["v", "Debug Dock"],
-  "flutter_debug_dock_dio" => ["dio-v", "Debug Dock for Dio"]
+  "flutter_debug_dock_dio" => ["dio-v", "Debug Dock for Dio"],
+  "flutter_debug_dock_bloc" => ["bloc-v", "Debug Dock for Bloc"],
+  "flutter_debug_dock_riverpod" => ["riverpod-v", "Debug Dock for Riverpod"]
 }.fetch(package)
 
 directory = File.join("packages", package)

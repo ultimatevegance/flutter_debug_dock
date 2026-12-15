@@ -40,5 +40,11 @@
   "amber": "Ámbar",
   "crimson": "Carmesí",
   "boxA": "Área A\nFija para medir",
-  "boxB": "Área B\nEspacio de 24 px"
+  "boxB": "Área B\nEspacio de 24 px",
+  "stateTitle": "Cambios de estado",
+  "stateHint": "Añade un artículo, activa un cupón o simula un pago fallido. Revisa los cambios en el panel.",
+  "stateCart": "Añadir artículo",
+  "stateCoupon": "Alternar cupón",
+  "stateCheckout": "Pagar",
+  "stateOpen": "Inspector de estado"
 }

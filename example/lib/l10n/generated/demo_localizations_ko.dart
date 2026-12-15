@@ -142,4 +142,22 @@ class DemoLocalizationsKo extends DemoLocalizations {
 
   @override
   String get boxB => '대상 B\n간격 24px';
+
+  @override
+  String get stateTitle => '상태 변경';
+
+  @override
+  String get stateHint => '상품 추가, 쿠폰 전환 또는 결제 실패를 시도한 후 패널에서 변경 사항을 확인하세요.';
+
+  @override
+  String get stateCart => '상품 추가';
+
+  @override
+  String get stateCoupon => '쿠폰 전환';
+
+  @override
+  String get stateCheckout => '결제';
+
+  @override
+  String get stateOpen => '상태 검사기';
 }

@@ -1,4 +1,4 @@
-/// Debug Dock brings logs, HTTP traces, frame timings and layout inspection into a Flutter app.
+/// Debug Dock brings logs, HTTP traces, state changes, frame timings and layout inspection into a Flutter app.
 library;
 
 export 'src/collectors/channel_collector.dart';
@@ -6,6 +6,8 @@ export 'src/collectors/console_collector.dart';
 export 'src/collectors/network_collector.dart';
 export 'src/collectors/network_redactor.dart';
 export 'src/collectors/performance_collector.dart';
+export 'src/collectors/state_collector.dart';
+export 'src/collectors/state_snapshot.dart';
 export 'src/core/debug_collector.dart';
 export 'src/core/debug_env_option.dart';
 export 'src/core/debug_kit_controller.dart';
@@ -25,6 +27,7 @@ export 'src/tools/channel/channel_tool.dart';
 export 'src/tools/console/console_tool.dart';
 export 'src/tools/network/network_tool.dart';
 export 'src/tools/performance/performance_tool.dart';
+export 'src/tools/state/state_inspector_tool.dart';
 export 'src/tools/system/storage_tool.dart';
 export 'src/tools/system/system_controls_tool.dart';
 export 'src/tools/ui_inspector/alignment_ruler_tool.dart';

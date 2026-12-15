@@ -1,3 +1,10 @@
+## 0.2.0
+
+- Inspect Bloc, Cubit and Riverpod activity in one read-only timeline with the optional `flutter_debug_dock_bloc` and `flutter_debug_dock_riverpod` observers.
+- Search by event or type, focus on a single instance, filter errors, pause capture and copy a record as JSON.
+- Keep the latest 200 records in memory by default. Select fields with `StateCollector(snapshot: ...)` to compare nested values. The default records metadata only.
+- Use State Inspector in all nine dock languages. English remains the default.
+
 ## 0.1.2
 
 - Switch the dock between English, Simplified Chinese, Traditional Chinese, Japanese, French, German, Spanish, Korean and Portuguese from the globe button. English is the default and fallback.

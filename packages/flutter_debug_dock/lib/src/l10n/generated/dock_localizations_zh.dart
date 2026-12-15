@@ -947,6 +947,79 @@ class DockLocalizationsZh extends DockLocalizations {
 
   @override
   String get copySubtree => '复制组件子树';
+
+  @override
+  String get stateInspector => '状态检查器';
+
+  @override
+  String get stateInspectorHint => '跟踪 Bloc、Cubit 和 Riverpod';
+
+  @override
+  String get stateSearch => '搜索实例、事件或类型…';
+
+  @override
+  String get stateCreated => '已创建';
+
+  @override
+  String get stateChanged => '状态变化';
+
+  @override
+  String get stateEvent => '事件';
+
+  @override
+  String get stateDisposed => '已释放';
+
+  @override
+  String get stateEmpty => '暂无状态变化';
+
+  @override
+  String get stateConnect => '接入 Bloc 或 Riverpod 观察者后，在应用里触发一次状态变化。';
+
+  @override
+  String get stateNoResults => '没有匹配的记录';
+
+  @override
+  String get stateTimeline => '返回时间线';
+
+  @override
+  String get stateInstance => '仅看此实例';
+
+  @override
+  String get stateBefore => '变化前';
+
+  @override
+  String get stateAfter => '变化后';
+
+  @override
+  String get stateDiff => '字段变化';
+
+  @override
+  String get stateChangedOnly => '只看变化';
+
+  @override
+  String get stateNoChanges => '已采集的字段没有变化。';
+
+  @override
+  String get stateMetadata =>
+      '仅记录了类型。要对比字段，请通过 StateCollector(snapshot: …) 选择要记录的值。';
+
+  @override
+  String get statePartial => '预览受限，部分字段或值已省略。';
+
+  @override
+  String get stateFailed => '无法采集所选字段。';
+
+  @override
+  String get stateNoBefore => '没有可用的历史快照。';
+
+  @override
+  String get stateCleared => '已清空状态记录';
+
+  @override
+  String get stateCopy => '复制记录';
+
+  @override
+  String get stateCopied => '已复制记录';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1889,4 +1962,77 @@ class DockLocalizationsZhHant extends DockLocalizationsZh {
 
   @override
   String get copySubtree => '複製元件子樹';
+
+  @override
+  String get stateInspector => '狀態檢查器';
+
+  @override
+  String get stateInspectorHint => '追蹤 Bloc、Cubit 和 Riverpod';
+
+  @override
+  String get stateSearch => '搜尋實例、事件或類型…';
+
+  @override
+  String get stateCreated => '已建立';
+
+  @override
+  String get stateChanged => '狀態變更';
+
+  @override
+  String get stateEvent => '事件';
+
+  @override
+  String get stateDisposed => '已釋放';
+
+  @override
+  String get stateEmpty => '尚無狀態變更';
+
+  @override
+  String get stateConnect => '接上 Bloc 或 Riverpod 觀察者後，在應用程式中觸發狀態變更。';
+
+  @override
+  String get stateNoResults => '沒有符合的記錄';
+
+  @override
+  String get stateTimeline => '返回時間軸';
+
+  @override
+  String get stateInstance => '僅顯示此實例';
+
+  @override
+  String get stateBefore => '變更前';
+
+  @override
+  String get stateAfter => '變更後';
+
+  @override
+  String get stateDiff => '欄位變更';
+
+  @override
+  String get stateChangedOnly => '僅顯示變更';
+
+  @override
+  String get stateNoChanges => '已擷取的欄位沒有變更。';
+
+  @override
+  String get stateMetadata =>
+      '僅記錄類型。若要比較欄位，請透過 StateCollector(snapshot: …) 選擇要記錄的值。';
+
+  @override
+  String get statePartial => '預覽受限，部分欄位或值已省略。';
+
+  @override
+  String get stateFailed => '無法擷取所選欄位。';
+
+  @override
+  String get stateNoBefore => '沒有可用的先前快照。';
+
+  @override
+  String get stateCleared => '已清除狀態記錄';
+
+  @override
+  String get stateCopy => '複製記錄';
+
+  @override
+  String get stateCopied => '已複製記錄';
 }

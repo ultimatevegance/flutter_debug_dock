@@ -141,6 +141,24 @@ class DemoLocalizationsZh extends DemoLocalizations {
 
   @override
   String get boxB => '目标框 B\n间距 24px';
+
+  @override
+  String get stateTitle => '状态变化';
+
+  @override
+  String get stateHint => '添加商品、切换优惠券或模拟结算失败，再打开检查器查看变化。';
+
+  @override
+  String get stateCart => '添加商品';
+
+  @override
+  String get stateCoupon => '切换优惠券';
+
+  @override
+  String get stateCheckout => '模拟结算';
+
+  @override
+  String get stateOpen => '状态检查器';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -277,4 +295,22 @@ class DemoLocalizationsZhHant extends DemoLocalizationsZh {
 
   @override
   String get boxB => '目標框 B\n間距 24px';
+
+  @override
+  String get stateTitle => '狀態變更';
+
+  @override
+  String get stateHint => '加入商品、切換優惠券或模擬結帳失敗，再開啟檢查器查看變更。';
+
+  @override
+  String get stateCart => '加入商品';
+
+  @override
+  String get stateCoupon => '切換優惠券';
+
+  @override
+  String get stateCheckout => '模擬結帳';
+
+  @override
+  String get stateOpen => '狀態檢查器';
 }

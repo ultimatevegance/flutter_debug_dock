@@ -19,6 +19,7 @@ import '../tools/channel/channel_tool.dart';
 import '../tools/console/console_tool.dart';
 import '../tools/network/network_tool.dart';
 import '../tools/performance/performance_tool.dart';
+import '../tools/state/state_inspector_tool.dart';
 import '../tools/system/storage_tool.dart';
 import '../tools/system/system_controls_tool.dart';
 import '../tools/ui_inspector/alignment_ruler_tool.dart';
@@ -216,6 +217,7 @@ class _DebugKitState extends State<DebugKit> {
     controller.registerTools(<DebugTool>[
       ConsoleTool(badgeListenable: controller.consoleCollector.errorBadge),
       NetworkTool(badgeListenable: controller.networkCollector.failureBadge),
+      const StateInspectorTool(),
       const PerformanceTool(),
       const WidgetInspectorTool(),
       const ColorLoupeTool(),

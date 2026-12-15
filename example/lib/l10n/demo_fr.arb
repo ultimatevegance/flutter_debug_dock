@@ -40,5 +40,11 @@
   "amber": "Ambre",
   "crimson": "Carmin",
   "boxA": "Zone A\nÉpinglez pour mesurer",
-  "boxB": "Zone B\nÉcart de 24 px"
+  "boxB": "Zone B\nÉcart de 24 px",
+  "stateTitle": "Changements d’état",
+  "stateHint": "Ajoutez un article, activez un coupon ou simulez un échec de paiement, puis inspectez les changements.",
+  "stateCart": "Ajouter un article",
+  "stateCoupon": "Activer ou désactiver le coupon",
+  "stateCheckout": "Paiement",
+  "stateOpen": "Inspecteur d’état"
 }

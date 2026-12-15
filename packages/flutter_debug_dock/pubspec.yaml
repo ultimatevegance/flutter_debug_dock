@@ -1,6 +1,6 @@
 name: flutter_debug_dock
-description: An in-app Flutter debug panel for inspecting HTTP requests, logs, frame timings, widget layout, colors and storage on your device.
-version: 0.1.2
+description: An in-app Flutter debug panel for inspecting HTTP traffic, logs, state changes, frame timings, layout and storage on your device.
+version: 0.2.0
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock
 issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
 
@@ -16,6 +16,8 @@ screenshots:
     path: screenshots/dock.png
   - description: Compare status codes and response times for Dio requests.
     path: screenshots/network.png
+  - description: Trace Bloc, Cubit and Riverpod changes in one timeline.
+    path: screenshots/state.png
   - description: Inspect a widget and its bounds on the current screen.
     path: screenshots/inspector.png
   - description: Choose a language for the dock independently of the app.

@@ -141,4 +141,22 @@ class DemoLocalizationsJa extends DemoLocalizations {
 
   @override
   String get boxB => '対象 B\n間隔 24px';
+
+  @override
+  String get stateTitle => '状態の変更';
+
+  @override
+  String get stateHint => '商品追加、クーポンの切り替え、決済エラーを試し、変更を確認できます。';
+
+  @override
+  String get stateCart => '商品を追加';
+
+  @override
+  String get stateCoupon => 'クーポン切替';
+
+  @override
+  String get stateCheckout => '決済を試す';
+
+  @override
+  String get stateOpen => '状態インスペクタ';
 }

@@ -147,4 +147,23 @@ class DemoLocalizationsFr extends DemoLocalizations {
 
   @override
   String get boxB => 'Zone B\nÉcart de 24 px';
+
+  @override
+  String get stateTitle => 'Changements d’état';
+
+  @override
+  String get stateHint =>
+      'Ajoutez un article, activez un coupon ou simulez un échec de paiement, puis inspectez les changements.';
+
+  @override
+  String get stateCart => 'Ajouter un article';
+
+  @override
+  String get stateCoupon => 'Activer ou désactiver le coupon';
+
+  @override
+  String get stateCheckout => 'Paiement';
+
+  @override
+  String get stateOpen => 'Inspecteur d’état';
 }

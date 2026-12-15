@@ -955,4 +955,80 @@ class DockLocalizationsPt extends DockLocalizations {
 
   @override
   String get copySubtree => 'Copiar subárvore do widget';
+
+  @override
+  String get stateInspector => 'Inspetor de estado';
+
+  @override
+  String get stateInspectorHint => 'Bloc, Cubit e Riverpod';
+
+  @override
+  String get stateSearch => 'Buscar instância, evento ou tipo…';
+
+  @override
+  String get stateCreated => 'Criação';
+
+  @override
+  String get stateChanged => 'Alteração';
+
+  @override
+  String get stateEvent => 'Evento';
+
+  @override
+  String get stateDisposed => 'Descarte';
+
+  @override
+  String get stateEmpty => 'Ainda não há alterações de estado';
+
+  @override
+  String get stateConnect =>
+      'Adicione um observador do Bloc ou Riverpod e interaja com o app.';
+
+  @override
+  String get stateNoResults => 'Nenhuma atividade correspondente';
+
+  @override
+  String get stateTimeline => 'Voltar à linha do tempo';
+
+  @override
+  String get stateInstance => 'Só esta instância';
+
+  @override
+  String get stateBefore => 'Antes';
+
+  @override
+  String get stateAfter => 'Depois';
+
+  @override
+  String get stateDiff => 'Alterações nos campos';
+
+  @override
+  String get stateChangedOnly => 'Só alterações';
+
+  @override
+  String get stateNoChanges => 'Os campos registrados não mudaram.';
+
+  @override
+  String get stateMetadata =>
+      'Só os tipos foram registrados. Selecione os campos com StateCollector(snapshot: …) para comparar os valores.';
+
+  @override
+  String get statePartial =>
+      'Prévia limitada. Alguns campos ou valores foram omitidos.';
+
+  @override
+  String get stateFailed =>
+      'Não foi possível registrar os campos selecionados.';
+
+  @override
+  String get stateNoBefore => 'Não há uma captura anterior confiável.';
+
+  @override
+  String get stateCleared => 'Histórico de estados apagado';
+
+  @override
+  String get stateCopy => 'Copiar registro';
+
+  @override
+  String get stateCopied => 'Registro copiado';
 }

@@ -145,4 +145,23 @@ class DemoLocalizationsDe extends DemoLocalizations {
 
   @override
   String get boxB => 'Ziel B\n24 px Abstand';
+
+  @override
+  String get stateTitle => 'Zustandsänderungen';
+
+  @override
+  String get stateHint =>
+      'Füge einen Artikel hinzu, aktiviere einen Gutschein oder simuliere eine fehlgeschlagene Zahlung. Prüfe dann die Änderungen.';
+
+  @override
+  String get stateCart => 'Artikel hinzufügen';
+
+  @override
+  String get stateCoupon => 'Gutschein umschalten';
+
+  @override
+  String get stateCheckout => 'Zur Kasse';
+
+  @override
+  String get stateOpen => 'Zustandsinspektor';
 }

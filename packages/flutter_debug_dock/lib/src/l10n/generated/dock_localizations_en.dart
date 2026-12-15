@@ -976,4 +976,79 @@ class DockLocalizationsEn extends DockLocalizations {
 
   @override
   String get copySubtree => 'Copy widget subtree';
+
+  @override
+  String get stateInspector => 'State Inspector';
+
+  @override
+  String get stateInspectorHint => 'Bloc, Cubit and Riverpod';
+
+  @override
+  String get stateSearch => 'Search instances, events or types…';
+
+  @override
+  String get stateCreated => 'Created';
+
+  @override
+  String get stateChanged => 'Changed';
+
+  @override
+  String get stateEvent => 'Event';
+
+  @override
+  String get stateDisposed => 'Disposed';
+
+  @override
+  String get stateEmpty => 'No state changes yet';
+
+  @override
+  String get stateConnect =>
+      'Add a Bloc or Riverpod observer, then interact with your app.';
+
+  @override
+  String get stateNoResults => 'No matching activity';
+
+  @override
+  String get stateTimeline => 'Back to timeline';
+
+  @override
+  String get stateInstance => 'Only this instance';
+
+  @override
+  String get stateBefore => 'Before';
+
+  @override
+  String get stateAfter => 'After';
+
+  @override
+  String get stateDiff => 'Field changes';
+
+  @override
+  String get stateChangedOnly => 'Changes only';
+
+  @override
+  String get stateNoChanges => 'No changes in the captured fields.';
+
+  @override
+  String get stateMetadata =>
+      'Only types recorded. Select fields with StateCollector(snapshot: …) to compare values.';
+
+  @override
+  String get statePartial =>
+      'Preview limited. Some fields or values were omitted.';
+
+  @override
+  String get stateFailed => 'Could not capture the selected fields.';
+
+  @override
+  String get stateNoBefore => 'No reliable earlier snapshot is available.';
+
+  @override
+  String get stateCleared => 'State history cleared';
+
+  @override
+  String get stateCopy => 'Copy record';
+
+  @override
+  String get stateCopied => 'Record copied';
 }

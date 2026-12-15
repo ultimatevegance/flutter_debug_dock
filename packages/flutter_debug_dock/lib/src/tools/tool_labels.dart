@@ -6,6 +6,7 @@ import 'channel/channel_tool.dart';
 import 'console/console_tool.dart';
 import 'network/network_tool.dart';
 import 'performance/performance_tool.dart';
+import 'state/state_inspector_tool.dart';
 import 'system/storage_tool.dart';
 import 'system/system_controls_tool.dart';
 import 'ui_inspector/alignment_ruler_tool.dart';
@@ -20,6 +21,10 @@ extension ToolLabels on DebugTool {
     final (name, hint) = switch (this) {
       ConsoleTool() => (strings.console, strings.consoleHint),
       NetworkTool() => (strings.network, strings.networkHint),
+      StateInspectorTool() => (
+        strings.stateInspector,
+        strings.stateInspectorHint,
+      ),
       PerformanceTool() => (strings.performance, strings.performanceHint),
       WidgetInspectorTool() => (strings.inspector, strings.inspectorHint),
       ColorLoupeTool() => (strings.loupe, strings.loupeHint),

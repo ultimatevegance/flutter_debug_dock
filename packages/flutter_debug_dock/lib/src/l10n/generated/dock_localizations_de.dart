@@ -954,4 +954,81 @@ class DockLocalizationsDe extends DockLocalizations {
 
   @override
   String get copySubtree => 'Widget-Teilbaum kopieren';
+
+  @override
+  String get stateInspector => 'Zustandsinspektor';
+
+  @override
+  String get stateInspectorHint => 'Bloc, Cubit und Riverpod';
+
+  @override
+  String get stateSearch => 'Instanz, Ereignis oder Typ suchen…';
+
+  @override
+  String get stateCreated => 'Erstellt';
+
+  @override
+  String get stateChanged => 'Geändert';
+
+  @override
+  String get stateEvent => 'Ereignis';
+
+  @override
+  String get stateDisposed => 'Freigegeben';
+
+  @override
+  String get stateEmpty => 'Noch keine Zustandsänderungen';
+
+  @override
+  String get stateConnect =>
+      'Füge einen Bloc- oder Riverpod-Beobachter hinzu und bediene die App.';
+
+  @override
+  String get stateNoResults => 'Keine passenden Einträge';
+
+  @override
+  String get stateTimeline => 'Zurück zur Zeitleiste';
+
+  @override
+  String get stateInstance => 'Nur diese Instanz';
+
+  @override
+  String get stateBefore => 'Vorher';
+
+  @override
+  String get stateAfter => 'Nachher';
+
+  @override
+  String get stateDiff => 'Feldänderungen';
+
+  @override
+  String get stateChangedOnly => 'Nur Änderungen';
+
+  @override
+  String get stateNoChanges => 'Die erfassten Felder sind unverändert.';
+
+  @override
+  String get stateMetadata =>
+      'Nur Typen erfasst. Wähle mit StateCollector(snapshot: …) Felder für den Vergleich aus.';
+
+  @override
+  String get statePartial =>
+      'Vorschau begrenzt. Einige Felder oder Werte fehlen.';
+
+  @override
+  String get stateFailed =>
+      'Die ausgewählten Felder konnten nicht erfasst werden.';
+
+  @override
+  String get stateNoBefore =>
+      'Kein verlässlicher vorheriger Zustand verfügbar.';
+
+  @override
+  String get stateCleared => 'Zustandsverlauf geleert';
+
+  @override
+  String get stateCopy => 'Eintrag kopieren';
+
+  @override
+  String get stateCopied => 'Eintrag kopiert';
 }

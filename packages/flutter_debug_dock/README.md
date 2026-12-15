@@ -13,6 +13,7 @@ A checkout button shows “Something went wrong.” Tap the floating bar, open *
 ## What can I check?
 
 - **Network and console** — Filter requests by status, explore JSON, search tagged logs and expand exception stacks. Badges on the floating bar flag new errors.
+- **State changes** — Follow Bloc transitions, Cubit updates and Riverpod provider lifecycles. Search for the event that led to an error and see which fields changed.
 - **Layout and color** — Tap a widget to inspect its bounds. Pin a reference to measure gaps, sample a pixel or overlay a grid to check alignment.
 - **Slow frames** — Compare UI and raster timings, pause the graph and check the process memory footprint.
 - **Device and app state** — Adjust text size, slow down animations and trace platform channel calls. Connect your own storage adapters, environment presets and quick actions.
@@ -61,6 +62,37 @@ Regional variants use the matching language. Chinese defaults to Simplified Chin
 By default, Debug Dock observes new `dart:io` HTTP clients created while the dock is enabled. It cannot see clients that were already open or requests made in native code.
 
 For Dio, add [flutter_debug_dock_dio](https://pub.dev/packages/flutter_debug_dock_dio) to the client your app uses. Set `enableHttpOverrides: false` on `DebugKit` to avoid collecting the same request twice.
+
+## Inspect state changes
+
+Use **State Inspector** to follow one instance through creation, changes,
+errors and disposal. Search by event or type, pause the timeline and copy
+one record as JSON. The latest 200 entries stay in memory by default.
+
+<img src="https://raw.githubusercontent.com/ultimatevegance/flutter_debug_dock/main/packages/flutter_debug_dock/screenshots/state.png" width="300" alt="Checkout changes and an error alongside cart and coupon updates">
+
+Connect one or both optional adapters. Each adapter has an example that
+shows how to share the dock’s collector.
+
+- [Bloc and Cubit](https://pub.dev/packages/flutter_debug_dock_bloc) — Call `DebugKitBlocObserver.install()` once before creating your Blocs. Existing observers continue to receive events.
+- [Riverpod 3](https://pub.dev/packages/flutter_debug_dock_riverpod) — Add `DebugKitRiverpodObserver()` to your root `ProviderScope` or `ProviderContainer`. The observer adds no subscriptions.
+
+State values are private by default. To compare fields, create a
+`StateCollector` with a selector, give it to `DebugKitController` and pass
+`controller.stateCollector` to each observer. Select small JSON-compatible
+values and return `null` for other state types.
+
+```dart
+final controller = DebugKitController(
+  stateCollector: StateCollector(
+    snapshot: (value) => value is Cart ? {'items': value.items} : null,
+    redactor: const NetworkRedactor(extraKeys: {'accountId'}),
+  ),
+);
+```
+
+Run the [offline checkout](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
+to compare nested fields and try **Changes only**. The inspector is read-only.
 
 ## Make it yours
 

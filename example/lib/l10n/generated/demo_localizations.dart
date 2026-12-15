@@ -357,6 +357,42 @@ abstract class DemoLocalizations {
   /// In en, this message translates to:
   /// **'Target Box B\n24px gap test'**
   String get boxB;
+
+  /// No description provided for @stateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'State changes'**
+  String get stateTitle;
+
+  /// No description provided for @stateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item, toggle a coupon or try a failed checkout. Inspect the changes in the dock.'**
+  String get stateHint;
+
+  /// No description provided for @stateCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get stateCart;
+
+  /// No description provided for @stateCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle coupon'**
+  String get stateCoupon;
+
+  /// No description provided for @stateCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get stateCheckout;
+
+  /// No description provided for @stateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'State Inspector'**
+  String get stateOpen;
 }
 
 class _DemoLocalizationsDelegate

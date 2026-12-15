@@ -33,6 +33,14 @@ void main() {
 
 Add the interceptor once to the instance that sends your requests. Disabling global HTTP overrides avoids duplicate entries. If you supply a custom `DebugKitController`, pass its `networkCollector` to the interceptor as `collector`.
 
+## Follow a failed checkout
+
+This adapter supports Debug Dock 0.1.x and 0.2.x. With 0.2.x, open
+**State Inspector** in the [offline demo](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example)
+to see how the checkout state changed. Then open **Network** and inspect
+the same checkout request. State capture uses the optional Bloc or Riverpod
+observer and does not change interceptor behavior.
+
 ## Inspect or retry
 
 - **Inspect only** — Use `DebugKitDioInterceptor()`. Review status, timing, headers, JSON responses and errors. File uploads show metadata and binary payloads show byte counts.

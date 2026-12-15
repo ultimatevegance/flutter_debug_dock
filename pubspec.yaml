@@ -8,6 +8,8 @@ environment:
 workspace:
   - packages/flutter_debug_dock
   - packages/flutter_debug_dock_dio
+  - packages/flutter_debug_dock_bloc
+  - packages/flutter_debug_dock_riverpod
   - example
 
 dev_dependencies:

@@ -40,5 +40,11 @@
   "amber": "琥珀色",
   "crimson": "绯红",
   "boxA": "目标框 A\n固定后测量",
-  "boxB": "目标框 B\n间距 24px"
+  "boxB": "目标框 B\n间距 24px",
+  "stateTitle": "状态变化",
+  "stateHint": "添加商品、切换优惠券或模拟结算失败，再打开检查器查看变化。",
+  "stateCart": "添加商品",
+  "stateCoupon": "切换优惠券",
+  "stateCheckout": "模拟结算",
+  "stateOpen": "状态检查器"
 }

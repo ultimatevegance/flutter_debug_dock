@@ -10,6 +10,7 @@ import '../collectors/channel_collector.dart';
 import '../collectors/console_collector.dart';
 import '../collectors/network_collector.dart';
 import '../collectors/performance_collector.dart';
+import '../collectors/state_collector.dart';
 import '../l10n/dock_locale.dart';
 import '../ui/hero_toast.dart';
 import 'debug_collector.dart';
@@ -31,14 +32,17 @@ class DebugKitController extends ChangeNotifier {
     NetworkCollector? networkCollector,
     PerformanceCollector? performanceCollector,
     ChannelCollector? channelCollector,
+    StateCollector? stateCollector,
   }) : consoleCollector = consoleCollector ?? ConsoleCollector(),
        networkCollector = networkCollector ?? NetworkCollector(),
        performanceCollector = performanceCollector ?? PerformanceCollector(),
-       channelCollector = channelCollector ?? ChannelCollector() {
+       channelCollector = channelCollector ?? ChannelCollector(),
+       stateCollector = stateCollector ?? StateCollector() {
     registerCollector(this.consoleCollector);
     registerCollector(this.networkCollector);
     registerCollector(this.performanceCollector);
     registerCollector(this.channelCollector);
+    registerCollector(this.stateCollector);
   }
 
   /// Default global singleton controller used when no explicit controller is
@@ -62,6 +66,9 @@ class DebugKitController extends ChangeNotifier {
 
   /// Built-in platform channel message collector.
   final ChannelCollector channelCollector;
+
+  /// Bounded history shared by state management observers.
+  final StateCollector stateCollector;
 
   final Map<String, DebugCollector> _collectors = <String, DebugCollector>{};
   final List<DebugTool> _tools = <DebugTool>[];

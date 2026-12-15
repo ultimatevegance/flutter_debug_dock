@@ -1,7 +1,7 @@
 # Debug Dock
 
 **English** · [简体中文](README.zh-CN.md) · [pub.dev][core] ·
-[Dio adapter][dio] · [Offline demo](example)
+[Dio][dio] · [Bloc & Cubit][bloc] · [Riverpod][riverpod] · [Offline demo](example)
 
 **Inspect a Flutter app without leaving the screen you’re testing.**
 
@@ -18,13 +18,15 @@ where you left off.
 
 - **HTTP requests.** Filter by status and inspect headers and JSON bodies.
   With the Dio adapter, you can replay eligible requests on the same client.
+- **State changes.** Trace an event to the state it produced. Compare selected
+  fields in Bloc, Cubit and Riverpod, including nested values.
 - **Logs and errors.** A badge flags new errors. Search the console by level,
   tag, or keyword, then expand an exception to read its stack trace.
 - **Layout and color.** Tap a widget to see its bounds, pin a reference to
   measure spacing, sample a pixel, or use a grid to check alignment.
 - **Slow frames.** Compare UI and raster times, pause the graph, and check
   memory usage while the problem is still on screen.
-- **App state.** Trace platform channel calls. Connect your own environments,
+- **Test setup.** Trace platform channel calls. Connect your own environments,
   storage adapters, and quick actions to reproduce a bug with test data.
 
 ## Try the offline demo
@@ -46,6 +48,22 @@ flutter run
 
 Tap the globe in the app bar to try another language. The demo updates both
 the page and the dock while keeping your requests and logs.
+
+## Follow a checkout through State Inspector
+
+Which part of checkout changed when the server timed out? In the demo,
+scroll to **State changes**, tap **Riverpod · Add item**, **Cubit · Toggle
+coupon** and **Bloc · Checkout**. Open **State Inspector**.
+
+| See the full timeline | Inspect the cart | Isolate the failure |
+| :---: | :---: | :---: |
+| ![Bloc, Cubit and Riverpod entries][timeline] | ![Cart subtotal and delivery fee][cart] | ![Changed checkout fields][checkout] |
+
+- Select `cartProvider`. Adding the second item took the subtotal past the
+  free shipping threshold, so `shipping.feeCents` dropped from 499 to 0.
+- Select the `PlaceOrder` change from `submitting` to `failed`. Turn on
+  **Changes only**. The item count and coupon stayed the same. The status
+  and `errorCode` explain the failure.
 
 ## Add Debug Dock to your app
 
@@ -69,6 +87,33 @@ Add a tag to make an event easy to find in **Console**.
 
 ```dart
 DebugKit.log('Order submitted', tag: 'Checkout');
+```
+
+### Inspect app state
+
+Install the adapter for the state manager you use. Both can share one dock.
+The core package has no dependency on either framework.
+
+| Integration | Package | Setup |
+| --- | --- | --- |
+| Bloc and Cubit | [`flutter_debug_dock_bloc`][bloc] | [Install the observer](packages/flutter_debug_dock_bloc/README.md) once before creating Blocs. |
+| Riverpod 3 | [`flutter_debug_dock_riverpod`][riverpod] | [Add the observer](packages/flutter_debug_dock_riverpod/README.md) to your root `ProviderScope`. |
+
+The read-only timeline keeps the latest 200 entries in memory by default.
+Search for an event, isolate an instance, filter errors or pause recording.
+Copy a single record as JSON when you need to share it.
+
+Default capture includes names and types only for state data. To compare
+values, select safe fields and pass the same collector to your observer
+and controller. See [the demo selector](example/lib/state_playground.dart)
+and [observer setup](example/lib/main.dart).
+
+```dart
+final controller = DebugKitController(
+  stateCollector: StateCollector(
+    snapshot: (value) => value is Cart ? {'items': value.items} : null,
+  ),
+);
 ```
 
 ### Choose a language
@@ -145,6 +190,11 @@ account and endpoint.
 
 [core]: https://pub.dev/packages/flutter_debug_dock
 [dio]: https://pub.dev/packages/flutter_debug_dock_dio
+[bloc]: https://pub.dev/packages/flutter_debug_dock_bloc
+[riverpod]: https://pub.dev/packages/flutter_debug_dock_riverpod
+[timeline]: packages/flutter_debug_dock/screenshots/state.png
+[cart]: packages/flutter_debug_dock_riverpod/screenshots/cart.png
+[checkout]: packages/flutter_debug_dock_bloc/screenshots/checkout.png
 [dock]: packages/flutter_debug_dock/screenshots/dock.png
 [network]: packages/flutter_debug_dock/screenshots/network.png
 [inspector]: packages/flutter_debug_dock/screenshots/inspector.png

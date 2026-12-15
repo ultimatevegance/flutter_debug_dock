@@ -1,0 +1,45 @@
+name: flutter_debug_dock_riverpod
+description: Inspect Riverpod provider updates, failures and lifecycles in Flutter Debug Dock without keeping providers alive.
+version: 0.2.0
+repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_riverpod
+issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
+
+topics:
+  - debugging
+  - riverpod
+  - state-management
+  - devtools
+  - inspector
+
+screenshots:
+  - description: See how adding an item changes the cart subtotal and delivery fee.
+    path: screenshots/cart.png
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_debug_dock: ^0.2.0
+  riverpod: ^3.5.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_riverpod: ^3.5.0
+  flutter_test:
+    sdk: flutter
+  material_ui: ^1.7.0
+
+flutter:
+  uses-material-design: true

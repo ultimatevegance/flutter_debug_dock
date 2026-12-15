@@ -270,6 +270,7 @@ void main() {
           final title = switch (tool) {
             ConsoleTool() => strings.console,
             NetworkTool() => strings.network,
+            StateInspectorTool() => strings.stateInspector,
             PerformanceTool() => strings.performance,
             ChannelTool() => strings.channels,
             StorageTool() => strings.storage,

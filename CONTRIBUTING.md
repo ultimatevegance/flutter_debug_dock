@@ -1,6 +1,6 @@
 # Working on Debug Dock
 
-The Dart workspace contains the core Flutter package, the optional Dio interceptor and an offline playground. Install Flutter 3.47 or newer and run the checks from the root.
+The Dart workspace contains the core Flutter package, optional adapters for Dio, Bloc and Riverpod, and an offline playground. Install Flutter 3.47 or newer and run the checks from the root.
 
 ```sh
 ./tool/check.sh
@@ -44,6 +44,8 @@ Each package has its own [GitHub Actions workflow](https://github.com/ultimateve
 ```sh
 dart pub publish --dry-run -C packages/flutter_debug_dock
 dart pub publish --dry-run -C packages/flutter_debug_dock_dio
+dart pub publish --dry-run -C packages/flutter_debug_dock_bloc
+dart pub publish --dry-run -C packages/flutter_debug_dock_riverpod
 ```
 
 3. Merge the change into `main`. To rehearse, open the package workflow and select **Run workflow**. This runs both Flutter versions, validates the package and inspects the archive. Manual runs cannot upload to pub.dev or create a GitHub Release.
@@ -57,9 +59,13 @@ git tag -a "$tag" -m "$tag"
 git push origin "refs/tags/$tag"
 ```
 
-The workflow checks the tag, package name and changelog, runs the CI matrix, then calls the [Dart publishing workflow](https://github.com/dart-lang/setup-dart/blob/main/.github/workflows/publish.yml). A successful upload creates a GitHub Release. The core package owns the repository’s **Latest** badge. If the adapter needs a new core version, publish the core first and confirm the version resolves from pub.dev outside the workspace.
+The workflow checks the tag, package name and changelog, runs the CI matrix, then calls the [Dart publishing workflow](https://github.com/dart-lang/setup-dart/blob/main/.github/workflows/publish.yml). A successful upload creates a GitHub Release. The core package owns the repository’s **Latest** badge. If an adapter needs a new core version, publish the core first and confirm the version resolves from pub.dev outside the workspace.
 
 If the upload succeeds but the GitHub Release step fails, use **Re-run failed jobs** on that run. Published versions are immutable. Fix package contents in a new version.
+
+### Adding a new adapter
+
+The [Dart publishing guide](https://dart.dev/tools/pub/automated-publishing) requires a first publication from the CLI for a new package name. Validate the package, publish its first version from the tested commit and confirm it installs from pub.dev. Add its release tag and GitHub Release before enabling its tag workflow. Then configure pub.dev automated publishing and the matching GitHub environment policy for future versions.
 
 ### Maintainer settings
 

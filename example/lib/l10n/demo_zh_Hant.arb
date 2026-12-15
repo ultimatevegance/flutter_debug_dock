@@ -40,5 +40,11 @@
   "amber": "琥珀色",
   "crimson": "緋紅",
   "boxA": "目標框 A\n固定後測量",
-  "boxB": "目標框 B\n間距 24px"
+  "boxB": "目標框 B\n間距 24px",
+  "stateTitle": "狀態變更",
+  "stateHint": "加入商品、切換優惠券或模擬結帳失敗，再開啟檢查器查看變更。",
+  "stateCart": "加入商品",
+  "stateCoupon": "切換優惠券",
+  "stateCheckout": "模擬結帳",
+  "stateOpen": "狀態檢查器"
 }

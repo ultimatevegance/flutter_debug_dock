@@ -947,4 +947,77 @@ class DockLocalizationsJa extends DockLocalizations {
 
   @override
   String get copySubtree => 'ウィジェットのサブツリーをコピー';
+
+  @override
+  String get stateInspector => '状態インスペクタ';
+
+  @override
+  String get stateInspectorHint => 'Bloc・Cubit・Riverpod';
+
+  @override
+  String get stateSearch => 'インスタンス・イベント・型を検索…';
+
+  @override
+  String get stateCreated => '作成';
+
+  @override
+  String get stateChanged => '変更';
+
+  @override
+  String get stateEvent => 'イベント';
+
+  @override
+  String get stateDisposed => '破棄';
+
+  @override
+  String get stateEmpty => '状態の変更はまだありません';
+
+  @override
+  String get stateConnect => 'Bloc または Riverpod のオブザーバーを追加して、アプリを操作してください。';
+
+  @override
+  String get stateNoResults => '一致する記録はありません';
+
+  @override
+  String get stateTimeline => 'タイムラインに戻る';
+
+  @override
+  String get stateInstance => 'このインスタンスのみ';
+
+  @override
+  String get stateBefore => '変更前';
+
+  @override
+  String get stateAfter => '変更後';
+
+  @override
+  String get stateDiff => 'フィールドの変更';
+
+  @override
+  String get stateChangedOnly => '変更のみ';
+
+  @override
+  String get stateNoChanges => '記録したフィールドに変更はありません。';
+
+  @override
+  String get stateMetadata =>
+      '型のみを記録しました。値を比較するには StateCollector(snapshot: …) でフィールドを選んでください。';
+
+  @override
+  String get statePartial => '一部のフィールドや値を省略しています。';
+
+  @override
+  String get stateFailed => '選択したフィールドを記録できませんでした。';
+
+  @override
+  String get stateNoBefore => '比較できる以前のスナップショットがありません。';
+
+  @override
+  String get stateCleared => '状態の履歴を消去しました';
+
+  @override
+  String get stateCopy => '記録をコピー';
+
+  @override
+  String get stateCopied => '記録をコピーしました';
 }

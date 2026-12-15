@@ -40,5 +40,11 @@
   "amber": "Bernstein",
   "crimson": "Karmin",
   "boxA": "Ziel A\nZum Messen fixieren",
-  "boxB": "Ziel B\n24 px Abstand"
+  "boxB": "Ziel B\n24 px Abstand",
+  "stateTitle": "Zustandsänderungen",
+  "stateHint": "Füge einen Artikel hinzu, aktiviere einen Gutschein oder simuliere eine fehlgeschlagene Zahlung. Prüfe dann die Änderungen.",
+  "stateCart": "Artikel hinzufügen",
+  "stateCoupon": "Gutschein umschalten",
+  "stateCheckout": "Zur Kasse",
+  "stateOpen": "Zustandsinspektor"
 }

@@ -40,5 +40,11 @@
   "amber": "Âmbar",
   "crimson": "Carmesim",
   "boxA": "Alvo A\nFixe para medir",
-  "boxB": "Alvo B\nEspaço de 24 px"
+  "boxB": "Alvo B\nEspaço de 24 px",
+  "stateTitle": "Alterações de estado",
+  "stateHint": "Adicione um item, alterne o cupom ou simule uma falha no pagamento. Confira as alterações no painel.",
+  "stateCart": "Adicionar item",
+  "stateCoupon": "Alternar cupom",
+  "stateCheckout": "Finalizar compra",
+  "stateOpen": "Inspetor de estado"
 }

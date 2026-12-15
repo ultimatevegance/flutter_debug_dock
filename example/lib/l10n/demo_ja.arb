@@ -40,5 +40,11 @@
   "amber": "琥珀",
   "crimson": "深紅",
   "boxA": "対象 A\n固定して測定",
-  "boxB": "対象 B\n間隔 24px"
+  "boxB": "対象 B\n間隔 24px",
+  "stateTitle": "状態の変更",
+  "stateHint": "商品追加、クーポンの切り替え、決済エラーを試し、変更を確認できます。",
+  "stateCart": "商品を追加",
+  "stateCoupon": "クーポン切替",
+  "stateCheckout": "決済を試す",
+  "stateOpen": "状態インスペクタ"
 }

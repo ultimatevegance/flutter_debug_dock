@@ -145,4 +145,23 @@ class DemoLocalizationsEs extends DemoLocalizations {
 
   @override
   String get boxB => 'Área B\nEspacio de 24 px';
+
+  @override
+  String get stateTitle => 'Cambios de estado';
+
+  @override
+  String get stateHint =>
+      'Añade un artículo, activa un cupón o simula un pago fallido. Revisa los cambios en el panel.';
+
+  @override
+  String get stateCart => 'Añadir artículo';
+
+  @override
+  String get stateCoupon => 'Alternar cupón';
+
+  @override
+  String get stateCheckout => 'Pagar';
+
+  @override
+  String get stateOpen => 'Inspector de estado';
 }

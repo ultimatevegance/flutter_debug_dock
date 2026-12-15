@@ -1,0 +1,44 @@
+name: flutter_debug_dock_bloc
+description: Inspect Bloc events, Cubit updates, state changes and errors inside Flutter Debug Dock without replacing your existing observers.
+version: 0.2.0
+repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_bloc
+issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
+
+topics:
+  - debugging
+  - bloc
+  - state-management
+  - devtools
+  - inspector
+
+screenshots:
+  - description: Find the fields that changed after the PlaceOrder event.
+    path: screenshots/checkout.png
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  bloc: ^9.2.0
+  flutter:
+    sdk: flutter
+  flutter_debug_dock: ^0.2.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  material_ui: ^1.7.0
+
+flutter:
+  uses-material-design: true

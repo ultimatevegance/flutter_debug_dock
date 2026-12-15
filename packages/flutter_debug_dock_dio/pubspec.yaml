@@ -1,6 +1,6 @@
 name: flutter_debug_dock_dio
 description: Inspect Dio requests, JSON responses and failures inside Flutter Debug Dock. Copy filtered cURL commands and replay eligible requests.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_dio
 issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
 
@@ -32,7 +32,7 @@ dependencies:
   dio: ^5.4.0
   flutter:
     sdk: flutter
-  flutter_debug_dock: ^0.1.0
+  flutter_debug_dock: '>=0.1.0 <0.3.0'
 
 dev_dependencies:
   flutter_lints: ^6.0.0

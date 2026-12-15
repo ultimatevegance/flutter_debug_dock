@@ -71,5 +71,11 @@
   "amber": "Amber",
   "crimson": "Crimson",
   "boxA": "Target Box A\nPin me to measure",
-  "boxB": "Target Box B\n24px gap test"
+  "boxB": "Target Box B\n24px gap test",
+  "stateTitle": "State changes",
+  "stateHint": "Add an item, toggle a coupon or try a failed checkout. Inspect the changes in the dock.",
+  "stateCart": "Add item",
+  "stateCoupon": "Toggle coupon",
+  "stateCheckout": "Checkout",
+  "stateOpen": "State Inspector"
 }

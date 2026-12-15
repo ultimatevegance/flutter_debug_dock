@@ -1,6 +1,6 @@
 # Debug Dock
 
-[English](README.md) · **简体中文** · [主包](https://pub.dev/packages/flutter_debug_dock) · [Dio 扩展](https://pub.dev/packages/flutter_debug_dock_dio) · [体验示例](example)
+[English](README.md) · **简体中文** · [主包](https://pub.dev/packages/flutter_debug_dock) · [Dio](https://pub.dev/packages/flutter_debug_dock_dio) · [Bloc 与 Cubit](https://pub.dev/packages/flutter_debug_dock_bloc) · [Riverpod](https://pub.dev/packages/flutter_debug_dock_riverpod) · [体验示例](example)
 
 **在 Flutter 应用里，直接查看刚才发生了什么。**
 
@@ -13,6 +13,7 @@
 ## 在真机上排查问题
 
 - **接口为什么失败？** 按状态筛选请求，展开 JSON，复制经过过滤的 cURL。使用 Dio 时，还能通过原客户端重发符合条件的请求。
+- **哪一步改了页面状态？** 在状态检查器里按事件、框架或实例查找记录，展开对比 Bloc、Cubit 和 Riverpod 更新前后的字段。
 - **刚才报了什么错？** 在 Console 里按级别、标签或关键字找日志，展开异常堆栈。悬浮条上的角标会提示新错误。
 - **页面和设计稿差了几像素？** 点选组件查看尺寸，固定参照物量间距，用取色器读取屏幕颜色，或者打开网格检查对齐。
 - **滑动为什么卡顿？** 在 Performance 里对照 UI 线程与光栅化耗时，暂停曲线查看慢帧和内存占用。
@@ -32,6 +33,17 @@ cd example
 flutter run
 ```
 
+## 用状态检查器看一次结算失败
+
+向下滚动到「状态变化」，依次用 Riverpod 加购、用 Cubit 切换优惠券，再用 Bloc 结算。打开「状态检查器」，刚才的操作会出现在同一条时间线上。
+
+| 找到触发状态变化的事件 | 只看发生变化的字段 |
+| :--: | :--: |
+| <img src="example/screenshots/state-zh.png" width="290" alt="三个框架的状态时间线"> | <img src="example/screenshots/checkout-zh.png" width="290" alt="结算失败时变化的两个字段"> |
+
+- 打开 `cartProvider`，可以看到第二件商品让小计达到免运门槛，`shipping.feeCents` 从 499 变成 0。
+- 打开 `PlaceOrder` 对应的 `submitting → failed` 记录，点「只看变化」。商品数量和优惠券保持不变，变化的是 `status` 和 `errorCode`。
+
 ## 接入自己的应用
 
 ```sh
@@ -47,6 +59,17 @@ void main() => runApp(const DebugKit(child: MyApp()));
 ```
 
 `DebugKit` 默认只在 Debug 模式启用。它会记录启用后新建的 `dart:io` HTTP 客户端流量。日志可以用 `debugPrint` 输出，也可以通过 `DebugKit.log('提交订单', tag: 'Checkout')` 添加标签。
+
+### 接入状态管理
+
+按项目需要选择扩展。主包不依赖状态管理框架，两种扩展也可以同时使用。
+
+| 框架 | 扩展 | 接入位置 |
+| --- | --- | --- |
+| Bloc / Cubit | [`flutter_debug_dock_bloc`](packages/flutter_debug_dock_bloc/README.md) | 创建第一个 Bloc 或 Cubit 前调用 `DebugKitBlocObserver.install()`，保留已有观察器。 |
+| Riverpod 3 | [`flutter_debug_dock_riverpod`](packages/flutter_debug_dock_riverpod/README.md) | 给根 `ProviderScope` 的 `observers` 添加 `DebugKitRiverpodObserver()`。 |
+
+时间线默认在内存中保留最近 200 条记录，可以按事件搜索、单独查看某个实例、筛选错误、暂停采集和复制单条 JSON。默认只记录名称、类型、时间和生命周期等信息。需要比较业务数据时，用 `StateCollector(snapshot: ...)` 明确选择允许展示的字段，再将同一个采集器传给观察器和控制器。可参考[字段选择示例](example/lib/state_playground.dart)和[初始化代码](example/lib/main.dart)。
 
 ### 选择面板语言
 

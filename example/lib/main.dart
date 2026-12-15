@@ -7,19 +7,22 @@ import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_debug_dock/flutter_debug_dock.dart';
+import 'package:flutter_debug_dock_bloc/flutter_debug_dock_bloc.dart';
 import 'package:flutter_debug_dock_dio/flutter_debug_dock_dio.dart';
+import 'package:flutter_debug_dock_riverpod/flutter_debug_dock_riverpod.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 
 import 'l10n/generated/demo_localizations.dart';
+import 'state_playground.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const DebugKitPlaygroundApp());
 }
 
-/// Interactive showcase app demonstrating `flutter_debug_dock` and
-/// `flutter_debug_dock_dio` with deterministic offline mocks.
+/// Offline showcase for Debug Dock, Dio, Bloc, Cubit and Riverpod.
 class DebugKitPlaygroundApp extends StatefulWidget {
   /// Creates the example application.
   const DebugKitPlaygroundApp({super.key, this.controller});
@@ -55,6 +58,9 @@ class _DebugKitPlaygroundAppState extends State<DebugKitPlaygroundApp> {
 
   late final DebugKitController _controller;
   late final Dio _dio;
+  late final VoidCallback _detachBloc;
+  late final DebugKitRiverpodObserver _riverpod;
+  late final bool _ownsController;
   late final MapStorageAdapter _prefs;
   late DebugStorageAdapter _prefsStorage;
   late DebugEnvOption _currentEnv;
@@ -64,7 +70,20 @@ class _DebugKitPlaygroundAppState extends State<DebugKitPlaygroundApp> {
   @override
   void initState() {
     super.initState();
-    _controller = widget.controller ?? DebugKit.I;
+    _ownsController = widget.controller == null;
+    _controller =
+        widget.controller ??
+        DebugKitController(
+          stateCollector: StateCollector(snapshot: demoSnapshot),
+        );
+    _detachBloc = DebugKitBlocObserver.install(
+      collector: _controller.stateCollector,
+      enabled: true,
+    );
+    _riverpod = DebugKitRiverpodObserver(
+      collector: _controller.stateCollector,
+      enabled: true,
+    );
     _prefs = MapStorageAdapter(
       initialData: <String, Object?>{
         'auth_token': 'sample-token-only',
@@ -125,7 +144,10 @@ class _DebugKitPlaygroundAppState extends State<DebugKitPlaygroundApp> {
   @override
   void dispose() {
     _controller.removeListener(_syncLanguage);
+    _detachBloc();
+    _riverpod.detach();
     _dio.close(force: true);
+    if (_ownsController) _controller.dispose();
     super.dispose();
   }
 
@@ -309,36 +331,43 @@ class _DebugKitPlaygroundAppState extends State<DebugKitPlaygroundApp> {
           onInvoke: (_) => _emitConsoleLogs(),
         ),
       ],
-      child: MaterialApp(
-        title: _strings.lab,
-        locale: _locale,
-        supportedLocales: DemoLocalizations.supportedLocales,
-        localizationsDelegates: const [
-          DemoLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF006FEE),
-            brightness: Brightness.light,
+      child: ProviderScope(
+        observers: [_riverpod],
+        child: MaterialApp(
+          title: _strings.lab,
+          locale: _locale,
+          supportedLocales: DemoLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            DemoLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF006FEE),
+              brightness: Brightness.light,
+            ),
+            useMaterial3: true,
           ),
-          useMaterial3: true,
-        ),
-        home: _PlaygroundHomePage(
-          currentEnv: _currentEnv,
-          lastActionSummary: _lastActionSummary(_strings),
-          onLocaleChanged: _controller.setLocale,
-          onGetProfile: _sendGetProfile,
-          onPostOrder: _sendPostOrder,
-          onSlowRequest: _sendSlowRequest,
-          onErrorRequest: _sendErrorRequest,
-          onEmitLogs: _emitConsoleLogs,
-          onEmitChannels: _emitChannelEvents,
-          onSimulateJank: _simulateFrameJank,
-          onOpenDebugKit: _controller.openDock,
+          home: _PlaygroundHomePage(
+            statePlayground: StatePlayground(
+              dio: _dio,
+              controller: _controller,
+            ),
+            currentEnv: _currentEnv,
+            lastActionSummary: _lastActionSummary(_strings),
+            onLocaleChanged: _controller.setLocale,
+            onGetProfile: _sendGetProfile,
+            onPostOrder: _sendPostOrder,
+            onSlowRequest: _sendSlowRequest,
+            onErrorRequest: _sendErrorRequest,
+            onEmitLogs: _emitConsoleLogs,
+            onEmitChannels: _emitChannelEvents,
+            onSimulateJank: _simulateFrameJank,
+            onOpenDebugKit: _controller.openDock,
+          ),
         ),
       ),
     );
@@ -347,6 +376,7 @@ class _DebugKitPlaygroundAppState extends State<DebugKitPlaygroundApp> {
 
 class _PlaygroundHomePage extends StatelessWidget {
   const _PlaygroundHomePage({
+    required this.statePlayground,
     required this.currentEnv,
     required this.lastActionSummary,
     required this.onGetProfile,
@@ -360,6 +390,7 @@ class _PlaygroundHomePage extends StatelessWidget {
     required this.onLocaleChanged,
   });
 
+  final Widget statePlayground;
   final DebugEnvOption currentEnv;
   final String lastActionSummary;
   final VoidCallback onGetProfile;
@@ -523,6 +554,12 @@ class _PlaygroundHomePage extends StatelessWidget {
                 ],
               ),
             ],
+          ),
+          const SizedBox(height: 14),
+          _LabSection(
+            title: strings.stateTitle,
+            subtitle: strings.stateHint,
+            children: [statePlayground],
           ),
           const SizedBox(height: 14),
           _LabSection(

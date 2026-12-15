@@ -144,4 +144,23 @@ class DemoLocalizationsEn extends DemoLocalizations {
 
   @override
   String get boxB => 'Target Box B\n24px gap test';
+
+  @override
+  String get stateTitle => 'State changes';
+
+  @override
+  String get stateHint =>
+      'Add an item, toggle a coupon or try a failed checkout. Inspect the changes in the dock.';
+
+  @override
+  String get stateCart => 'Add item';
+
+  @override
+  String get stateCoupon => 'Toggle coupon';
+
+  @override
+  String get stateCheckout => 'Checkout';
+
+  @override
+  String get stateOpen => 'State Inspector';
 }

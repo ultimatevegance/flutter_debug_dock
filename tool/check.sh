@@ -7,6 +7,6 @@ dart format --output=none --set-exit-if-changed packages example/lib example/tes
 flutter analyze --no-pub --fatal-infos
 
 # Each component needs its own asset manifest, including Material shaders.
-for package in packages/flutter_debug_dock packages/flutter_debug_dock_dio example; do
+for package in packages/flutter_debug_dock{,_dio,_bloc,_riverpod} example; do
   (cd "$package" && flutter test --no-pub --reporter expanded)
 done

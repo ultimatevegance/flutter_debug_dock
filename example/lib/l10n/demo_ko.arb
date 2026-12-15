@@ -40,5 +40,11 @@
   "amber": "호박색",
   "crimson": "진홍",
   "boxA": "대상 A\n고정 후 측정",
-  "boxB": "대상 B\n간격 24px"
+  "boxB": "대상 B\n간격 24px",
+  "stateTitle": "상태 변경",
+  "stateHint": "상품 추가, 쿠폰 전환 또는 결제 실패를 시도한 후 패널에서 변경 사항을 확인하세요.",
+  "stateCart": "상품 추가",
+  "stateCoupon": "쿠폰 전환",
+  "stateCheckout": "결제",
+  "stateOpen": "상태 검사기"
 }
