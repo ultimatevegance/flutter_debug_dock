@@ -4,7 +4,7 @@
 
 A checkout button shows “Something went wrong.” Tap the floating bar, open **Network** and pick the last request. You can read the server’s JSON response, check how long it took and copy a filtered cURL command. Close the dock and continue from the same screen.
 
-[中文介绍](https://github.com/ultimatevegance/flutter_debug_dock#readme) · [Try the offline demo](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example) · [Dio integration](https://pub.dev/packages/flutter_debug_dock_dio)
+[中文介绍](https://github.com/ultimatevegance/flutter_debug_dock/blob/main/README.zh-CN.md) · [Try the offline demo](https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example) · [Dio integration](https://pub.dev/packages/flutter_debug_dock_dio)
 
 | Open the dock | Find a failed request | Inspect a widget |
 | :--: | :--: | :--: |
