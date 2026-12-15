@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import 'hero_button.dart';
 import 'hero_surface.dart';
@@ -32,7 +33,10 @@ class _ConfirmActionState extends State<ConfirmAction> {
   void _show() {
     if (_entry != null || widget.onConfirm == null) return;
     FocusManager.instance.primaryFocus?.unfocus();
-    final entry = OverlayEntry(builder: _buildPrompt);
+    final cancel = context.dockL10n.cancel;
+    final entry = OverlayEntry(
+      builder: (context) => _buildPrompt(context, cancel),
+    );
     _entry = entry;
     Overlay.of(context).insert(entry);
   }
@@ -63,7 +67,7 @@ class _ConfirmActionState extends State<ConfirmAction> {
   Widget build(BuildContext context) =>
       widget.builder(widget.onConfirm == null ? null : _show);
 
-  Widget _buildPrompt(BuildContext context) {
+  Widget _buildPrompt(BuildContext context, String cancel) {
     if (!mounted) return const SizedBox.shrink();
     final theme = HeroThemeScope.of(context);
     return Semantics(
@@ -77,7 +81,7 @@ class _ConfirmActionState extends State<ConfirmAction> {
               color: const Color(0x99000000),
               dismissible: true,
               onDismiss: _hide,
-              semanticsLabel: 'Cancel',
+              semanticsLabel: cancel,
             ),
             SafeArea(
               minimum: const EdgeInsets.all(16),
@@ -98,7 +102,7 @@ class _ConfirmActionState extends State<ConfirmAction> {
                             runSpacing: 8,
                             children: [
                               HeroButton(
-                                label: 'Cancel',
+                                label: cancel,
                                 onPressed: _hide,
                                 variant: HeroButtonVariant.flat,
                               ),

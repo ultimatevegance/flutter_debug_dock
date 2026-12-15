@@ -1,12 +1,14 @@
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../core/debug_kit_controller.dart';
 import '../core/debug_quick_action.dart';
 import '../core/debug_tool.dart';
+import '../l10n/dock_locale.dart';
 import '../theme/hero_color_scheme.dart';
 import '../theme/hero_theme.dart';
 import '../theme/hero_tokens.dart';
+import '../tools/tool_labels.dart';
 import '../ui/hero_button.dart';
 import '../ui/hero_chip.dart';
 import '../ui/hero_pressable.dart';
@@ -15,6 +17,7 @@ import '../ui/hero_snap_sheet.dart';
 import '../ui/hero_surface.dart';
 import '../ui/hero_tabs.dart';
 import '../ui/hero_toast.dart';
+import 'dock_builder.dart';
 
 /// HeroUI multi-detent bottom sheet serving as the DebugKit tool launcher
 /// and active panel container.
@@ -31,6 +34,7 @@ class DebugDockSheet extends StatefulWidget {
 
 class _DebugDockSheetState extends State<DebugDockSheet> {
   final TextEditingController _searchController = TextEditingController();
+  bool _choosingLanguage = false;
   DebugToolCategory _selectedCategory = DebugToolCategory.all;
 
   @override
@@ -41,9 +45,9 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: widget.controller,
-      builder: (BuildContext context, _) {
+    return DockBuilder(
+      controller: widget.controller,
+      builder: (BuildContext context) {
         final activeTool = widget.controller.activeSheetTool;
 
         return HeroSnapSheet(
@@ -54,6 +58,8 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
                   key: ValueKey<String>(activeTool.id),
                   child: activeTool.buildPanel(context, widget.controller),
                 )
+              : _choosingLanguage
+              ? _buildLanguages(context)
               : _buildLauncherBody(context),
         );
       },
@@ -71,7 +77,7 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
         children: <Widget>[
           HeroIconButton(
             icon: Icons.arrow_back_rounded,
-            tooltip: 'Back to tools',
+            tooltip: context.dockL10n.backToTools,
             onPressed: controller.closeActiveSheetTool,
           ),
           const SizedBox(width: HeroTokens.space2),
@@ -94,7 +100,7 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
           const SizedBox(width: HeroTokens.space2),
           Expanded(
             child: Text(
-              activeTool.title,
+              activeTool.labels(context).title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.titleLg,
@@ -103,13 +109,36 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
           HeroIconButton(
             icon: isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
             active: isPinned,
-            tooltip: isPinned ? 'Unpin tool' : 'Pin tool',
+            tooltip: isPinned
+                ? context.dockL10n.unpinTool
+                : context.dockL10n.pinTool,
             onPressed: () => controller.togglePinTool(activeTool.id),
           ),
           const SizedBox(width: HeroTokens.space2),
           HeroIconButton(
             icon: Icons.close_rounded,
-            tooltip: 'Close Debug Dock',
+            tooltip: context.dockL10n.closeDock,
+            onPressed: controller.closeDock,
+          ),
+        ],
+      );
+    }
+
+    if (_choosingLanguage) {
+      return Row(
+        children: [
+          HeroIconButton(
+            icon: Icons.arrow_back_rounded,
+            tooltip: context.dockL10n.backToTools,
+            onPressed: () => setState(() => _choosingLanguage = false),
+          ),
+          const SizedBox(width: HeroTokens.space2),
+          Expanded(
+            child: Text(context.dockL10n.language, style: theme.titleLg),
+          ),
+          HeroIconButton(
+            icon: Icons.close_rounded,
+            tooltip: context.dockL10n.closeDock,
             onPressed: controller.closeDock,
           ),
         ],
@@ -141,7 +170,11 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
             runSpacing: HeroTokens.space1,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('Debug Dock', style: theme.titleLg),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text('Debug Dock', style: theme.titleLg),
+              ),
               if (selectedEnv != null)
                 HeroChip(
                   label: selectedEnv.name,
@@ -162,18 +195,75 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
         ),
         const SizedBox(width: HeroTokens.space2),
         HeroIconButton(
+          key: const Key('debug_dock_language'),
+          icon: Icons.language_rounded,
+          tooltip: context.dockL10n.language,
+          onPressed: () => setState(() => _choosingLanguage = true),
+        ),
+        const SizedBox(width: HeroTokens.space2),
+        HeroIconButton(
           icon: theme.isDark
               ? Icons.light_mode_rounded
               : Icons.dark_mode_rounded,
-          tooltip: 'Toggle Debug Dock theme',
+          tooltip: context.dockL10n.toggleTheme,
           onPressed: controller.toggleThemeBrightness,
         ),
         const SizedBox(width: HeroTokens.space2),
         HeroIconButton(
           icon: Icons.close_rounded,
-          tooltip: 'Close Debug Dock',
+          tooltip: context.dockL10n.closeDock,
           onPressed: controller.closeDock,
         ),
+      ],
+    );
+  }
+
+  Widget _buildLanguages(BuildContext context) {
+    final theme = HeroThemeScope.of(context);
+    final controller = widget.controller;
+    return ListView(
+      padding: const EdgeInsets.all(HeroTokens.space3),
+      children: [
+        for (final locale in DockLocalizations.supportedLocales)
+          Semantics(
+            selected: controller.locale == locale,
+            child: HeroPressable(
+              key: ValueKey('debug_dock_language_${locale.toLanguageTag()}'),
+              onTap: () {
+                controller.setLocale(locale);
+                setState(() => _choosingLanguage = false);
+              },
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: HeroTokens.space3,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(HeroTokens.radiusMd),
+                  color: controller.locale == locale
+                      ? theme.colors.softTint(theme.colors.primary)
+                      : null,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        dockLanguageName(locale),
+                        style: theme.titleSm,
+                        locale: locale,
+                      ),
+                    ),
+                    if (controller.locale == locale)
+                      Icon(
+                        Icons.check_rounded,
+                        color: theme.colors.primary,
+                        size: 20,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -192,7 +282,10 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
           if (query.isEmpty) {
             return true;
           }
-          return tool.title.toLowerCase().contains(query) ||
+          final labels = tool.labels(context);
+          return labels.title.toLowerCase().contains(query) ||
+              labels.subtitle.toLowerCase().contains(query) ||
+              tool.title.toLowerCase().contains(query) ||
               tool.subtitle.toLowerCase().contains(query) ||
               tool.id.toLowerCase().contains(query) ||
               tool.keywords.any((String k) => k.toLowerCase().contains(query));
@@ -225,37 +318,37 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
           child: HeroSearchField(
             key: const Key('debug_kit_search_field'),
             controller: _searchController,
-            placeholder: 'Search tools, keywords, or quick actions...',
+            placeholder: context.dockL10n.searchTools,
             onChanged: (_) => setState(() {}),
           ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: HeroTokens.space3),
           child: HeroTabs<DebugToolCategory>(
-            items: const <HeroTabItem<DebugToolCategory>>[
+            items: <HeroTabItem<DebugToolCategory>>[
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.all,
-                label: 'All',
+                label: context.dockL10n.all,
               ),
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.inspect,
-                label: 'Inspect',
+                label: context.dockL10n.inspect,
               ),
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.network,
-                label: 'Network',
+                label: context.dockL10n.network,
               ),
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.logs,
-                label: 'Logs',
+                label: context.dockL10n.logs,
               ),
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.performance,
-                label: 'Perf',
+                label: context.dockL10n.perf,
               ),
               HeroTabItem<DebugToolCategory>(
                 value: DebugToolCategory.system,
-                label: 'System',
+                label: context.dockL10n.system,
               ),
             ],
             selectedValue: _selectedCategory,
@@ -282,7 +375,7 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
                 const SizedBox(height: HeroTokens.space3),
               ],
               if (matchingActions.isNotEmpty) ...<Widget>[
-                Text('Quick Actions', style: theme.labelXs),
+                Text(context.dockL10n.quickActions, style: theme.labelXs),
                 const SizedBox(height: HeroTokens.space2),
                 for (var i = 0; i < matchingActions.length; i++) ...<Widget>[
                   _DockQuickActionCard(
@@ -308,8 +401,8 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
                       ),
                       child: Text(
                         query.isEmpty
-                            ? 'No tools registered in this category.'
-                            : 'No tools or actions match "${_searchController.text}".',
+                            ? context.dockL10n.emptyCategory
+                            : context.dockL10n.noTools(_searchController.text),
                         style: theme.bodySm,
                       ),
                     ),
@@ -361,11 +454,12 @@ class _DebugDockSheetState extends State<DebugDockSheet> {
     DebugKitController controller,
     DebugQuickAction action,
   ) async {
+    final strings = context.dockL10n;
     try {
       await action.onInvoke(context);
     } catch (error) {
       controller.showToast(
-        'Action "${action.title}" failed: $error',
+        strings.actionFailed(action.title, error.toString()),
         tone: HeroToastTone.danger,
       );
     }
@@ -405,7 +499,7 @@ class _QuickAndPinnedStrip extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         children: <Widget>[
           HeroChip(
-            label: 'Layout Bounds',
+            label: context.dockL10n.layoutBounds,
             icon: Icons.border_all_rounded,
             selected: controller.layoutBoundsEnabled,
             tone: controller.layoutBoundsEnabled
@@ -419,7 +513,7 @@ class _QuickAndPinnedStrip extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           HeroChip(
-            label: 'Slow 2x',
+            label: context.dockL10n.slowTwice,
             icon: Icons.slow_motion_video_rounded,
             selected: slowActive,
             tone: slowActive ? HeroChipTone.warning : HeroChipTone.neutral,
@@ -430,7 +524,7 @@ class _QuickAndPinnedStrip extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           HeroChip(
-            label: 'Touch Dots',
+            label: context.dockL10n.touchDots,
             icon: Icons.touch_app_rounded,
             selected: controller.touchIndicatorEnabled,
             tone: controller.touchIndicatorEnabled
@@ -445,7 +539,7 @@ class _QuickAndPinnedStrip extends StatelessWidget {
           for (final DebugTool tool in pinnedTools) ...<Widget>[
             const SizedBox(width: 6),
             HeroChip(
-              label: tool.title,
+              label: tool.labels(context).title,
               icon: tool.icon,
               tone: HeroChipTone.secondary,
               variant: HeroChipVariant.flat,
@@ -512,8 +606,8 @@ class _DockQuickActionCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: HeroTokens.space2),
-          const HeroChip(
-            label: 'Action',
+          HeroChip(
+            label: context.dockL10n.action,
             tone: HeroChipTone.secondary,
             compact: true,
           ),
@@ -540,6 +634,7 @@ class _ToolGridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = HeroThemeScope.of(context);
     final colors = theme.colors;
+    final labels = tool.labels(context);
     final accent = _DebugDockSheetState._accentForCategory(
       tool.category,
       colors,
@@ -589,7 +684,9 @@ class _ToolGridCard extends StatelessWidget {
               HeroPressable(
                 onTap: onTogglePin,
                 child: Semantics(
-                  label: isPinned ? 'Unpin ${tool.title}' : 'Pin ${tool.title}',
+                  label: isPinned
+                      ? context.dockL10n.unpinNamed(labels.title)
+                      : context.dockL10n.pinNamed(labels.title),
                   child: SizedBox(
                     width: 24,
                     height: 24,
@@ -612,14 +709,14 @@ class _ToolGridCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                tool.title,
+                labels.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.titleSm,
               ),
               const SizedBox(height: 2),
               Text(
-                tool.subtitle,
+                labels.subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.bodySm.copyWith(fontSize: 11.5),

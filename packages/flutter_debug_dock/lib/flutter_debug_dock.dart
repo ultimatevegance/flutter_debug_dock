@@ -10,7 +10,7 @@ export 'src/core/debug_collector.dart';
 export 'src/core/debug_env_option.dart';
 export 'src/core/debug_kit_controller.dart';
 export 'src/core/debug_quick_action.dart';
-export 'src/core/debug_storage_adapter.dart';
+export 'src/core/debug_storage_adapter.dart' hide MapStorageLabel;
 export 'src/core/debug_tool.dart';
 export 'src/core/ring_buffer.dart';
 export 'src/shell/debug_dock_sheet.dart';

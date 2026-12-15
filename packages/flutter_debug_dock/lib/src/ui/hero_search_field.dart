@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart'
     show Icons, InputBorder, InputDecoration, TextField;
 import 'package:flutter/widgets.dart';
 
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import '../theme/hero_tokens.dart';
 
@@ -12,7 +13,7 @@ class HeroSearchField extends StatefulWidget {
   const HeroSearchField({
     super.key,
     required this.controller,
-    this.placeholder = 'Search...',
+    this._placeholder,
     this.onChanged,
     this.trailing,
     this.autofocus = false,
@@ -21,8 +22,10 @@ class HeroSearchField extends StatefulWidget {
   /// Text controller managed by the caller.
   final TextEditingController controller;
 
-  /// Hint text shown when empty.
-  final String placeholder;
+  final String? _placeholder;
+
+  /// Custom hint or the English default. The built-in hint follows the dock.
+  String get placeholder => _placeholder ?? 'Search...';
 
   /// Called when the query changes.
   final ValueChanged<String>? onChanged;
@@ -115,7 +118,7 @@ class _HeroSearchFieldState extends State<HeroSearchField> {
                 isDense: true,
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.zero,
-                hintText: widget.placeholder,
+                hintText: widget._placeholder ?? context.dockL10n.search,
                 hintStyle: TextStyle(
                   fontSize: 13,
                   color: colors.foregroundSubtle,

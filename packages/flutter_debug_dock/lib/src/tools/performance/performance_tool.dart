@@ -1,11 +1,12 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../collectors/performance_collector.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
 import '../../ui/hero_button.dart';
@@ -88,22 +89,24 @@ class _PerformancePanel extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: _MetricTile(
-                      label: 'Live FPS',
+                      label: context.dockL10n.liveFps,
                       value: '${hud.fps}',
                       unit: 'fps',
                       subtitle: collector.isPaused
-                          ? 'Recording paused'
-                          : '${samples.length} samples',
+                          ? context.dockL10n.paused
+                          : context.dockL10n.samples(samples.length),
                       accentColor: fpsColor,
                     ),
                   ),
                   const SizedBox(width: HeroTokens.space2),
                   Expanded(
                     child: _MetricTile(
-                      label: 'UI Thread',
+                      label: context.dockL10n.uiThread,
                       value: stats.avgUiMs.toStringAsFixed(1),
                       unit: 'ms',
-                      subtitle: 'Max ${stats.maxUiMs.toStringAsFixed(1)} ms',
+                      subtitle: context.dockL10n.maxMs(
+                        stats.maxUiMs.toStringAsFixed(1),
+                      ),
                       accentColor: colors.primary,
                     ),
                   ),
@@ -114,21 +117,22 @@ class _PerformancePanel extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: _MetricTile(
-                      label: 'Raster Thread',
+                      label: context.dockL10n.rasterThread,
                       value: stats.avgRasterMs.toStringAsFixed(1),
                       unit: 'ms',
-                      subtitle:
-                          'Max ${stats.maxRasterMs.toStringAsFixed(1)} ms',
+                      subtitle: context.dockL10n.maxMs(
+                        stats.maxRasterMs.toStringAsFixed(1),
+                      ),
                       accentColor: colors.secondary,
                     ),
                   ),
                   const SizedBox(width: HeroTokens.space2),
                   Expanded(
                     child: _MetricTile(
-                      label: 'Memory RSS',
+                      label: context.dockL10n.memoryRss,
                       value: hud.memoryMb.toStringAsFixed(1),
                       unit: 'MB',
-                      subtitle: 'Jank: ${hud.jankCount}',
+                      subtitle: context.dockL10n.jankCount(hud.jankCount),
                       accentColor: hud.jankCount > 0
                           ? colors.danger
                           : colors.foreground,
@@ -148,7 +152,7 @@ class _PerformancePanel extends StatelessWidget {
                       children: <Widget>[
                         Expanded(
                           child: Text(
-                            'Frame-Time Sparkline',
+                            context.dockL10n.frameTimes,
                             style: theme.titleSm,
                           ),
                         ),
@@ -167,8 +171,14 @@ class _PerformancePanel extends StatelessWidget {
                       runSpacing: 4,
                       children: <Widget>[
                         _LegendDot(color: colors.primary, label: 'UI'),
-                        _LegendDot(color: colors.secondary, label: 'Raster'),
-                        _LegendDot(color: colors.danger, label: 'Jank'),
+                        _LegendDot(
+                          color: colors.secondary,
+                          label: context.dockL10n.raster,
+                        ),
+                        _LegendDot(
+                          color: colors.danger,
+                          label: context.dockL10n.jank,
+                        ),
                       ],
                     ),
                     const SizedBox(height: HeroTokens.space2),
@@ -177,6 +187,7 @@ class _PerformancePanel extends StatelessWidget {
                       width: double.infinity,
                       child: CustomPaint(
                         painter: _FrameSparklinePainter(
+                          emptyLabel: context.dockL10n.waitingFrames,
                           samples: samples,
                           budgetMs: collector.frameBudgetMs,
                           uiColor: colors.primary,
@@ -196,7 +207,9 @@ class _PerformancePanel extends StatelessWidget {
                 children: <Widget>[
                   Expanded(
                     child: HeroButton(
-                      label: collector.isPaused ? 'Resume' : 'Pause',
+                      label: collector.isPaused
+                          ? context.dockL10n.resume
+                          : context.dockL10n.pause,
                       icon: collector.isPaused
                           ? Icons.play_arrow_rounded
                           : Icons.pause_rounded,
@@ -210,8 +223,8 @@ class _PerformancePanel extends StatelessWidget {
                         collector.setPaused(nextPaused);
                         controller.showToast(
                           nextPaused
-                              ? 'Frame recording paused'
-                              : 'Frame recording resumed',
+                              ? context.dockL10n.framesPaused
+                              : context.dockL10n.framesResumed,
                           tone: HeroToastTone.info,
                         );
                       },
@@ -220,7 +233,7 @@ class _PerformancePanel extends StatelessWidget {
                   const SizedBox(width: HeroTokens.space2),
                   Expanded(
                     child: HeroButton(
-                      label: 'Memory',
+                      label: context.dockL10n.memory,
                       icon: Icons.memory_rounded,
                       size: HeroButtonSize.sm,
                       variant: HeroButtonVariant.flat,
@@ -228,7 +241,11 @@ class _PerformancePanel extends StatelessWidget {
                       onPressed: () {
                         collector.sampleMemoryNow();
                         controller.showToast(
-                          'Memory sampled: ${collector.hudMetrics.value.memoryMb.toStringAsFixed(1)} MB',
+                          context.dockL10n.sampled(
+                            collector.hudMetrics.value.memoryMb.toStringAsFixed(
+                              1,
+                            ),
+                          ),
                           tone: HeroToastTone.info,
                         );
                       },
@@ -237,7 +254,7 @@ class _PerformancePanel extends StatelessWidget {
                   const SizedBox(width: HeroTokens.space2),
                   Expanded(
                     child: HeroButton(
-                      label: 'Reset',
+                      label: context.dockL10n.reset,
                       icon: Icons.refresh_rounded,
                       size: HeroButtonSize.sm,
                       variant: HeroButtonVariant.danger,
@@ -245,7 +262,7 @@ class _PerformancePanel extends StatelessWidget {
                       onPressed: () {
                         collector.clear();
                         controller.showToast(
-                          'Performance stats reset',
+                          context.dockL10n.statsReset,
                           tone: HeroToastTone.info,
                         );
                       },
@@ -261,10 +278,13 @@ class _PerformancePanel extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text('Performance Overlay', style: theme.titleSm),
+                          Text(
+                            context.dockL10n.performanceOverlay,
+                            style: theme.titleSm,
+                          ),
                           const SizedBox(height: 2),
                           Text(
-                            'Show Flutter native GPU & UI frame graphs',
+                            context.dockL10n.showGraphs,
                             style: theme.bodySm,
                           ),
                         ],
@@ -427,7 +447,7 @@ class _LegendDot extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 5),
-        Text(label, style: theme.labelXs),
+        Flexible(child: Text(label, style: theme.labelXs)),
       ],
     );
   }
@@ -435,6 +455,7 @@ class _LegendDot extends StatelessWidget {
 
 class _FrameSparklinePainter extends CustomPainter {
   _FrameSparklinePainter({
+    required this.emptyLabel,
     required this.samples,
     required this.budgetMs,
     required this.uiColor,
@@ -452,6 +473,7 @@ class _FrameSparklinePainter extends CustomPainter {
   final Color jankColor;
   final Color budgetColor;
   final Color gridColor;
+  final String emptyLabel;
   final Color labelColor;
 
   static const int _maxSamples = 120;
@@ -508,7 +530,7 @@ class _FrameSparklinePainter extends CustomPainter {
     if (visible.isEmpty) {
       final emptyPainter = TextPainter(
         text: TextSpan(
-          text: 'Waiting for frame timings...',
+          text: emptyLabel,
           style: TextStyle(fontSize: 11, color: labelColor),
         ),
         textDirection: TextDirection.ltr,
@@ -655,7 +677,8 @@ class _FrameSparklinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _FrameSparklinePainter oldDelegate) {
-    if (oldDelegate.samples.length != samples.length ||
+    if (oldDelegate.emptyLabel != emptyLabel ||
+        oldDelegate.samples.length != samples.length ||
         oldDelegate.budgetMs != budgetMs ||
         oldDelegate.uiColor != uiColor ||
         oldDelegate.rasterColor != rasterColor ||

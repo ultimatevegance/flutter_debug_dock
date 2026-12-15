@@ -1,13 +1,14 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../collectors/channel_collector.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
 import '../../ui/hero_button.dart';
@@ -62,14 +63,17 @@ class ChannelTool extends DebugTool {
 }
 
 enum _ChannelFilter {
-  all('All'),
-  dartToNative('Dart → Native'),
-  nativeToDart('Native → Dart'),
-  errors('Errors');
+  all,
+  dartToNative,
+  nativeToDart,
+  errors;
 
-  const _ChannelFilter(this.label);
-
-  final String label;
+  String label(DockLocalizations strings) => switch (this) {
+    all => strings.all,
+    dartToNative => strings.dartToNative,
+    nativeToDart => strings.nativeToDart,
+    errors => strings.errors,
+  };
 }
 
 class _ChannelPanel extends StatefulWidget {
@@ -116,7 +120,7 @@ class _ChannelPanelState extends State<_ChannelPanel> {
     _expandedIds.clear();
     widget.controller.channelCollector.clear();
     widget.controller.showToast(
-      'Channel logs cleared',
+      context.dockL10n.channelCleared,
       tone: HeroToastTone.info,
     );
   }
@@ -159,13 +163,13 @@ class _ChannelPanelState extends State<_ChannelPanel> {
                       Expanded(
                         child: HeroSearchField(
                           controller: _searchController,
-                          placeholder: 'Filter by channel or method...',
+                          placeholder: context.dockL10n.filterChannels,
                           onChanged: (value) => setState(() => _query = value),
                         ),
                       ),
                       const SizedBox(width: HeroTokens.space2),
                       HeroButton(
-                        label: 'Clear',
+                        label: context.dockL10n.clear,
                         icon: Icons.delete_outline_rounded,
                         size: HeroButtonSize.sm,
                         variant: HeroButtonVariant.danger,
@@ -228,7 +232,7 @@ class _ChannelPanelState extends State<_ChannelPanel> {
                           onToggleExpand: () => _toggleExpanded(record.id),
                           onCopyText: _copyText,
                           onJsonLeafCopied: () => widget.controller.showToast(
-                            'Value copied to clipboard',
+                            context.dockL10n.valueCopied,
                             tone: HeroToastTone.success,
                           ),
                         );
@@ -248,7 +252,7 @@ class _ChannelPanelState extends State<_ChannelPanel> {
   }) {
     final selected = _filter == filter;
     return HeroChip(
-      label: '${filter.label} ($count)',
+      label: '${filter.label(context.dockL10n)} ($count)',
       tone: selected ? tone : HeroChipTone.neutral,
       variant: selected ? HeroChipVariant.flat : HeroChipVariant.bordered,
       selected: selected,
@@ -361,7 +365,9 @@ class _ChannelRecordCard extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: <Widget>[
                     HeroChip(
-                      label: record.direction.label,
+                      label: isOutgoing
+                          ? context.dockL10n.dartToNative
+                          : context.dockL10n.nativeToDart,
                       tone: isOutgoing
                           ? HeroChipTone.primary
                           : HeroChipTone.secondary,
@@ -371,31 +377,28 @@ class _ChannelRecordCard extends StatelessWidget {
                       compact: true,
                     ),
                     if (record.isError)
-                      const HeroChip(
-                        label: 'ERROR',
+                      HeroChip(
+                        label: context.dockL10n.errorLevel.toUpperCase(),
                         tone: HeroChipTone.danger,
                         compact: true,
                       ),
+                    if (record.durationMs != null)
+                      Text(
+                        '${record.durationMs}ms',
+                        style: HeroTokens.monoStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: colors.foregroundMuted,
+                        ),
+                      ),
+                    Text(
+                      _formatTimestamp(record.timestamp),
+                      style: HeroTokens.monoStyle(
+                        fontSize: 11,
+                        color: colors.foregroundSubtle,
+                      ),
+                    ),
                   ],
-                ),
-              ),
-              const SizedBox(width: 6),
-              if (record.durationMs != null) ...<Widget>[
-                Text(
-                  '${record.durationMs}ms',
-                  style: HeroTokens.monoStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: colors.foregroundMuted,
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                _formatTimestamp(record.timestamp),
-                style: HeroTokens.monoStyle(
-                  fontSize: 11,
-                  color: colors.foregroundSubtle,
                 ),
               ),
               const SizedBox(width: 4),
@@ -435,33 +438,33 @@ class _ChannelRecordCard extends StatelessWidget {
             const SizedBox(height: HeroTokens.space2),
             if (record.isError) ...<Widget>[
               _ErrorBannerCard(
-                message: record.errorMessage ?? 'Channel invocation failed',
+                message: record.errorMessage ?? context.dockL10n.channelFailed,
                 onCopy: () => onCopyText(
-                  record.errorMessage ?? 'Channel invocation failed',
-                  'Error message copied',
+                  record.errorMessage ?? context.dockL10n.channelFailed,
+                  context.dockL10n.copiedError,
                 ),
               ),
               const SizedBox(height: HeroTokens.space2),
             ],
             _PayloadSection(
-              title: 'Arguments',
-              emptyLabel: 'No arguments',
+              title: context.dockL10n.arguments,
+              emptyLabel: context.dockL10n.noArguments,
               payload: record.arguments,
               onCopyAll: () => onCopyText(
                 _serializePayload(record.arguments),
-                'Arguments copied',
+                context.dockL10n.argumentsCopied,
               ),
               onJsonLeafCopied: onJsonLeafCopied,
             ),
             if (!record.isError || record.result != null) ...<Widget>[
               const SizedBox(height: HeroTokens.space2),
               _PayloadSection(
-                title: 'Result',
+                title: context.dockL10n.result,
                 emptyLabel: 'null (void)',
                 payload: record.result,
                 onCopyAll: () => onCopyText(
                   _serializePayload(record.result),
-                  'Result copied',
+                  context.dockL10n.resultCopied,
                 ),
                 onJsonLeafCopied: onJsonLeafCopied,
               ),
@@ -578,7 +581,7 @@ class _PayloadSection extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            'Copy',
+                            context.dockL10n.copy,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -660,16 +663,16 @@ class _ChannelEmptyState extends StatelessWidget {
                   color: colors.foregroundSubtle,
                 ),
                 const SizedBox(height: HeroTokens.space2),
-                Text('No matching channel calls', style: theme.titleSm),
+                Text(context.dockL10n.noChannelMatches, style: theme.titleSm),
                 const SizedBox(height: HeroTokens.space1),
                 Text(
-                  'Try adjusting the direction filter or search text.',
+                  context.dockL10n.adjustChannels,
                   textAlign: TextAlign.center,
                   style: theme.bodySm,
                 ),
                 const SizedBox(height: HeroTokens.space3),
                 HeroButton(
-                  label: 'Reset Filters',
+                  label: context.dockL10n.resetFilters,
                   size: HeroButtonSize.sm,
                   variant: HeroButtonVariant.flat,
                   onPressed: onResetFilters,
@@ -694,31 +697,28 @@ class _ChannelEmptyState extends StatelessWidget {
                 const SizedBox(width: HeroTokens.space2),
                 Expanded(
                   child: Text(
-                    'No platform channel messages yet',
+                    context.dockL10n.emptyChannels,
                     style: theme.titleSm,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: HeroTokens.space2),
-            Text(
-              'Capture MethodChannel & BinaryMessenger calls using either approach:',
-              style: theme.bodySm,
-            ),
+            Text(context.dockL10n.captureChannels, style: theme.bodySm),
             const SizedBox(height: HeroTokens.space3),
             Text(
-              '1. Trace individual MethodChannel calls',
+              context.dockL10n.traceChannel,
               style: theme.labelXs.copyWith(color: colors.foreground),
             ),
             const SizedBox(height: 6),
             _CodeSnippetBox(
               code: _traceSnippet,
               onTap: () =>
-                  onCopySnippet(_traceSnippet, 'traceInvoke snippet copied'),
+                  onCopySnippet(_traceSnippet, context.dockL10n.traceCopied),
             ),
             const SizedBox(height: HeroTokens.space3),
             Text(
-              '2. Auto-capture all BinaryMessenger traffic at startup',
+              context.dockL10n.traceAll,
               style: theme.labelXs.copyWith(color: colors.foreground),
             ),
             const SizedBox(height: 6),
@@ -726,7 +726,7 @@ class _ChannelEmptyState extends StatelessWidget {
               code: _bindingSnippet,
               onTap: () => onCopySnippet(
                 _bindingSnippet,
-                'DebugKitWidgetsBinding snippet copied',
+                context.dockL10n.bindingCopied,
               ),
             ),
           ],

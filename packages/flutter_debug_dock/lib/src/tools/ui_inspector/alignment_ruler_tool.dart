@@ -1,12 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart' show Colors, Icons;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Colors, Icons;
 
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_color_scheme.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
@@ -56,13 +57,12 @@ class AlignmentRulerTool extends DebugTool {
 }
 
 enum _LayoutGridMode {
-  off(label: 'Grid: Off', step: 0),
-  px8(label: 'Grid: 8px', step: 8),
-  px16(label: 'Grid: 16px', step: 16);
+  off(0),
+  px8(8),
+  px16(16);
 
-  const _LayoutGridMode({required this.label, required this.step});
+  const _LayoutGridMode(this.step);
 
-  final String label;
   final double step;
 
   _LayoutGridMode next() {
@@ -492,6 +492,7 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
                 onPanCancel: () => setState(() => _isDragging = false),
                 child: CustomPaint(
                   painter: _AlignmentRulerPainter(
+                    strings: context.dockL10n,
                     position: pos,
                     gridStep: _gridMode.step,
                     safePadding: _showSafeArea ? mq.padding : EdgeInsets.zero,
@@ -554,7 +555,7 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               Text(
-                'Align Ruler',
+                context.dockL10n.ruler,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -563,7 +564,7 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
               ),
               if (_snappedWidgetName != null)
                 HeroChip(
-                  label: 'Snap: $_snappedWidgetName',
+                  label: context.dockL10n.snapped(_snappedWidgetName!),
                   tone: HeroChipTone.success,
                   variant: HeroChipVariant.dot,
                   compact: true,
@@ -578,7 +579,9 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
               : Icons.vertical_align_top_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: _dockAtTop ? 'Move card to bottom' : 'Move card to top',
+          tooltip: _dockAtTop
+              ? context.dockL10n.moveDown
+              : context.dockL10n.moveUp,
           onPressed: () => setState(() => _dockAtTop = !_dockAtTop),
         ),
         const SizedBox(width: 6),
@@ -586,7 +589,7 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
           icon: Icons.close_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: 'Close Align Ruler',
+          tooltip: context.dockL10n.closeRuler,
           onPressed: () => widget.controller.closeActiveOverlayTool(),
         ),
       ],
@@ -600,24 +603,34 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
     required double top,
     required double bottom,
   }) {
-    return Row(
-      children: <Widget>[
-        Expanded(
-          child: _CoordBadge(axis: 'L', value: left, colors: colors),
-        ),
-        const SizedBox(width: 6),
-        Expanded(
-          child: _CoordBadge(axis: 'R', value: right, colors: colors),
-        ),
-        const SizedBox(width: 6),
-        Expanded(
-          child: _CoordBadge(axis: 'T', value: top, colors: colors),
-        ),
-        const SizedBox(width: 6),
-        Expanded(
-          child: _CoordBadge(axis: 'B', value: bottom, colors: colors),
-        ),
-      ],
+    final strings = context.dockL10n;
+    final distances = [
+      (strings.leftAxis, left),
+      (strings.rightAxis, right),
+      (strings.topAxis, top),
+      (strings.bottomAxis, bottom),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = 6.0;
+        final columns =
+            constraints.maxWidth <
+                22 * MediaQuery.textScalerOf(context).scale(12)
+            ? 2
+            : 4;
+        final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final (axis, value) in distances)
+              SizedBox(
+                width: width,
+                child: _CoordBadge(axis: axis, value: value, colors: colors),
+              ),
+          ],
+        );
+      },
     );
   }
 
@@ -631,9 +644,11 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(
-              'Snap',
-              style: theme.bodySm.copyWith(color: colors.foreground),
+            Flexible(
+              child: Text(
+                context.dockL10n.snap,
+                style: theme.bodySm.copyWith(color: colors.foreground),
+              ),
             ),
             const SizedBox(width: 6),
             HeroSwitch(
@@ -652,7 +667,9 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
           ],
         ),
         HeroChip(
-          label: _gridMode.label,
+          label: _gridMode == _LayoutGridMode.off
+              ? context.dockL10n.gridOff
+              : context.dockL10n.gridSize(_gridMode.step.toInt()),
           icon: Icons.grid_on_rounded,
           tone: _gridMode == _LayoutGridMode.off
               ? HeroChipTone.neutral
@@ -664,9 +681,11 @@ class _AlignmentRulerOverlayState extends State<_AlignmentRulerOverlay> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(
-              'SafeArea',
-              style: theme.bodySm.copyWith(color: colors.foreground),
+            Flexible(
+              child: Text(
+                context.dockL10n.safeArea,
+                style: theme.bodySm.copyWith(color: colors.foreground),
+              ),
             ),
             const SizedBox(width: 6),
             HeroSwitch(
@@ -732,6 +751,7 @@ class _CoordBadge extends StatelessWidget {
 
 class _AlignmentRulerPainter extends CustomPainter {
   const _AlignmentRulerPainter({
+    required this.strings,
     required this.position,
     required this.gridStep,
     required this.safePadding,
@@ -742,6 +762,7 @@ class _AlignmentRulerPainter extends CustomPainter {
   });
 
   final Offset position;
+  final DockLocalizations strings;
   final double gridStep;
   final EdgeInsets safePadding;
   final bool showSafeArea;
@@ -837,7 +858,7 @@ class _AlignmentRulerPainter extends CustomPainter {
     if (padding.top > 0) {
       drawRegion(
         Rect.fromLTWH(0, 0, size.width, padding.top),
-        'Top ${_formatPx(padding.top)}',
+        strings.topPadding(_formatPx(padding.top)),
       );
     }
     if (padding.bottom > 0) {
@@ -848,7 +869,7 @@ class _AlignmentRulerPainter extends CustomPainter {
           size.width,
           padding.bottom,
         ),
-        'Bottom ${_formatPx(padding.bottom)}',
+        strings.bottomPadding(_formatPx(padding.bottom)),
       );
     }
     if (padding.left > 0) {
@@ -859,7 +880,7 @@ class _AlignmentRulerPainter extends CustomPainter {
           padding.left,
           math.max(0.0, size.height - padding.top - padding.bottom),
         ),
-        'L ${_formatPx(padding.left)}',
+        '${strings.leftAxis} ${_formatPx(padding.left)}',
       );
     }
     if (padding.right > 0) {
@@ -870,7 +891,7 @@ class _AlignmentRulerPainter extends CustomPainter {
           padding.right,
           math.max(0.0, size.height - padding.top - padding.bottom),
         ),
-        'R ${_formatPx(padding.right)}',
+        '${strings.rightAxis} ${_formatPx(padding.right)}',
       );
     }
   }
@@ -1054,7 +1075,8 @@ class _AlignmentRulerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_AlignmentRulerPainter oldDelegate) {
-    return oldDelegate.position != position ||
+    return oldDelegate.strings != strings ||
+        oldDelegate.position != position ||
         oldDelegate.gridStep != gridStep ||
         oldDelegate.safePadding != safePadding ||
         oldDelegate.showSafeArea != showSafeArea ||

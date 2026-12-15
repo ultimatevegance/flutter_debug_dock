@@ -1,10 +1,8 @@
 import 'dart:io' show Directory;
 
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show DefaultCupertinoLocalizations;
 import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb, listEquals;
 import 'package:material_ui/material_ui.dart'
-    show DefaultMaterialLocalizations, Material, MaterialType, Theme, ThemeData;
+    show Material, MaterialType, Theme, ThemeData;
 import 'package:flutter/widgets.dart';
 
 import '../collectors/console_collector.dart' show LogLevel;
@@ -15,6 +13,7 @@ import '../core/debug_kit_controller.dart';
 import '../core/debug_quick_action.dart';
 import '../core/debug_storage_adapter.dart';
 import '../core/debug_tool.dart';
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import '../tools/channel/channel_tool.dart';
 import '../tools/console/console_tool.dart';
@@ -28,6 +27,7 @@ import '../tools/ui_inspector/widget_inspector_tool.dart';
 import '../ui/hero_toast.dart';
 import 'debug_dock_sheet.dart';
 import 'debug_hud_pill.dart';
+import 'dock_builder.dart';
 import 'floating_overlay_bar.dart';
 import 'touch_indicator_overlay.dart';
 
@@ -40,6 +40,7 @@ class DebugKit extends StatefulWidget {
     required this.child,
     this.enabled = kDebugMode,
     this.controller,
+    this.locale,
     this.customTools = const <DebugTool>[],
     this.environments = const <DebugEnvOption>[],
     this.initialEnvironment,
@@ -53,6 +54,12 @@ class DebugKit extends StatefulWidget {
 
   /// Convenience accessor for the global [DebugKitController] singleton.
   static DebugKitController get I => DebugKitController.instance;
+
+  /// Available panel languages, with English first.
+  static const supportedLocales = DockLocalizations.supportedLocales;
+
+  /// Returns the native language name used in the panel's language picker.
+  static String languageName(Locale locale) => dockLanguageName(locale);
 
   /// Logs a structured message directly into the global DebugKit console.
   static void log(
@@ -80,6 +87,12 @@ class DebugKit extends StatefulWidget {
 
   /// Optional controller override; defaults to [DebugKitController.instance].
   final DebugKitController? controller;
+
+  /// Initial panel language, also applied when this option changes.
+  ///
+  /// If omitted, the controller language is used (English by default).
+  /// Calling [DebugKitController.setLocale] changes it at runtime.
+  final Locale? locale;
 
   /// Additional developer tools appended after the built-in tool suite.
   final List<DebugTool> customTools;
@@ -143,6 +156,9 @@ class _DebugKitState extends State<DebugKit> {
       _activate(controller);
       return;
     }
+    if (widget.locale != oldWidget.locale) {
+      controller.setLocale(widget.locale ?? defaultDockLocale);
+    }
     if (!listEquals(widget.customTools, oldWidget.customTools)) {
       _setCustomTools(controller);
     }
@@ -196,6 +212,7 @@ class _DebugKitState extends State<DebugKit> {
   void _activate(DebugKitController controller) {
     _activeController = controller;
     _restoreConfiguration = controller.saveConfiguration();
+    if (widget.locale case final language?) controller.setLocale(language);
     controller.registerTools(<DebugTool>[
       ConsoleTool(badgeListenable: controller.consoleCollector.errorBadge),
       NetworkTool(badgeListenable: controller.networkCollector.failureBadge),
@@ -408,12 +425,8 @@ class _DebugKitOverlayShellState extends State<_DebugKitOverlayShell> {
       child: MediaQuery.fromView(
         view: View.of(context),
         child: Localizations(
-          locale: const Locale('en', 'US'),
-          delegates: const <LocalizationsDelegate<dynamic>>[
-            DefaultMaterialLocalizations.delegate,
-            DefaultWidgetsLocalizations.delegate,
-            DefaultCupertinoLocalizations.delegate,
-          ],
+          locale: controller.locale,
+          delegates: dockDelegates,
           child: HeroThemeScope(
             data: HeroThemeData.fromBrightness(controller.themeBrightness),
             child: _ShellPropsScope(

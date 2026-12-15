@@ -1,3 +1,10 @@
+## 0.1.2
+
+- Switch the dock between English, Simplified Chinese, Traditional Chinese, Japanese, French, German, Spanish, Korean and Portuguese from the globe button. English is the default and fallback.
+- Choose a starting language with `DebugKit(locale: ...)` or switch at runtime with `DebugKit.I.setLocale(...)`. The host app keeps its own language.
+- Find built-in tools by their translated or English names. Logs, request payloads and app-provided labels keep their original text.
+- Keep console and inspection actions accessible on narrow screens.
+
 ## 0.1.1
 
 - Keep request status, transfer sizes and Copy URL visible on narrow screens and with larger text.

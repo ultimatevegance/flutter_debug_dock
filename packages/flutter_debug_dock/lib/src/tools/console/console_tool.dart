@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../collectors/console_collector.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_color_scheme.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
@@ -15,6 +16,7 @@ import '../../ui/hero_pressable.dart';
 import '../../ui/hero_search_field.dart';
 import '../../ui/hero_surface.dart';
 import '../../ui/hero_toast.dart';
+import '../../ui/toolbar_action.dart';
 
 /// Diagnostic sheet panel inspecting captured `debugPrint`, Flutter framework,
 /// platform errors, and programmatic logs.
@@ -62,15 +64,29 @@ class ConsoleTool extends DebugTool {
 }
 
 enum _ConsoleFilter {
-  all('All'),
-  debug('Debug'),
-  info('Info'),
-  warn('Warn'),
-  error('Error');
+  all,
+  debug,
+  info,
+  warn,
+  error;
 
-  const _ConsoleFilter(this.label);
+  String label(DockLocalizations strings) => switch (this) {
+    all => strings.all,
+    debug => strings.debugLevel,
+    info => strings.infoLevel,
+    warn => strings.warnLevel,
+    error => strings.errorLevel,
+  };
+}
 
-  final String label;
+extension on LogLevel {
+  String displayLabel(DockLocalizations strings) => switch (this) {
+    LogLevel.debug => strings.debugLevel,
+    LogLevel.info => strings.infoLevel,
+    LogLevel.warning => strings.warnLevel,
+    LogLevel.error => strings.errorLevel,
+    LogLevel.fatal => strings.fatalLevel,
+  };
 }
 
 class _ConsolePanel extends StatefulWidget {
@@ -146,7 +162,7 @@ class _ConsolePanelState extends State<_ConsolePanel> {
       return;
     }
     widget.controller.showToast(
-      'Log entry copied',
+      context.dockL10n.logCopied,
       tone: HeroToastTone.success,
     );
   }
@@ -164,7 +180,7 @@ class _ConsolePanelState extends State<_ConsolePanel> {
       return;
     }
     widget.controller.showToast(
-      'Copied ${entries.length} log${entries.length == 1 ? '' : 's'}',
+      context.dockL10n.logsCopied(entries.length),
       tone: HeroToastTone.success,
     );
   }
@@ -174,7 +190,7 @@ class _ConsolePanelState extends State<_ConsolePanel> {
     _lastObservedEntryId = 0;
     widget.controller.consoleCollector.clear();
     widget.controller.showToast(
-      'Console logs cleared',
+      context.dockL10n.consoleCleared,
       tone: HeroToastTone.info,
     );
   }
@@ -232,8 +248,8 @@ class _ConsolePanelState extends State<_ConsolePanel> {
                   HeroSearchField(
                     controller: _searchController,
                     placeholder: _regexEnabled
-                        ? 'Filter logs with RegExp...'
-                        : 'Filter logs, tags or stack traces...',
+                        ? context.dockL10n.regexFilter
+                        : context.dockL10n.filterLogs,
                     onChanged: (value) => setState(() => _query = value),
                     trailing: _RegexTogglePill(
                       active: _regexEnabled,
@@ -284,45 +300,55 @@ class _ConsolePanelState extends State<_ConsolePanel> {
                     ),
                   ),
                   const SizedBox(height: HeroTokens.space2),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          '${visibleEntries.length} of ${allEntries.length} logs',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.bodySm.copyWith(
-                            fontFeatures: HeroTokens.tabularFigures,
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final compact = ToolbarAction.useIcons(
+                        context,
+                        constraints.maxWidth,
+                      );
+                      return Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Text(
+                              context.dockL10n.logCount(
+                                visibleEntries.length,
+                                allEntries.length,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.bodySm.copyWith(
+                                fontFeatures: HeroTokens.tabularFigures,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      HeroIconButton(
-                        icon: Icons.vertical_align_bottom_rounded,
-                        size: 30,
-                        iconSize: 16,
-                        active: _autoScroll,
-                        tooltip: 'Auto-scroll',
-                        onPressed: _toggleAutoScroll,
-                      ),
-                      const SizedBox(width: HeroTokens.space2),
-                      HeroButton(
-                        label: 'Copy',
-                        icon: Icons.copy_all_rounded,
-                        size: HeroButtonSize.sm,
-                        variant: HeroButtonVariant.flat,
-                        onPressed: visibleEntries.isEmpty
-                            ? null
-                            : () => _copyVisibleLogs(visibleEntries),
-                      ),
-                      const SizedBox(width: HeroTokens.space2),
-                      HeroButton(
-                        label: 'Clear',
-                        icon: Icons.delete_outline_rounded,
-                        size: HeroButtonSize.sm,
-                        variant: HeroButtonVariant.danger,
-                        onPressed: allEntries.isEmpty ? null : _clearLogs,
-                      ),
-                    ],
+                          HeroIconButton(
+                            icon: Icons.vertical_align_bottom_rounded,
+                            size: 30,
+                            iconSize: 16,
+                            active: _autoScroll,
+                            tooltip: context.dockL10n.autoScroll,
+                            onPressed: _toggleAutoScroll,
+                          ),
+                          const SizedBox(width: HeroTokens.space2),
+                          ToolbarAction(
+                            compact: compact,
+                            label: context.dockL10n.copy,
+                            icon: Icons.copy_all_rounded,
+                            onPressed: visibleEntries.isEmpty
+                                ? null
+                                : () => _copyVisibleLogs(visibleEntries),
+                          ),
+                          const SizedBox(width: HeroTokens.space2),
+                          ToolbarAction(
+                            compact: compact,
+                            label: context.dockL10n.clear,
+                            icon: Icons.delete_outline_rounded,
+                            destructive: true,
+                            onPressed: allEntries.isEmpty ? null : _clearLogs,
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ],
               ),
@@ -367,7 +393,7 @@ class _ConsolePanelState extends State<_ConsolePanel> {
   }) {
     final selected = _filter == filter;
     return HeroChip(
-      label: '${filter.label} ($count)',
+      label: '${filter.label(context.dockL10n)} ($count)',
       tone: selected ? tone : HeroChipTone.neutral,
       variant: selected ? HeroChipVariant.flat : HeroChipVariant.bordered,
       selected: selected,
@@ -422,6 +448,7 @@ class _ConsolePanelState extends State<_ConsolePanel> {
     required RegExp? compiledRegex,
     required bool hasRegexError,
   }) {
+    final strings = context.dockL10n;
     if (hasRegexError) {
       return const <LogEntry>[];
     }
@@ -447,6 +474,10 @@ class _ConsolePanelState extends State<_ConsolePanel> {
               (entry.tag != null &&
                   entry.tag!.toLowerCase().contains(lowerQuery)) ||
               entry.level.label.toLowerCase().contains(lowerQuery) ||
+              entry.level
+                  .displayLabel(strings)
+                  .toLowerCase()
+                  .contains(lowerQuery) ||
               (entry.stackTrace != null &&
                   entry.stackTrace.toString().toLowerCase().contains(
                     lowerQuery,
@@ -501,7 +532,7 @@ class _RegexTogglePill extends StatelessWidget {
     return HeroPressable(
       onTap: onTap,
       child: Semantics(
-        label: 'Toggle regular expression search',
+        label: context.dockL10n.toggleRegex,
         selected: active,
         excludeSemantics: true,
         child: AnimatedContainer(
@@ -560,7 +591,7 @@ class _InvalidRegexBanner extends StatelessWidget {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'Invalid regex: $message',
+                context.dockL10n.invalidRegex(message),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -641,7 +672,9 @@ class _LogEntryCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           HeroChip(
-                            label: entry.level.label,
+                            label: entry.level
+                                .displayLabel(context.dockL10n)
+                                .toUpperCase(),
                             tone: levelTone,
                             variant: entry.level == LogLevel.fatal
                                 ? HeroChipVariant.solid
@@ -712,7 +745,9 @@ class _LogEntryCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            isExpanded ? 'Hide stack trace' : 'Stack trace',
+                            isExpanded
+                                ? context.dockL10n.hideStack
+                                : context.dockL10n.stack,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -790,14 +825,14 @@ class _ConsoleEmptyState extends StatelessWidget {
     final String titleText;
     final String bodyText;
     if (hasRegexError) {
-      titleText = 'Invalid regular expression';
-      bodyText = 'Fix the regex pattern or turn off .* mode to view logs.';
+      titleText = context.dockL10n.regexError;
+      bodyText = context.dockL10n.fixRegex;
     } else if (hasLogs) {
-      titleText = 'No matching logs';
-      bodyText = 'Try adjusting the severity chip or search query.';
+      titleText = context.dockL10n.noLogMatches;
+      bodyText = context.dockL10n.adjustLogs;
     } else {
-      titleText = 'Console is empty';
-      bodyText = 'debugPrint(), FlutterError.onError, and uncaught platform errors appear here automatically.';
+      titleText = context.dockL10n.emptyConsole;
+      bodyText = context.dockL10n.consoleHelp;
     }
 
     return Center(
@@ -820,7 +855,7 @@ class _ConsoleEmptyState extends StatelessWidget {
               if (hasLogs || hasRegexError) ...<Widget>[
                 const SizedBox(height: HeroTokens.space3),
                 HeroButton(
-                  label: 'Reset Filters',
+                  label: context.dockL10n.resetFilters,
                   size: HeroButtonSize.sm,
                   variant: HeroButtonVariant.flat,
                   onPressed: onResetFilters,

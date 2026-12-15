@@ -2,13 +2,14 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../collectors/network_collector.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_color_scheme.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
@@ -114,7 +115,10 @@ class _NetworkPanelState extends State<_NetworkPanel> {
         return;
       }
       widget.controller.showToast(
-        'Replayed ${record.method} ${record.uri.path.isEmpty ? '/' : record.uri.path}',
+        context.dockL10n.replayed(
+          record.method,
+          record.uri.path.isEmpty ? '/' : record.uri.path,
+        ),
         tone: HeroToastTone.success,
       );
     } catch (_) {
@@ -122,7 +126,7 @@ class _NetworkPanelState extends State<_NetworkPanel> {
         return;
       }
       widget.controller.showToast(
-        'Replay failed. Check the new network entry.',
+        context.dockL10n.replayFailed,
         tone: HeroToastTone.danger,
       );
     } finally {
@@ -136,7 +140,7 @@ class _NetworkPanelState extends State<_NetworkPanel> {
     setState(() => _selectedRecordId = null);
     widget.controller.networkCollector.clear();
     widget.controller.showToast(
-      'Network history cleared',
+      context.dockL10n.networkCleared,
       tone: HeroToastTone.info,
     );
   }
@@ -170,13 +174,13 @@ class _NetworkPanelState extends State<_NetworkPanel> {
             onTabChanged: (tab) => setState(() => _detailTab = tab),
             onCopyCurl: () => _copyText(
               selectedRecord.toCurlCommand(),
-              'cURL command copied',
+              context.dockL10n.curlCopied,
             ),
             onReplay: () => _replayRecord(selectedRecord),
             onCopyText: _copyText,
             onJsonLeafCopied: (_) {
               widget.controller.showToast(
-                'Copied value to clipboard',
+                context.dockL10n.valueCopied,
                 tone: HeroToastTone.success,
               );
             },
@@ -200,22 +204,22 @@ class _NetworkPanelState extends State<_NetworkPanel> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   HeroTabs<_NetworkFilterTab>(
-                    items: const <HeroTabItem<_NetworkFilterTab>>[
+                    items: <HeroTabItem<_NetworkFilterTab>>[
                       HeroTabItem<_NetworkFilterTab>(
                         value: _NetworkFilterTab.all,
-                        label: 'All',
+                        label: context.dockL10n.all,
                       ),
-                      HeroTabItem<_NetworkFilterTab>(
+                      const HeroTabItem<_NetworkFilterTab>(
                         value: _NetworkFilterTab.success,
                         label: '2xx',
                       ),
-                      HeroTabItem<_NetworkFilterTab>(
+                      const HeroTabItem<_NetworkFilterTab>(
                         value: _NetworkFilterTab.failures,
                         label: '4xx/5xx',
                       ),
                       HeroTabItem<_NetworkFilterTab>(
                         value: _NetworkFilterTab.pending,
-                        label: 'Pending',
+                        label: context.dockL10n.pending,
                       ),
                     ],
                     selectedValue: _activeTab,
@@ -227,13 +231,13 @@ class _NetworkPanelState extends State<_NetworkPanel> {
                       Expanded(
                         child: HeroSearchField(
                           controller: _searchController,
-                          placeholder: 'Filter URL, method or status...',
+                          placeholder: context.dockL10n.filterNetwork,
                           onChanged: (value) => setState(() => _query = value),
                         ),
                       ),
                       const SizedBox(width: HeroTokens.space2),
                       HeroButton(
-                        label: 'Clear',
+                        label: context.dockL10n.clear,
                         icon: Icons.delete_outline_rounded,
                         size: HeroButtonSize.sm,
                         variant: HeroButtonVariant.danger,
@@ -296,6 +300,7 @@ class _NetworkPanelState extends State<_NetworkPanel> {
   List<HttpTransactionRecord> _filterRecords(
     List<HttpTransactionRecord> records,
   ) {
+    final strings = context.dockL10n;
     final trimmed = _query.trim().toLowerCase();
     return records
         .where((record) {
@@ -320,6 +325,10 @@ class _NetworkPanelState extends State<_NetworkPanel> {
               record.method.toLowerCase().contains(trimmed) ||
               (record.statusCode?.toString().contains(trimmed) ?? false) ||
               record.state.name.toLowerCase().contains(trimmed) ||
+              record.state
+                  .displayLabel(strings)
+                  .toLowerCase()
+                  .contains(trimmed) ||
               (record.error?.toLowerCase().contains(trimmed) ?? false);
         })
         .toList(growable: false);
@@ -384,7 +393,7 @@ class _NetworkStatsStrip extends StatelessWidget {
           children: <Widget>[
             Expanded(
               child: _StatItem(
-                label: 'Requests',
+                label: context.dockL10n.requests,
                 value: '${stats.total}',
                 valueColor: colors.foreground,
               ),
@@ -392,7 +401,7 @@ class _NetworkStatsStrip extends StatelessWidget {
             Container(width: 1, height: 22, color: colors.divider),
             Expanded(
               child: _StatItem(
-                label: 'Failures',
+                label: context.dockL10n.failures,
                 value: '${stats.failures}',
                 valueColor: stats.failures > 0
                     ? colors.danger
@@ -402,7 +411,7 @@ class _NetworkStatsStrip extends StatelessWidget {
             Container(width: 1, height: 22, color: colors.divider),
             Expanded(
               child: _StatItem(
-                label: 'Avg Latency',
+                label: context.dockL10n.averageLatency,
                 value: '${stats.avgLatencyMs}ms',
                 valueColor: colors.foreground,
               ),
@@ -462,7 +471,7 @@ class _TransactionSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = HeroThemeScope.of(context).colors;
-    final status = _statusPresentation(record);
+    final status = _statusPresentation(record, context.dockL10n);
     final duration = record.durationMs;
     final bytes = record.responseSizeBytes > 0
         ? record.responseSizeBytes
@@ -493,7 +502,7 @@ class _TransactionSummary extends StatelessWidget {
           children: <Widget>[
             Text(
               duration == null
-                  ? (showSize ? '...' : 'Pending')
+                  ? (showSize ? '...' : context.dockL10n.pending)
                   : (showSize ? '${duration}ms' : '$duration ms'),
               style: HeroTokens.monoStyle(
                 fontSize: showSize ? 11 : 12,
@@ -616,7 +625,7 @@ class _NetworkDetailView extends StatelessWidget {
                 icon: Icons.arrow_back_rounded,
                 size: 32,
                 iconSize: 17,
-                tooltip: 'Back to transaction list',
+                tooltip: context.dockL10n.backToList,
                 onPressed: onBack,
               ),
               const SizedBox(width: HeroTokens.space2),
@@ -632,10 +641,10 @@ class _NetworkDetailView extends StatelessWidget {
           child: CustomScrollView(
             primary: false,
             slivers: [
-              SliverToBoxAdapter(child: _buildRequestActions(colors)),
+              SliverToBoxAdapter(child: _buildRequestActions(context, colors)),
               SliverLayoutBuilder(
                 builder: (context, constraints) => PinnedHeaderSliver(
-                  child: _buildTabs(colors, (tab) {
+                  child: _buildTabs(context, colors, (tab) {
                     if (tab == activeTab) return;
                     // A new tab starts at the top of its content. Leave any
                     // URL and actions already visible in the same position.
@@ -652,7 +661,7 @@ class _NetworkDetailView extends StatelessWidget {
               SliverToBoxAdapter(
                 child: KeyedSubtree(
                   key: ValueKey(activeTab),
-                  child: _buildTab(),
+                  child: _buildTab(context),
                 ),
               ),
             ],
@@ -663,6 +672,7 @@ class _NetworkDetailView extends StatelessWidget {
   }
 
   Widget _buildTabs(
+    BuildContext context,
     HeroColorScheme colors,
     ValueChanged<_NetworkDetailTab> onChanged,
   ) {
@@ -676,22 +686,22 @@ class _NetworkDetailView extends StatelessWidget {
         border: Border(bottom: BorderSide(color: colors.divider)),
       ),
       child: HeroTabs<_NetworkDetailTab>(
-        items: const <HeroTabItem<_NetworkDetailTab>>[
+        items: <HeroTabItem<_NetworkDetailTab>>[
           HeroTabItem<_NetworkDetailTab>(
             value: _NetworkDetailTab.overview,
-            label: 'Overview',
+            label: context.dockL10n.overview,
           ),
           HeroTabItem<_NetworkDetailTab>(
             value: _NetworkDetailTab.headers,
-            label: 'Headers',
+            label: context.dockL10n.headers,
           ),
           HeroTabItem<_NetworkDetailTab>(
             value: _NetworkDetailTab.request,
-            label: 'Request',
+            label: context.dockL10n.request,
           ),
           HeroTabItem<_NetworkDetailTab>(
             value: _NetworkDetailTab.response,
-            label: 'Response',
+            label: context.dockL10n.response,
           ),
         ],
         selectedValue: activeTab,
@@ -700,7 +710,7 @@ class _NetworkDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildRequestActions(HeroColorScheme colors) {
+  Widget _buildRequestActions(BuildContext context, HeroColorScheme colors) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: HeroTokens.space3),
       child: Column(
@@ -721,7 +731,7 @@ class _NetworkDetailView extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: HeroButton(
-                  label: 'Copy cURL',
+                  label: context.dockL10n.copyCurl,
                   icon: Icons.terminal_rounded,
                   size: HeroButtonSize.sm,
                   variant: HeroButtonVariant.flat,
@@ -733,12 +743,16 @@ class _NetworkDetailView extends StatelessWidget {
               Expanded(
                 child: ConfirmAction(
                   key: ValueKey(record.id),
-                  prompt:
-                      'Send ${record.method} ${record.uri.path} again? This will send a real request and may repeat changes on the server.',
-                  label: 'Send again',
+                  prompt: context.dockL10n.confirmReplay(
+                    record.method,
+                    record.uri.path.isEmpty ? '/' : record.uri.path,
+                  ),
+                  label: context.dockL10n.sendAgain,
                   onConfirm: isReplaying || !record.canReplay ? null : onReplay,
                   builder: (open) => HeroButton(
-                    label: isReplaying ? 'Replaying...' : 'Replay',
+                    label: isReplaying
+                        ? context.dockL10n.replaying
+                        : context.dockL10n.replay,
                     icon: Icons.replay_rounded,
                     size: HeroButtonSize.sm,
                     variant: HeroButtonVariant.solid,
@@ -754,7 +768,7 @@ class _NetworkDetailView extends StatelessWidget {
     );
   }
 
-  Widget _buildTab() => switch (activeTab) {
+  Widget _buildTab(BuildContext context) => switch (activeTab) {
     _NetworkDetailTab.overview => _OverviewTab(
       record: record,
       onCopyText: onCopyText,
@@ -764,16 +778,16 @@ class _NetworkDetailView extends StatelessWidget {
       onCopyText: onCopyText,
     ),
     _NetworkDetailTab.request => _PayloadTab(
-      title: 'Request Body',
-      emptyLabel: 'No request body',
+      title: context.dockL10n.requestBody,
+      emptyLabel: context.dockL10n.noRequestBody,
       body: record.requestBody,
       byteCount: record.requestSizeBytes,
       onCopyText: onCopyText,
       onJsonLeafCopied: onJsonLeafCopied,
     ),
     _NetworkDetailTab.response => _PayloadTab(
-      title: 'Response Body',
-      emptyLabel: 'No response body',
+      title: context.dockL10n.responseBody,
+      emptyLabel: context.dockL10n.noResponseBody,
       body: record.responseBody,
       byteCount: record.responseSizeBytes,
       onCopyText: onCopyText,
@@ -792,7 +806,7 @@ class _OverviewTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = HeroThemeScope.of(context);
     final colors = theme.colors;
-    final statusColor = _statusColor(record, colors);
+    final statusColor = _statusColor(record, colors, context.dockL10n);
     final duration = record.durationMs;
     final latencyRatio = duration == null
         ? 0.35
@@ -817,9 +831,11 @@ class _OverviewTab extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 4,
                   children: <Widget>[
-                    Text('Timing and size', style: theme.titleSm),
+                    Text(context.dockL10n.timing, style: theme.titleSm),
                     Text(
-                      duration != null ? '$duration ms' : 'In flight',
+                      duration != null
+                          ? '$duration ms'
+                          : context.dockL10n.inFlight,
                       style: HeroTokens.monoStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -852,16 +868,16 @@ class _OverviewTab extends StatelessWidget {
                 ),
                 const SizedBox(height: HeroTokens.space3),
                 _KeyValueRow(
-                  label: 'Started',
+                  label: context.dockL10n.started,
                   value: _formatTimestamp(record.startTime),
                   monospace: true,
                 ),
                 const SizedBox(height: 4),
                 _KeyValueRow(
-                  label: 'Completed',
+                  label: context.dockL10n.finishedAt,
                   value: record.endTime != null
                       ? _formatTimestamp(record.endTime!)
-                      : 'Pending',
+                      : context.dockL10n.pending,
                   monospace: true,
                 ),
                 const SizedBox(height: HeroTokens.space2),
@@ -925,38 +941,42 @@ class _OverviewTab extends StatelessWidget {
                   spacing: HeroTokens.space2,
                   runSpacing: HeroTokens.space1,
                   children: <Widget>[
-                    Text('Status & Details', style: theme.titleSm),
+                    Text(context.dockL10n.statusDetails, style: theme.titleSm),
                     HeroButton(
-                      label: 'Copy URL',
+                      label: context.dockL10n.copyUrl,
                       icon: Icons.copy_rounded,
                       size: HeroButtonSize.sm,
                       variant: HeroButtonVariant.ghost,
-                      onPressed: () =>
-                          onCopyText(record.uri.toString(), 'URL copied'),
+                      onPressed: () => onCopyText(
+                        record.uri.toString(),
+                        context.dockL10n.urlCopied,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: HeroTokens.space1),
                 _KeyValueRow(
-                  label: 'State',
-                  value: record.state.name.toUpperCase(),
+                  label: context.dockL10n.state,
+                  value: record.state
+                      .displayLabel(context.dockL10n)
+                      .toUpperCase(),
                   monospace: true,
                 ),
                 const SizedBox(height: 4),
                 _KeyValueRow(
-                  label: 'Status Code',
+                  label: context.dockL10n.statusCode,
                   value: record.statusCode?.toString() ?? '—',
                   monospace: true,
                 ),
                 const SizedBox(height: 4),
                 _KeyValueRow(
-                  label: 'Host',
+                  label: context.dockL10n.host,
                   value: record.uri.host.isEmpty ? '—' : record.uri.host,
                   monospace: true,
                 ),
                 const SizedBox(height: 4),
                 _KeyValueRow(
-                  label: 'Path',
+                  label: context.dockL10n.path,
                   value: record.uri.path.isEmpty ? '/' : record.uri.path,
                   monospace: true,
                 ),
@@ -1007,18 +1027,18 @@ class _OverviewTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Query Parameters (${queryParams.length})',
+                  context.dockL10n.queryParameters(queryParams.length),
                   style: theme.titleSm,
                 ),
                 const SizedBox(height: HeroTokens.space2),
                 if (queryParams.isEmpty)
-                  Text('No query parameters', style: theme.bodySm)
+                  Text(context.dockL10n.noQuery, style: theme.bodySm)
                 else
                   for (final entry in queryParams.entries) ...<Widget>[
                     GestureDetector(
                       onTap: () => onCopyText(
                         '${entry.key}=${entry.value.join(',')}',
-                        'Copied ${entry.key}',
+                        context.dockL10n.copied(entry.key),
                       ),
                       behavior: HitTestBehavior.opaque,
                       child: Padding(
@@ -1054,23 +1074,25 @@ class _HeadersTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           _HeadersCard(
-            title: 'Request Headers',
+            title: context.dockL10n.requestHeaders,
             headers: record.requestHeaders,
             onCopyAll: () => onCopyText(
               _formatHeaders(record.requestHeaders),
-              'Request headers copied',
+              context.dockL10n.requestHeadersCopied,
             ),
-            onCopySingle: (k, v) => onCopyText('$k: $v', 'Copied header $k'),
+            onCopySingle: (k, v) =>
+                onCopyText('$k: $v', context.dockL10n.headerCopied(k)),
           ),
           const SizedBox(height: HeroTokens.space2),
           _HeadersCard(
-            title: 'Response Headers',
+            title: context.dockL10n.responseHeaders,
             headers: record.responseHeaders,
             onCopyAll: () => onCopyText(
               _formatHeaders(record.responseHeaders),
-              'Response headers copied',
+              context.dockL10n.responseHeadersCopied,
             ),
-            onCopySingle: (k, v) => onCopyText('$k: $v', 'Copied header $k'),
+            onCopySingle: (k, v) =>
+                onCopyText('$k: $v', context.dockL10n.headerCopied(k)),
           ),
         ],
       ),
@@ -1112,7 +1134,7 @@ class _HeadersCard extends StatelessWidget {
               ),
               if (headers.isNotEmpty)
                 HeroButton(
-                  label: 'Copy',
+                  label: context.dockL10n.copy,
                   icon: Icons.copy_rounded,
                   size: HeroButtonSize.sm,
                   variant: HeroButtonVariant.flat,
@@ -1122,7 +1144,7 @@ class _HeadersCard extends StatelessWidget {
           ),
           const SizedBox(height: HeroTokens.space2),
           if (headers.isEmpty)
-            Text('None', style: theme.bodySm)
+            Text(context.dockL10n.none, style: theme.bodySm)
           else
             for (final entry in headers.entries)
               GestureDetector(
@@ -1217,7 +1239,7 @@ class _PayloadTab extends StatelessWidget {
                       style: theme.titleSm,
                     ),
                     HeroChip(
-                      label: isJson ? 'JSON' : 'TEXT',
+                      label: isJson ? 'JSON' : context.dockL10n.textFormat,
                       tone: isJson
                           ? HeroChipTone.primary
                           : HeroChipTone.neutral,
@@ -1235,11 +1257,11 @@ class _PayloadTab extends StatelessWidget {
               ),
               const SizedBox(width: HeroTokens.space2),
               HeroButton(
-                label: 'Copy Raw',
+                label: context.dockL10n.copyRaw,
                 icon: Icons.copy_rounded,
                 size: HeroButtonSize.sm,
                 variant: HeroButtonVariant.flat,
-                onPressed: () => onCopyText(raw, 'Raw payload copied'),
+                onPressed: () => onCopyText(raw, context.dockL10n.rawCopied),
               ),
             ],
           ),
@@ -1374,19 +1396,23 @@ class _NetworkEmptyState extends StatelessWidget {
               ),
               const SizedBox(height: HeroTokens.space2),
               Text(
-                hasRecords ? 'No matching requests' : 'No HTTP traffic yet',
+                hasRecords
+                    ? context.dockL10n.noNetworkMatches
+                    : context.dockL10n.emptyNetwork,
                 style: theme.titleSm,
               ),
               const SizedBox(height: HeroTokens.space1),
               Text(
-                hasRecords ? 'Adjust the status filter tab or search query.' : 'Make a request with HttpClient or your connected Dio client.',
+                hasRecords
+                    ? context.dockL10n.adjustNetwork
+                    : context.dockL10n.networkHelp,
                 textAlign: TextAlign.center,
                 style: theme.bodySm,
               ),
               if (hasRecords) ...<Widget>[
                 const SizedBox(height: HeroTokens.space3),
                 HeroButton(
-                  label: 'Reset Filters',
+                  label: context.dockL10n.resetFilters,
                   size: HeroButtonSize.sm,
                   variant: HeroButtonVariant.flat,
                   onPressed: onResetFilters,
@@ -1407,10 +1433,21 @@ class _StatusPresentation {
   final HeroChipTone tone;
 }
 
-_StatusPresentation _statusPresentation(HttpTransactionRecord record) {
+extension on HttpTransactionState {
+  String displayLabel(DockLocalizations strings) => switch (this) {
+    HttpTransactionState.pending => strings.pending,
+    HttpTransactionState.completed => strings.completed,
+    HttpTransactionState.failed => strings.failed,
+  };
+}
+
+_StatusPresentation _statusPresentation(
+  HttpTransactionRecord record,
+  DockLocalizations strings,
+) {
   if (record.state == HttpTransactionState.pending) {
-    return const _StatusPresentation(
-      label: 'PENDING',
+    return _StatusPresentation(
+      label: strings.pending.toUpperCase(),
       tone: HeroChipTone.primary,
     );
   }
@@ -1432,11 +1469,18 @@ _StatusPresentation _statusPresentation(HttpTransactionRecord record) {
           : HeroChipTone.neutral,
     );
   }
-  return const _StatusPresentation(label: 'FAILED', tone: HeroChipTone.danger);
+  return _StatusPresentation(
+    label: strings.failed.toUpperCase(),
+    tone: HeroChipTone.danger,
+  );
 }
 
-Color _statusColor(HttpTransactionRecord record, HeroColorScheme colors) {
-  final presentation = _statusPresentation(record);
+Color _statusColor(
+  HttpTransactionRecord record,
+  HeroColorScheme colors,
+  DockLocalizations strings,
+) {
+  final presentation = _statusPresentation(record, strings);
   return switch (presentation.tone) {
     HeroChipTone.neutral => colors.foregroundMuted,
     HeroChipTone.primary => colors.primary,

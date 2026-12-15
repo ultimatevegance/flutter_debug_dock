@@ -1,13 +1,14 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart' show Colors, Icons;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Colors, Icons;
 
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_color_scheme.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
@@ -101,7 +102,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
 
   _PixelSnapshot? _snapshot;
   bool _isCapturing = false;
-  String? _captureError;
+  String Function(DockLocalizations)? _captureError;
 
   Offset? _pointerInCanvas;
   int? _samplePx;
@@ -161,7 +162,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
         }
         setState(() {
           _isCapturing = false;
-          _captureError = 'Host boundary not ready yet.';
+          _captureError = (strings) => strings.hostNotReady;
         });
         return;
       }
@@ -176,7 +177,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
         if (boundary == null) {
           setState(() {
             _isCapturing = false;
-            _captureError = 'Host boundary unavailable.';
+            _captureError = (strings) => strings.hostUnavailable;
           });
           return;
         }
@@ -193,7 +194,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
       if (byteData == null) {
         setState(() {
           _isCapturing = false;
-          _captureError = 'Unable to read pixel buffer.';
+          _captureError = (strings) => strings.bufferUnavailable;
         });
         return;
       }
@@ -232,7 +233,10 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
 
       if (notify) {
         widget.controller.showToast(
-          'Captured ${nextSnapshot.width}×${nextSnapshot.height} frame',
+          context.dockL10n.frameCaptured(
+            nextSnapshot.width,
+            nextSnapshot.height,
+          ),
           tone: HeroToastTone.info,
         );
       }
@@ -242,7 +246,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
       }
       setState(() {
         _isCapturing = false;
-        _captureError = 'Frame capture failed. Tap Refresh to retry.';
+        _captureError = (strings) => strings.captureFailed;
       });
     } finally {
       image?.dispose();
@@ -304,7 +308,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
   void _copyText(String value, String toastLabel) {
     Clipboard.setData(ClipboardData(text: value));
     widget.controller.showToast(
-      'Copied $toastLabel',
+      context.dockL10n.copied(toastLabel),
       tone: HeroToastTone.success,
     );
   }
@@ -401,7 +405,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
                   if (_captureError != null) ...<Widget>[
                     const SizedBox(height: HeroTokens.space2),
                     Text(
-                      _captureError!,
+                      _captureError!(context.dockL10n),
                       style: theme.bodySm.copyWith(color: colors.danger),
                     ),
                   ],
@@ -426,18 +430,21 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
   }) {
     final String statusText;
     if (_isCapturing) {
-      statusText = 'Capturing...';
+      statusText = context.dockL10n.capturing;
     } else if (_samplePx != null && _samplePy != null && _snapshot != null) {
       statusText =
           'px ($_samplePx, $_samplePy) · ${_snapshot!.dpr.toStringAsFixed(1)}x';
     } else {
-      statusText = 'Tap or drag to sample';
+      statusText = context.dockL10n.pickColor;
     }
 
     final lum = activeColor?.computeLuminance();
     final lumLabel = lum == null
         ? null
-        : 'Lum ${(lum * 100).round()}% · ${lum > 0.179 ? 'Light' : 'Dark'}';
+        : context.dockL10n.luminance(
+            (lum * 100).round(),
+            lum > 0.179 ? context.dockL10n.light : context.dockL10n.dark,
+          );
 
     return Row(
       children: <Widget>[
@@ -471,7 +478,9 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
               : Icons.vertical_align_top_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: _dockAtTop ? 'Move card to bottom' : 'Move card to top',
+          tooltip: _dockAtTop
+              ? context.dockL10n.moveDown
+              : context.dockL10n.moveUp,
           onPressed: () => setState(() => _dockAtTop = !_dockAtTop),
         ),
         const SizedBox(width: 6),
@@ -479,7 +488,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
           icon: Icons.close_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: 'Close Color Loupe',
+          tooltip: context.dockL10n.closeLoupe,
           onPressed: () => widget.controller.closeActiveOverlayTool(),
         ),
       ],
@@ -554,7 +563,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
       runSpacing: 8,
       children: <Widget>[
         HeroButton(
-          label: 'Copy HEX',
+          label: context.dockL10n.copyHex,
           icon: Icons.content_copy_rounded,
           size: HeroButtonSize.sm,
           variant: HeroButtonVariant.flat,
@@ -563,7 +572,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
               : () => _copyText(hexLabel, hexLabel),
         ),
         HeroButton(
-          label: 'Copy Color(...)',
+          label: context.dockL10n.copyColor,
           icon: Icons.code_rounded,
           size: HeroButtonSize.sm,
           variant: HeroButtonVariant.flat,
@@ -572,7 +581,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
               : () => _copyText(dartColorCode, dartColorCode),
         ),
         HeroButton(
-          label: 'Refresh',
+          label: context.dockL10n.refresh,
           icon: Icons.refresh_rounded,
           size: HeroButtonSize.sm,
           variant: HeroButtonVariant.bordered,
@@ -586,7 +595,7 @@ class _ColorLoupeOverlayState extends State<_ColorLoupeOverlay> {
     final colors = theme.colors;
     return Row(
       children: <Widget>[
-        Text('Recent', style: theme.labelXs),
+        Text(context.dockL10n.recent, style: theme.labelXs),
         const SizedBox(width: 8),
         Expanded(
           child: SingleChildScrollView(

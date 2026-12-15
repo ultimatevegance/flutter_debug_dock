@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_color_scheme.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
@@ -409,7 +410,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
   void _togglePinReference() {
     if (_pinnedElement != null) {
       setState(() => _pinnedElement = null);
-      widget.controller.showToast('Reference A cleared');
+      widget.controller.showToast(context.dockL10n.refCleared);
       return;
     }
     final active = _activeMountedSelected;
@@ -419,7 +420,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
     setState(() => _pinnedElement = active);
     final name = active.widget.runtimeType.toString();
     widget.controller.showToast(
-      'Pinned $name as Ref A',
+      context.dockL10n.pinnedRef(name),
       tone: HeroToastTone.warning,
     );
   }
@@ -432,7 +433,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
     final typeName = active.widget.runtimeType.toString();
     Clipboard.setData(ClipboardData(text: typeName));
     widget.controller.showToast(
-      'Copied $typeName',
+      context.dockL10n.copied(typeName),
       tone: HeroToastTone.success,
     );
   }
@@ -510,7 +511,9 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
                 selectedRect: selectedRect,
                 displaySelectedRect: displayRect,
                 pinnedRect: pinnedRect,
-                pinnedLabel: pinnedType,
+                pinnedLabel: pinnedType == null
+                    ? context.dockL10n.referenceA
+                    : '${context.dockL10n.referenceA} · $pinnedType',
                 isDark: theme.isDark,
               ),
               child: const SizedBox.expand(),
@@ -581,7 +584,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: <Widget>[
               HeroChip(
-                label: selectedType ?? 'Tap host widget',
+                label: selectedType ?? context.dockL10n.tapWidget,
                 tone: selectedType == null
                     ? HeroChipTone.neutral
                     : HeroChipTone.primary,
@@ -590,7 +593,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
               ),
               if (pinnedType != null)
                 HeroChip(
-                  label: 'Ref: $pinnedType',
+                  label: context.dockL10n.refName(pinnedType),
                   tone: HeroChipTone.warning,
                   variant: HeroChipVariant.dot,
                   compact: true,
@@ -605,7 +608,9 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
               : Icons.vertical_align_top_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: _dockAtTop ? 'Move card to bottom' : 'Move card to top',
+          tooltip: _dockAtTop
+              ? context.dockL10n.moveDown
+              : context.dockL10n.moveUp,
           onPressed: () => setState(() => _dockAtTop = !_dockAtTop),
         ),
         const SizedBox(width: 6),
@@ -613,7 +618,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
           icon: Icons.close_rounded,
           size: 30,
           iconSize: 16,
-          tooltip: 'Close Widget Inspector',
+          tooltip: context.dockL10n.closeInspector,
           onPressed: () => widget.controller.closeActiveOverlayTool(),
         ),
       ],
@@ -627,25 +632,35 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
   }) {
     final colors = theme.colors;
     if (selected == null || displayRect == null) {
-      return Text(
-        'Tap or drag across the app to inspect layout bounds & spacing.',
-        style: theme.bodySm,
-      );
+      return Text(context.dockL10n.inspectHelp, style: theme.bodySm);
     }
 
     final sizeText =
         '${_formatPx(displayRect.width)} × ${_formatPx(displayRect.height)}';
     final originText =
         '(${_formatPx(displayRect.left)}, ${_formatPx(displayRect.top)})';
-    final roName = selected.renderObject?.runtimeType.toString() ?? 'None';
+    final roName =
+        selected.renderObject?.runtimeType.toString() ?? context.dockL10n.none;
 
     return Wrap(
       spacing: 8,
       runSpacing: 6,
       children: <Widget>[
-        _MetricPill(label: 'SIZE', value: sizeText, colors: colors),
-        _MetricPill(label: 'ORIGIN', value: originText, colors: colors),
-        _MetricPill(label: 'RENDER', value: roName, colors: colors),
+        _MetricPill(
+          label: context.dockL10n.size,
+          value: sizeText,
+          colors: colors,
+        ),
+        _MetricPill(
+          label: context.dockL10n.origin,
+          value: originText,
+          colors: colors,
+        ),
+        _MetricPill(
+          label: context.dockL10n.render,
+          value: roName,
+          colors: colors,
+        ),
       ],
     );
   }
@@ -660,7 +675,9 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
       runSpacing: 8,
       children: <Widget>[
         HeroButton(
-          label: hasPinned ? 'Clear Ref' : 'Pin Ref',
+          label: hasPinned
+              ? context.dockL10n.clearRef
+              : context.dockL10n.pinRef,
           icon: hasPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
           size: HeroButtonSize.sm,
           variant: hasPinned
@@ -672,14 +689,14 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
               : null,
         ),
         HeroButton(
-          label: 'Copy Type',
+          label: context.dockL10n.copyType,
           icon: Icons.content_copy_rounded,
           size: HeroButtonSize.sm,
           variant: HeroButtonVariant.flat,
           onPressed: selected != null ? _copyWidgetType : null,
         ),
         HeroButton(
-          label: 'Build Chain & Props',
+          label: context.dockL10n.chainProps,
           icon: _showChainPanel
               ? Icons.unfold_less_rounded
               : Icons.unfold_more_rounded,
@@ -723,7 +740,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
             type: MaterialType.transparency,
             child: HeroSearchField(
               controller: _searchController,
-              placeholder: 'Filter ancestor chain (${chain.length})...',
+              placeholder: context.dockL10n.filterAncestors(chain.length),
               onChanged: (value) => setState(() => _searchQuery = value),
             ),
           ),
@@ -741,7 +758,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
                       child: Padding(
                         padding: const EdgeInsets.all(HeroTokens.space3),
                         child: Text(
-                          'No matching elements in ancestor chain.',
+                          context.dockL10n.noAncestors,
                           style: theme.bodySm,
                         ),
                       ),
@@ -837,12 +854,12 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
             HeroTabs<_DetailSection>(
               selectedValue: _detailSection,
               onChanged: (value) => setState(() => _detailSection = value),
-              items: const <HeroTabItem<_DetailSection>>[
+              items: <HeroTabItem<_DetailSection>>[
                 HeroTabItem<_DetailSection>(
                   value: _DetailSection.properties,
-                  label: 'Render Props',
+                  label: context.dockL10n.renderProps,
                 ),
-                HeroTabItem<_DetailSection>(
+                const HeroTabItem<_DetailSection>(
                   value: _DetailSection.widgetTree,
                   label: 'toStringDeep()',
                 ),
@@ -885,10 +902,7 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
             ? Center(
                 child: Padding(
                   padding: const EdgeInsets.all(HeroTokens.space3),
-                  child: Text(
-                    'No diagnostic render properties exposed.',
-                    style: theme.bodySm,
-                  ),
+                  child: Text(context.dockL10n.noProps, style: theme.bodySm),
                 ),
               )
             : ListView.separated(
@@ -901,13 +915,13 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
                 ),
                 itemBuilder: (context, index) {
                   final prop = props[index];
-                  final name = prop.name ?? 'property';
+                  final name = prop.name ?? context.dockL10n.property;
                   final desc = prop.toDescription();
                   return GestureDetector(
                     onTap: () {
                       Clipboard.setData(ClipboardData(text: '$name: $desc'));
                       widget.controller.showToast(
-                        'Copied $name',
+                        context.dockL10n.copied(name),
                         tone: HeroToastTone.success,
                       );
                     },
@@ -975,11 +989,11 @@ class _WidgetInspectorOverlayState extends State<_WidgetInspectorOverlay> {
               icon: Icons.content_copy_rounded,
               size: 28,
               iconSize: 14,
-              tooltip: 'Copy widget subtree',
+              tooltip: context.dockL10n.copySubtree,
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: deepTree));
                 widget.controller.showToast(
-                  'Copied widget.toStringDeep()',
+                  context.dockL10n.copied('widget.toStringDeep()'),
                   tone: HeroToastTone.success,
                 );
               },
@@ -1048,7 +1062,7 @@ class _WidgetInspectorPainter extends CustomPainter {
   final Rect? selectedRect;
   final Rect? displaySelectedRect;
   final Rect? pinnedRect;
-  final String? pinnedLabel;
+  final String pinnedLabel;
   final bool isDark;
 
   static const Color _primaryColor = Color(0xFF006FEE);
@@ -1067,7 +1081,7 @@ class _WidgetInspectorPainter extends CustomPainter {
         canvas: canvas,
         canvasSize: size,
         anchor: pinnedRect!.topLeft,
-        text: pinnedLabel == null ? 'REF A' : 'REF A · $pinnedLabel',
+        text: pinnedLabel,
         background: _refColor,
         foreground: const Color(0xFF18181B),
         preferAbove: true,

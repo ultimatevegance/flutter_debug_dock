@@ -38,6 +38,24 @@ Run a debug build and tap the floating bar. The dock captures `debugPrint` and F
 DebugKit.log('Order submitted', tag: 'Checkout');
 ```
 
+## Pick a language
+
+The dock starts in **English**. Tap the globe in the tool list to choose English, 简体中文, 繁體中文, 日本語, Français, Deutsch, Español, 한국어 or Português. You can still find tools by their English names. Log messages, request data and labels supplied by your app keep their original text.
+
+The dock manages its own language. Your app keeps its locale and needs no additional localization delegates.
+
+```dart
+// Start the dock in Japanese.
+void main() => runApp(const DebugKit(locale: Locale('ja'), child: MyApp()));
+
+// Switch to French while the app is running.
+void switchToFrench() => DebugKit.I.setLocale(const Locale('fr'));
+```
+
+Use `setLocale` on your own controller if you passed one to `DebugKit`. Selections last for the session. To remember a preference, save it in your app and supply it as `locale` at startup. `DebugKit.supportedLocales` and `DebugKit.languageName(locale)` are available for custom pickers.
+
+Regional variants use the matching language. Chinese defaults to Simplified Chinese. Taiwan, Hong Kong and Macao use Traditional Chinese unless an explicit script takes precedence. Unsupported languages fall back to English.
+
 ## Choose how to capture traffic
 
 By default, Debug Dock observes new `dart:io` HTTP clients created while the dock is enabled. It cannot see clients that were already open or requests made in native code.

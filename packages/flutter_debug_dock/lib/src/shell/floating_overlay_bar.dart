@@ -1,13 +1,16 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../core/debug_kit_controller.dart';
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import '../theme/hero_tokens.dart';
-import '../ui/hero_button.dart';
+import '../tools/tool_labels.dart';
 import '../ui/hero_surface.dart';
+import '../ui/toolbar_action.dart';
+import 'dock_builder.dart';
 
 /// Compact draggable frosted glass bar displayed while a canvas overlay tool
 /// is active, providing quick Dock return and Exit controls.
@@ -50,9 +53,9 @@ class _FloatingOverlayBarState extends State<FloatingOverlayBar> {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: widget.controller,
-      builder: (BuildContext context, _) {
+    return DockBuilder(
+      controller: widget.controller,
+      builder: (BuildContext context) {
         final tool = widget.controller.activeOverlayTool;
         if (tool == null) {
           return const SizedBox.shrink();
@@ -94,6 +97,7 @@ class _FloatingOverlayBarState extends State<FloatingOverlayBar> {
               screenW - mq.padding.horizontal - 24.0,
             );
 
+            final compact = ToolbarAction.useIcons(context, maxBarWidth);
             return Stack(
               fit: StackFit.expand,
               children: <Widget>[
@@ -145,7 +149,7 @@ class _FloatingOverlayBarState extends State<FloatingOverlayBar> {
                                 const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
-                                    tool.title,
+                                    tool.labels(context).title,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: theme.titleSm.copyWith(
@@ -154,20 +158,19 @@ class _FloatingOverlayBarState extends State<FloatingOverlayBar> {
                                   ),
                                 ),
                                 const SizedBox(width: 8),
-                                HeroButton(
-                                  label: 'Dock',
+                                ToolbarAction(
+                                  compact: compact,
+                                  label: context.dockL10n.dock,
                                   icon: Icons.grid_view_rounded,
-                                  variant: HeroButtonVariant.flat,
-                                  size: HeroButtonSize.sm,
                                   onPressed: () => widget.controller
                                       .closeActiveOverlayTool(reopenDock: true),
                                 ),
                                 const SizedBox(width: 6),
-                                HeroButton(
-                                  label: 'Exit',
+                                ToolbarAction(
+                                  compact: compact,
+                                  label: context.dockL10n.exit,
                                   icon: Icons.close_rounded,
-                                  variant: HeroButtonVariant.danger,
-                                  size: HeroButtonSize.sm,
+                                  destructive: true,
                                   onPressed: () => widget.controller
                                       .closeActiveOverlayTool(),
                                 ),

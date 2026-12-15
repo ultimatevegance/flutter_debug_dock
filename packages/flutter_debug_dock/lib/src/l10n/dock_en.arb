@@ -1,0 +1,595 @@
+{
+  "@@locale": "en",
+  "language": "Language",
+  "backToTools": "Back to tools",
+  "unpinTool": "Unpin tool",
+  "pinTool": "Pin tool",
+  "unpinNamed": "Unpin {name}",
+  "@unpinNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pinNamed": "Pin {name}",
+  "@pinNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "closeDock": "Close Debug Dock",
+  "openDock": "Open Debug Dock",
+  "expandDock": "Expand Debug Dock",
+  "collapseDock": "Collapse Debug Dock",
+  "toggleTheme": "Toggle Debug Dock theme",
+  "hudStatus": "{fps} FPS, {count, plural, =1{1 unread error} other{{count} unread errors}}",
+  "@hudStatus": {
+    "placeholders": {
+      "fps": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "search": "Search...",
+  "searchTools": "Search tools, keywords, or quick actions...",
+  "all": "All",
+  "inspect": "Inspect",
+  "network": "Network",
+  "logs": "Logs",
+  "perf": "Perf",
+  "system": "System",
+  "quickActions": "Quick Actions",
+  "emptyCategory": "No tools registered in this category.",
+  "noTools": "No tools or actions match \"{query}\".",
+  "@noTools": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "actionFailed": "Action \"{name}\" failed: {error}",
+  "@actionFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "layoutBounds": "Layout Bounds",
+  "slowTwice": "Slow 2x",
+  "touchDots": "Touch Dots",
+  "action": "Action",
+  "dock": "Dock",
+  "exit": "Exit",
+  "switchedEnvironment": "Switched environment to {name}",
+  "@switchedEnvironment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "console": "Console",
+  "consoleHint": "Logs and exceptions",
+  "networkHint": "HTTP, JSON and cURL",
+  "performance": "Performance",
+  "performanceHint": "Frame times and memory",
+  "inspector": "Widget Inspector",
+  "inspectorHint": "Bounds and spacing",
+  "loupe": "Color Loupe",
+  "loupeHint": "Pick a screen color",
+  "ruler": "Align Ruler",
+  "rulerHint": "Guides and grid",
+  "channels": "Channels",
+  "channelsHint": "Platform calls",
+  "systemEnv": "System & Env",
+  "systemEnvHint": "Device and display",
+  "storage": "Storage",
+  "storageHint": "Key values and files",
+  "cancel": "Cancel",
+  "copy": "Copy",
+  "clear": "Clear",
+  "resetFilters": "Reset Filters",
+  "copied": "Copied {name}",
+  "@copied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "valueCopied": "Value copied to clipboard",
+  "none": "None",
+  "dartToNative": "Dart → Native",
+  "nativeToDart": "Native → Dart",
+  "errors": "Errors",
+  "channelCleared": "Channel logs cleared",
+  "filterChannels": "Filter by channel or method...",
+  "channelFailed": "Channel invocation failed",
+  "copiedError": "Error message copied",
+  "arguments": "Arguments",
+  "noArguments": "No arguments",
+  "argumentsCopied": "Arguments copied",
+  "result": "Result",
+  "resultCopied": "Result copied",
+  "noChannelMatches": "No matching channel calls",
+  "adjustChannels": "Try adjusting the direction filter or search text.",
+  "emptyChannels": "No platform channel messages yet",
+  "captureChannels": "Capture MethodChannel & BinaryMessenger calls using either approach:",
+  "traceChannel": "1. Trace individual MethodChannel calls",
+  "traceCopied": "traceInvoke snippet copied",
+  "traceAll": "2. Auto-capture all BinaryMessenger traffic at startup",
+  "bindingCopied": "DebugKitWidgetsBinding snippet copied",
+  "debugLevel": "Debug",
+  "infoLevel": "Info",
+  "warnLevel": "Warn",
+  "errorLevel": "Error",
+  "fatalLevel": "Fatal",
+  "logCopied": "Log entry copied",
+  "logsCopied": "{count, plural, =1{Copied 1 log} other{Copied {count} logs}}",
+  "@logsCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "consoleCleared": "Console logs cleared",
+  "regexFilter": "Filter logs with RegExp...",
+  "filterLogs": "Filter logs, tags or stack traces...",
+  "logCount": "{count} of {total, plural, =1{1 log} other{{total} logs}}",
+  "@logCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "autoScroll": "Auto-scroll",
+  "toggleRegex": "Toggle regular expression search",
+  "invalidRegex": "Invalid regex: {message}",
+  "@invalidRegex": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "hideStack": "Hide stack trace",
+  "stack": "Stack trace",
+  "regexError": "Invalid regular expression",
+  "fixRegex": "Fix the regex pattern or turn off .* mode to view logs.",
+  "noLogMatches": "No matching logs",
+  "adjustLogs": "Try adjusting the severity chip or search query.",
+  "emptyConsole": "Console is empty",
+  "consoleHelp": "debugPrint(), FlutterError.onError, and uncaught platform errors appear here automatically.",
+  "replayed": "Replayed {method} {path}",
+  "@replayed": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "replayFailed": "Replay failed. Check the new network entry.",
+  "networkCleared": "Network history cleared",
+  "curlCopied": "cURL command copied",
+  "pending": "Pending",
+  "failed": "Failed",
+  "filterNetwork": "Filter URL, method or status...",
+  "requests": "Requests",
+  "failures": "Failures",
+  "averageLatency": "Avg Latency",
+  "backToList": "Back to transaction list",
+  "overview": "Overview",
+  "headers": "Headers",
+  "request": "Request",
+  "response": "Response",
+  "copyCurl": "Copy cURL",
+  "confirmReplay": "Send {method} {path} again? This will send a real request and may repeat changes on the server.",
+  "@confirmReplay": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "sendAgain": "Send again",
+  "replaying": "Replaying...",
+  "replay": "Replay",
+  "requestBody": "Request Body",
+  "noRequestBody": "No request body",
+  "responseBody": "Response Body",
+  "noResponseBody": "No response body",
+  "timing": "Timing and size",
+  "inFlight": "In flight",
+  "started": "Started",
+  "finishedAt": "Completed",
+  "completed": "Completed",
+  "statusDetails": "Status & Details",
+  "copyUrl": "Copy URL",
+  "urlCopied": "URL copied",
+  "state": "State",
+  "statusCode": "Status Code",
+  "host": "Host",
+  "path": "Path",
+  "queryParameters": "Query Parameters ({count})",
+  "@queryParameters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noQuery": "No query parameters",
+  "requestHeaders": "Request Headers",
+  "requestHeadersCopied": "Request headers copied",
+  "headerCopied": "Copied header {name}",
+  "@headerCopied": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "responseHeaders": "Response Headers",
+  "responseHeadersCopied": "Response headers copied",
+  "textFormat": "TEXT",
+  "copyRaw": "Copy Raw",
+  "rawCopied": "Raw payload copied",
+  "noNetworkMatches": "No matching requests",
+  "emptyNetwork": "No HTTP traffic yet",
+  "adjustNetwork": "Adjust the status filter tab or search query.",
+  "networkHelp": "Make a request with HttpClient or your connected Dio client.",
+  "liveFps": "Live FPS",
+  "paused": "Recording paused",
+  "samples": "{count, plural, =1{1 sample} other{{count} samples}}",
+  "@samples": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uiThread": "UI Thread",
+  "maxMs": "Max {value} ms",
+  "@maxMs": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "rasterThread": "Raster Thread",
+  "memoryRss": "Memory RSS",
+  "jankCount": "Jank: {count}",
+  "@jankCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "frameTimes": "Frame-Time Sparkline",
+  "raster": "Raster",
+  "jank": "Jank",
+  "resume": "Resume",
+  "pause": "Pause",
+  "framesPaused": "Frame recording paused",
+  "framesResumed": "Frame recording resumed",
+  "memory": "Memory",
+  "sampled": "Memory sampled: {value} MB",
+  "@sampled": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "statsReset": "Performance stats reset",
+  "performanceOverlay": "Performance Overlay",
+  "showGraphs": "Show Flutter native GPU & UI frame graphs",
+  "waitingFrames": "Waiting for frame timings...",
+  "memoryStore": "Memory Store",
+  "duplicateKey": "That key already exists. Edit it directly.",
+  "emptyKey": "Key cannot be empty.",
+  "invalidValue": "Invalid {type} value.",
+  "@invalidValue": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "savedKey": "Saved \"{key}\"",
+  "@savedKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedKey": "Deleted \"{key}\"",
+  "@deletedKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFailed": "Delete failed: {error}",
+  "@deleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "clearedStore": "Cleared {name}",
+  "@clearedStore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "clearFailed": "Clear failed: {error}",
+  "@clearFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sandbox": "Sandbox Files",
+  "filterStorage": "Filter keys or values...",
+  "addKey": "Add Key",
+  "refreshEntries": "Refresh entries",
+  "confirmClear": "Delete all entries in {name}? This also removes entries outside the current filter.",
+  "@confirmClear": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAll": "Delete all",
+  "clearAll": "Clear All",
+  "loadingEntries": "Loading entries...",
+  "emptyStore": "No keys stored in {name}.",
+  "@emptyStore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noKeyMatches": "No keys match \"{query}\".",
+  "@noKeyMatches": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntry": "Add Entry",
+  "editKey": "Edit \"{key}\"",
+  "@editKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "keyName": "Key name",
+  "stringValue": "String value",
+  "integerValue": "Integer (e.g. 42)",
+  "decimalValue": "Double (e.g. 3.14)",
+  "save": "Save",
+  "copyValue": "Copy value",
+  "copiedKey": "Copied \"{key}\"",
+  "@copiedKey": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDelete": "Delete \"{key}\" from {name}?",
+  "@confirmDelete": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "deleteKey": "Delete key",
+  "noWebSandbox": "Sandbox file browsing is unavailable on Web.",
+  "sandboxCount": "Top-level sandbox entries ({count}/{limit})",
+  "@sandboxCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "refreshFiles": "Refresh files",
+  "scanning": "Scanning sandbox directories...",
+  "emptySandbox": "No sandbox files found.",
+  "directory": "DIR",
+  "visualSettings": "Visual & Animation Toggles",
+  "touchIndicators": "Touch Indicators",
+  "touchHelp": "Show live pointer rings & coordinates",
+  "boundsHelp": "Paint Flutter widget layout boxes",
+  "repaint": "Repaint Rainbow",
+  "repaintHelp": "Rotate border hue on each layer repaint",
+  "nativeOverlay": "Native Perf Overlay",
+  "overlayHelp": "Overlay GPU & UI rasterizer bars",
+  "slowAnimations": "Slow Animations",
+  "textScale": "Host Text Scale",
+  "hostDefault": "Host",
+  "hostBrightness": "Host Brightness",
+  "light": "Light",
+  "dark": "Dark",
+  "dockTheme": "Debug Dock theme",
+  "resetFlags": "Reset All Flags",
+  "flagsReset": "All runtime flags reset",
+  "environments": "Environment Switcher",
+  "deviceMetrics": "Device & Display Metrics",
+  "active": "Active",
+  "run": "Run",
+  "browser": "Browser",
+  "os": "OS",
+  "osVersion": "OS Version",
+  "dartVersion": "Dart Version",
+  "logicalSize": "Logical Size",
+  "physicalSize": "Physical Size",
+  "pixelRatio": "Pixel Ratio (DPR)",
+  "refreshRate": "Refresh Rate",
+  "unknown": "Unknown",
+  "viewPadding": "View Padding",
+  "viewInsets": "View Insets",
+  "leftAxis": "L",
+  "rightAxis": "R",
+  "topAxis": "T",
+  "bottomAxis": "B",
+  "gridOff": "Grid: Off",
+  "gridSize": "Grid: {step}px",
+  "@gridSize": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "snapped": "Snap: {name}",
+  "@snapped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDown": "Move card to bottom",
+  "moveUp": "Move card to top",
+  "closeRuler": "Close Align Ruler",
+  "snap": "Snap",
+  "safeArea": "SafeArea",
+  "topPadding": "Top {value}",
+  "@topPadding": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "bottomPadding": "Bottom {value}",
+  "@bottomPadding": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hostNotReady": "Host boundary not ready yet.",
+  "hostUnavailable": "Host boundary unavailable.",
+  "bufferUnavailable": "Unable to read pixel buffer.",
+  "frameCaptured": "Captured {width}×{height} frame",
+  "@frameCaptured": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "captureFailed": "Frame capture failed. Tap Refresh to retry.",
+  "capturing": "Capturing...",
+  "pickColor": "Tap or drag to sample",
+  "luminance": "Lum {percent}% · {tone}",
+  "@luminance": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "tone": {
+        "type": "String"
+      }
+    }
+  },
+  "closeLoupe": "Close Color Loupe",
+  "copyHex": "Copy HEX",
+  "copyColor": "Copy Color(...)",
+  "refresh": "Refresh",
+  "recent": "Recent",
+  "refCleared": "Reference A cleared",
+  "pinnedRef": "Pinned {name} as Ref A",
+  "@pinnedRef": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapWidget": "Tap host widget",
+  "refName": "Ref: {name}",
+  "@refName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "referenceA": "REF A",
+  "closeInspector": "Close Widget Inspector",
+  "inspectHelp": "Tap or drag across the app to inspect layout bounds & spacing.",
+  "size": "SIZE",
+  "origin": "ORIGIN",
+  "render": "RENDER",
+  "clearRef": "Clear Ref",
+  "pinRef": "Pin Ref",
+  "copyType": "Copy Type",
+  "chainProps": "Build Chain & Props",
+  "filterAncestors": "Filter ancestor chain ({count})...",
+  "@filterAncestors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noAncestors": "No matching elements in ancestor chain.",
+  "renderProps": "Render Props",
+  "noProps": "No diagnostic render properties exposed.",
+  "property": "property",
+  "copySubtree": "Copy widget subtree"
+}

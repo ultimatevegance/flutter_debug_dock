@@ -1,13 +1,14 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import '../../core/debug_env_option.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_quick_action.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
 import '../../ui/hero_button.dart';
@@ -68,7 +69,7 @@ class SystemControlsTool extends DebugTool {
           ),
           children: <Widget>[
             _SectionHeader(
-              title: 'Visual & Animation Toggles',
+              title: context.dockL10n.visualSettings,
               trailing: HeroChip(
                 label: '${controller.slowAnimationFactor.toStringAsFixed(0)}x',
                 tone: controller.slowAnimationFactor > 1.01
@@ -84,38 +85,38 @@ class SystemControlsTool extends DebugTool {
                 children: <Widget>[
                   _ToggleRow(
                     icon: Icons.touch_app_rounded,
-                    title: 'Touch Indicators',
-                    subtitle: 'Show live pointer rings & coordinates',
+                    title: context.dockL10n.touchIndicators,
+                    subtitle: context.dockL10n.touchHelp,
                     value: controller.touchIndicatorEnabled,
                     onChanged: controller.setTouchIndicatorEnabled,
                   ),
                   _DividerLine(color: colors.divider),
                   _ToggleRow(
                     icon: Icons.border_all_rounded,
-                    title: 'Layout Bounds',
-                    subtitle: 'Paint Flutter widget layout boxes',
+                    title: context.dockL10n.layoutBounds,
+                    subtitle: context.dockL10n.boundsHelp,
                     value: controller.layoutBoundsEnabled,
                     onChanged: controller.setLayoutBoundsEnabled,
                   ),
                   _DividerLine(color: colors.divider),
                   _ToggleRow(
                     icon: Icons.gradient_rounded,
-                    title: 'Repaint Rainbow',
-                    subtitle: 'Rotate border hue on each layer repaint',
+                    title: context.dockL10n.repaint,
+                    subtitle: context.dockL10n.repaintHelp,
                     value: controller.repaintRainbowEnabled,
                     onChanged: controller.setRepaintRainbowEnabled,
                   ),
                   _DividerLine(color: colors.divider),
                   _ToggleRow(
                     icon: Icons.speed_rounded,
-                    title: 'Native Perf Overlay',
-                    subtitle: 'Overlay GPU & UI rasterizer bars',
+                    title: context.dockL10n.nativeOverlay,
+                    subtitle: context.dockL10n.overlayHelp,
                     value: controller.showPerformanceOverlay,
                     onChanged: controller.setShowPerformanceOverlay,
                   ),
                   _DividerLine(color: colors.divider),
                   _ChipSelectorGroup<double>(
-                    label: 'Slow Animations',
+                    label: context.dockL10n.slowAnimations,
                     selectedValue: controller.slowAnimationFactor,
                     options: const <_ChipOption<double>>[
                       _ChipOption<double>(value: 1.0, label: '1x'),
@@ -128,14 +129,17 @@ class SystemControlsTool extends DebugTool {
                   ),
                   _DividerLine(color: colors.divider),
                   _ChipSelectorGroup<double?>(
-                    label: 'Host Text Scale',
+                    label: context.dockL10n.textScale,
                     selectedValue: controller.textScaleOverride,
-                    options: const <_ChipOption<double?>>[
-                      _ChipOption<double?>(value: null, label: 'Host'),
-                      _ChipOption<double?>(value: 0.85, label: '0.85x'),
-                      _ChipOption<double?>(value: 1.0, label: '1.0x'),
-                      _ChipOption<double?>(value: 1.2, label: '1.2x'),
-                      _ChipOption<double?>(value: 1.4, label: '1.4x'),
+                    options: <_ChipOption<double?>>[
+                      _ChipOption<double?>(
+                        value: null,
+                        label: context.dockL10n.hostDefault,
+                      ),
+                      const _ChipOption<double?>(value: 0.85, label: '0.85x'),
+                      const _ChipOption<double?>(value: 1.0, label: '1.0x'),
+                      const _ChipOption<double?>(value: 1.2, label: '1.2x'),
+                      const _ChipOption<double?>(value: 1.4, label: '1.4x'),
                     ],
                     equals: (double? a, double? b) {
                       if (a == null || b == null) {
@@ -147,17 +151,20 @@ class SystemControlsTool extends DebugTool {
                   ),
                   _DividerLine(color: colors.divider),
                   _ChipSelectorGroup<Brightness?>(
-                    label: 'Host Brightness',
+                    label: context.dockL10n.hostBrightness,
                     selectedValue: controller.hostBrightnessOverride,
-                    options: const <_ChipOption<Brightness?>>[
-                      _ChipOption<Brightness?>(value: null, label: 'System'),
+                    options: <_ChipOption<Brightness?>>[
+                      _ChipOption<Brightness?>(
+                        value: null,
+                        label: context.dockL10n.system,
+                      ),
                       _ChipOption<Brightness?>(
                         value: Brightness.light,
-                        label: 'Light',
+                        label: context.dockL10n.light,
                       ),
                       _ChipOption<Brightness?>(
                         value: Brightness.dark,
-                        label: 'Dark',
+                        label: context.dockL10n.dark,
                       ),
                     ],
                     equals: (Brightness? a, Brightness? b) => a == b,
@@ -165,16 +172,16 @@ class SystemControlsTool extends DebugTool {
                   ),
                   _DividerLine(color: colors.divider),
                   _ChipSelectorGroup<Brightness>(
-                    label: 'Debug Dock theme',
+                    label: context.dockL10n.dockTheme,
                     selectedValue: controller.themeBrightness,
-                    options: const <_ChipOption<Brightness>>[
+                    options: <_ChipOption<Brightness>>[
                       _ChipOption<Brightness>(
                         value: Brightness.dark,
-                        label: 'Dark',
+                        label: context.dockL10n.dark,
                       ),
                       _ChipOption<Brightness>(
                         value: Brightness.light,
-                        label: 'Light',
+                        label: context.dockL10n.light,
                       ),
                     ],
                     equals: (Brightness a, Brightness b) => a == b,
@@ -182,7 +189,7 @@ class SystemControlsTool extends DebugTool {
                   ),
                   const SizedBox(height: HeroTokens.space3),
                   HeroButton(
-                    label: 'Reset All Flags',
+                    label: context.dockL10n.resetFlags,
                     icon: Icons.restart_alt_rounded,
                     variant: HeroButtonVariant.danger,
                     size: HeroButtonSize.sm,
@@ -190,7 +197,7 @@ class SystemControlsTool extends DebugTool {
                     onPressed: () {
                       controller.resetRuntimeFlags();
                       controller.showToast(
-                        'All runtime flags reset',
+                        context.dockL10n.flagsReset,
                         tone: HeroToastTone.info,
                       );
                     },
@@ -201,7 +208,7 @@ class SystemControlsTool extends DebugTool {
             if (controller.environments.isNotEmpty) ...<Widget>[
               const SizedBox(height: HeroTokens.space4),
               _SectionHeader(
-                title: 'Environment Switcher',
+                title: context.dockL10n.environments,
                 trailing: HeroChip(
                   label: '${controller.environments.length}',
                   compact: true,
@@ -228,7 +235,7 @@ class SystemControlsTool extends DebugTool {
             if (controller.quickActions.isNotEmpty) ...<Widget>[
               const SizedBox(height: HeroTokens.space4),
               _SectionHeader(
-                title: 'Quick Actions',
+                title: context.dockL10n.quickActions,
                 trailing: HeroChip(
                   label: '${controller.quickActions.length}',
                   compact: true,
@@ -253,7 +260,7 @@ class SystemControlsTool extends DebugTool {
               ],
             ],
             const SizedBox(height: HeroTokens.space4),
-            const _SectionHeader(title: 'Device & Display Metrics'),
+            _SectionHeader(title: context.dockL10n.deviceMetrics),
             const SizedBox(height: HeroTokens.space2),
             const _DeviceMetricsCard(),
           ],
@@ -267,11 +274,12 @@ class SystemControlsTool extends DebugTool {
     DebugKitController controller,
     DebugQuickAction action,
   ) async {
+    final strings = context.dockL10n;
     try {
       await action.onInvoke(context);
     } catch (error) {
       controller.showToast(
-        'Action "${action.title}" failed: $error',
+        strings.actionFailed(action.title, error.toString()),
         tone: HeroToastTone.danger,
       );
     }
@@ -487,8 +495,8 @@ class _EnvironmentCard extends StatelessWidget {
                     ),
                     if (selected) ...<Widget>[
                       const SizedBox(width: HeroTokens.space2),
-                      const HeroChip(
-                        label: 'Active',
+                      HeroChip(
+                        label: context.dockL10n.active,
                         tone: HeroChipTone.success,
                         icon: Icons.check_rounded,
                         compact: true,
@@ -576,7 +584,7 @@ class _QuickActionCard extends StatelessWidget {
           ),
           const SizedBox(width: HeroTokens.space2),
           HeroButton(
-            label: 'Run',
+            label: context.dockL10n.run,
             icon: Icons.play_arrow_rounded,
             size: HeroButtonSize.sm,
             variant: HeroButtonVariant.flat,
@@ -606,35 +614,44 @@ class _DeviceMetricsCard extends StatelessWidget {
 
     final osName = kIsWeb
         ? 'Web'
-        : _safePlatformValue(() => Platform.operatingSystem);
+        : _safePlatformValue(
+            context.dockL10n.unknown,
+            () => Platform.operatingSystem,
+          );
     final osVersion = kIsWeb
-        ? 'Browser'
-        : _safePlatformValue(() => Platform.operatingSystemVersion);
+        ? context.dockL10n.browser
+        : _safePlatformValue(
+            context.dockL10n.unknown,
+            () => Platform.operatingSystemVersion,
+          );
     final dartVersion = kIsWeb
         ? 'Dart Web'
-        : _safePlatformValue(() => Platform.version.split(' ').first);
+        : _safePlatformValue(
+            context.dockL10n.unknown,
+            () => Platform.version.split(' ').first,
+          );
 
     final rows = <(String, String)>[
-      ('OS', osName),
-      ('OS Version', osVersion),
-      ('Dart Version', dartVersion),
+      (context.dockL10n.os, osName),
+      (context.dockL10n.osVersion, osVersion),
+      (context.dockL10n.dartVersion, dartVersion),
       (
-        'Logical Size',
+        context.dockL10n.logicalSize,
         '${logicalSize.width.toStringAsFixed(0)} × ${logicalSize.height.toStringAsFixed(0)} dp',
       ),
       (
-        'Physical Size',
+        context.dockL10n.physicalSize,
         '${physicalSize.width.toStringAsFixed(0)} × ${physicalSize.height.toStringAsFixed(0)} px',
       ),
-      ('Pixel Ratio (DPR)', '${dpr.toStringAsFixed(2)}x'),
+      (context.dockL10n.pixelRatio, '${dpr.toStringAsFixed(2)}x'),
       (
-        'Refresh Rate',
+        context.dockL10n.refreshRate,
         refreshRate != null
             ? '${refreshRate.toStringAsFixed(0)} Hz'
-            : 'Unknown',
+            : context.dockL10n.unknown,
       ),
-      ('View Padding', _formatInsets(vp)),
-      ('View Insets', _formatInsets(vi)),
+      (context.dockL10n.viewPadding, _formatInsets(context.dockL10n, vp)),
+      (context.dockL10n.viewInsets, _formatInsets(context.dockL10n, vi)),
     ];
 
     return HeroCard(
@@ -681,18 +698,18 @@ class _DeviceMetricsCard extends StatelessWidget {
     }
   }
 
-  static String _safePlatformValue(String Function() reader) {
+  static String _safePlatformValue(String fallback, String Function() reader) {
     try {
       return reader();
     } catch (_) {
-      return 'Unknown';
+      return fallback;
     }
   }
 
-  static String _formatInsets(EdgeInsets insets) {
-    return 'T:${insets.top.toStringAsFixed(0)} '
-        'B:${insets.bottom.toStringAsFixed(0)} '
-        'L:${insets.left.toStringAsFixed(0)} '
-        'R:${insets.right.toStringAsFixed(0)}';
+  static String _formatInsets(DockLocalizations strings, EdgeInsets insets) {
+    return '${strings.topAxis}:${insets.top.toStringAsFixed(0)} '
+        '${strings.bottomAxis}:${insets.bottom.toStringAsFixed(0)} '
+        '${strings.leftAxis}:${insets.left.toStringAsFixed(0)} '
+        '${strings.rightAxis}:${insets.right.toStringAsFixed(0)}';
   }
 }

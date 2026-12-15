@@ -3,9 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../core/debug_kit_controller.dart';
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import '../theme/hero_tokens.dart';
 import '../ui/hero_surface.dart';
+import 'dock_builder.dart';
 
 /// Draggable, edge-snapping HeroUI floating HUD pill displaying live FPS,
 /// health dot, and combined unread error badges.
@@ -174,9 +176,10 @@ class _DebugHudPillState extends State<DebugHudPill> {
                       return false;
                     },
                     child: SizeChangedLayoutNotifier(
-                      child: ListenableBuilder(
+                      child: DockBuilder(
+                        controller: widget.controller,
                         listenable: mergedListenable,
-                        builder: (BuildContext context, _) {
+                        builder: (BuildContext context) {
                           final colors = HeroThemeScope.of(context).colors;
                           final metrics = widget
                               .controller
@@ -220,9 +223,11 @@ class _DebugHudPillState extends State<DebugHudPill> {
                               vertical: 7,
                             ),
                             child: Semantics(
-                              label: 'Open Debug Dock',
-                              value:
-                                  '${metrics.fps} FPS, $totalUnread unread errors',
+                              label: context.dockL10n.openDock,
+                              value: context.dockL10n.hudStatus(
+                                metrics.fps,
+                                totalUnread,
+                              ),
                               button: true,
                               excludeSemantics: true,
                               child: Row(

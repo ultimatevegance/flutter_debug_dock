@@ -22,6 +22,8 @@
 
 示例里的请求都在本地模拟。点击 **POST 500 Error**，再打开 **Open Dock → Network → /api/v1/checkout → Response**。你会看到 `PAYMENT_GATEWAY_TIMEOUT`，以及服务端返回的 `retryable: true`。
 
+想用中文体验，点示例首页右上角的地球图标，选择 **简体中文**。示例会同步切换页面和调试面板的语言，刚才的请求和日志仍然保留。
+
 ```sh
 git clone https://github.com/ultimatevegance/flutter_debug_dock.git
 cd flutter_debug_dock
@@ -45,6 +47,20 @@ void main() => runApp(const DebugKit(child: MyApp()));
 ```
 
 `DebugKit` 默认只在 Debug 模式启用。它会记录启用后新建的 `dart:io` HTTP 客户端流量。日志可以用 `debugPrint` 输出，也可以通过 `DebugKit.log('提交订单', tag: 'Checkout')` 添加标签。
+
+### 选择面板语言
+
+面板默认使用英文。点击工具列表右上角的地球图标，可切换到简体中文、繁體中文、日本語、Français、Deutsch、Español、한국어 或 Português。切换只影响调试面板，宿主应用的语言保持不变。工具名可以用当前语言或英文搜索，日志、接口数据和自定义标签保留原文。
+
+```dart
+// 启动时使用简体中文。
+void main() => runApp(const DebugKit(locale: Locale('zh'), child: MyApp()));
+
+// 运行中切到法语。
+void switchToFrench() => DebugKit.I.setLocale(const Locale('fr'));
+```
+
+`zh` 默认使用简体，`zh-TW`、`zh-HK`、`zh-MO` 使用繁体。也可以用 `Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')` 明确指定繁体。未支持的语言回退到英文。手动选择在本次会话中生效，应用可自行保存偏好并在启动时传入 `locale`。
 
 ### 使用 Dio
 

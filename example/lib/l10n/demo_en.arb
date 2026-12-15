@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "language": "Language",
+  "development": "Development",
+  "developmentHint": "Local mock endpoints & verbose telemetry",
+  "staging": "Staging",
+  "stagingHint": "Pre-release QA cluster",
+  "production": "Production",
+  "productionHint": "Read-only production canary",
+  "prefs": "App Prefs",
+  "intro": "Run a sample, then tap Open Dock to inspect it.",
+  "requestError": "{method} error: {error}",
+  "@requestError": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "captured": "{request} (captured)",
+  "@captured": {
+    "placeholders": {
+      "request": {
+        "type": "String"
+      }
+    }
+  },
+  "logsEmitted": "Emitted 4 console logs (including stack trace)",
+  "channelsRecorded": "Recorded 2 Platform Channel events",
+  "jankSimulated": "Simulated ~48ms frame jank spike",
+  "switched": "Environment switched to {name}",
+  "@switched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendExamples": "Fire Sample Requests",
+  "sendExamplesHint": "Dispatches 200 GET & 500 error via Dio",
+  "sendLog": "Emit Sample Error Log",
+  "sendLogHint": "Logs a diagnostic warning & error trace",
+  "lab": "Debug Dock Lab",
+  "open": "Open Dock",
+  "environment": "ENV: {name}",
+  "@environment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requests": "Network requests",
+  "requestsHint": "Try a successful order, a slow request or a failed checkout. All samples run offline.",
+  "order": "POST 201 Order",
+  "slow": "Slow 320ms",
+  "postError": "POST 500 Error",
+  "diagnostics": "Logs, channels and slow frames",
+  "diagnosticsHint": "Generate log levels, MethodChannel traces, and UI frame spikes.",
+  "emitLogs": "Emit Console Logs",
+  "recordCalls": "Record Channel Calls",
+  "triggerJank": "Trigger 48ms Jank",
+  "inspect": "Inspect colors and spacing",
+  "inspectHint": "Use Color Loupe, Widget Inspector, and Align Ruler on these swatches.",
+  "blue": "Blue",
+  "violet": "Violet",
+  "emerald": "Emerald",
+  "amber": "Amber",
+  "crimson": "Crimson",
+  "boxA": "Target Box A\nPin me to measure",
+  "boxB": "Target Box B\n24px gap test"
+}

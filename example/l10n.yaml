@@ -1,0 +1,10 @@
+arb-dir: lib/l10n
+template-arb-file: demo_en.arb
+output-dir: lib/l10n/generated
+output-localization-file: demo_localizations.dart
+output-class: DemoLocalizations
+preferred-supported-locales:
+  - en
+# gen-l10n still emits the legacy SDK delegates in its unused convenience list.
+header: "// ignore_for_file: deprecated_member_use"
+format: true

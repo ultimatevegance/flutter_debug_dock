@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart' show Colors;
 import 'package:flutter/widgets.dart';
 
+import '../l10n/dock_locale.dart';
 import '../theme/hero_theme.dart';
 import '../theme/hero_tokens.dart';
 import 'hero_surface.dart';
@@ -204,8 +205,8 @@ class _HeroSnapSheetState extends State<HeroSnapSheet>
                           children: <Widget>[
                             Semantics(
                               label: expanded
-                                  ? 'Collapse Debug Dock'
-                                  : 'Expand Debug Dock',
+                                  ? context.dockL10n.collapseDock
+                                  : context.dockL10n.expandDock,
                               button: true,
                               onTap: toggleSnap,
                               child: GestureDetector(

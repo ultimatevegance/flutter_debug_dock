@@ -22,13 +22,13 @@ abstract interface class DebugStorageAdapter {
 /// flags, and zero-dependency playground inspection.
 class MapStorageAdapter implements DebugStorageAdapter {
   /// Creates a [MapStorageAdapter], optionally seeded with [initialData].
-  MapStorageAdapter({
-    this.name = 'Memory Store',
-    Map<String, Object?>? initialData,
-  }) : _store = Map<String, Object?>.from(initialData ?? const {});
+  MapStorageAdapter({this._name, Map<String, Object?>? initialData})
+    : _store = Map<String, Object?>.from(initialData ?? const {});
+
+  final String? _name;
 
   @override
-  final String name;
+  String get name => _name ?? 'Memory Store';
 
   final Map<String, Object?> _store;
 
@@ -51,6 +51,12 @@ class MapStorageAdapter implements DebugStorageAdapter {
   Future<void> clear() async {
     _store.clear();
   }
+}
+
+/// Provides a localized fallback without interpreting application labels.
+extension MapStorageLabel on MapStorageAdapter {
+  /// Keeps an explicitly supplied name intact, including "Memory Store".
+  String nameOr(String fallback) => _name ?? fallback;
 }
 
 /// Callback-based [DebugStorageAdapter] allowing apps to wire

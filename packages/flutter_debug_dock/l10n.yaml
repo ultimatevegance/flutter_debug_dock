@@ -1,0 +1,10 @@
+arb-dir: lib/src/l10n
+template-arb-file: dock_en.arb
+output-dir: lib/src/l10n/generated
+output-localization-file: dock_localizations.dart
+output-class: DockLocalizations
+preferred-supported-locales:
+  - en
+# gen-l10n still emits the legacy SDK delegates in its unused convenience list.
+header: "// ignore_for_file: deprecated_member_use"
+format: true

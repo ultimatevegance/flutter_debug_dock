@@ -10,6 +10,12 @@ cd example
 flutter run
 ```
 
+## Try the language picker
+
+Start in English, send a sample request and tap the globe in the app bar or the dock. Change to **简体中文**, **日本語** or **Français** and inspect the same request. Your selected environment, edited preferences and collected data stay in place.
+
+The playground listens to `DebugKitController.locale` and mirrors it in its own `MaterialApp`. Other apps can use the dock in any supported language without changing the app language.
+
 ## Three things to try
 
 1. Tap **GET 200 JSON**, **Slow 320ms** and **POST 500 Error**. Open **Open Dock → Network** and inspect the checkout response.

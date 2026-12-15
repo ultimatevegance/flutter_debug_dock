@@ -10,6 +10,7 @@ import '../collectors/channel_collector.dart';
 import '../collectors/console_collector.dart';
 import '../collectors/network_collector.dart';
 import '../collectors/performance_collector.dart';
+import '../l10n/dock_locale.dart';
 import '../ui/hero_toast.dart';
 import 'debug_collector.dart';
 import 'debug_env_option.dart';
@@ -81,6 +82,20 @@ class DebugKitController extends ChangeNotifier {
   DebugTool? _activeOverlayTool;
   DebugTool? _lastOverlayTool;
   Brightness _themeBrightness = Brightness.dark;
+
+  Locale _locale = defaultDockLocale;
+
+  /// Current panel language. Defaults to English independently of the host.
+  Locale get locale => _locale;
+
+  /// Changes the panel language without restarting collectors or the host.
+  /// Unsupported locales fall back to English.
+  void setLocale(Locale locale) {
+    final resolved = resolveDockLocale(locale);
+    if (_locale == resolved) return;
+    _locale = resolved;
+    notifyListeners();
+  }
 
   final _updates = FrameSafeUpdate();
 
@@ -463,6 +478,7 @@ class DebugKitController extends ChangeNotifier {
   /// Saves the current setup so temporary widget options do not keep old
   /// host callbacks or adapters alive once the wrapper is removed.
   VoidCallback saveConfiguration() {
+    final language = _locale;
     final environments = _environments;
     final selected = _selectedEnvironment;
     final onChanged = _onEnvironmentChanged;
@@ -470,6 +486,7 @@ class DebugKitController extends ChangeNotifier {
     final directories = _sandboxDirectories;
     final actions = _quickActions;
     return () {
+      _locale = language;
       _environments = environments;
       _selectedEnvironment = selected;
       _onEnvironmentChanged = onChanged;
@@ -512,7 +529,7 @@ class DebugKitController extends ChangeNotifier {
     _selectedEnvironment = env;
     _onEnvironmentChanged?.call(env);
     showToast(
-      'Switched environment to ${env.name}',
+      lookupDockLocalizations(locale).switchedEnvironment(env.name),
       tone: HeroToastTone.success,
     );
     notifyListeners();

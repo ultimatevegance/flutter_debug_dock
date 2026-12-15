@@ -13,6 +13,18 @@ cd packages/flutter_debug_dock
 flutter test test/collectors/http_overrides_test.dart
 ```
 
+## Update translations
+
+Edit the English template and the matching ARB files in `packages/flutter_debug_dock/lib/src/l10n` or `example/lib/l10n`. Keep placeholder names consistent. Leave captured data, API names and app-supplied strings intact. Regenerate the Dart files from the repository root and include them in the change.
+
+```sh
+(cd packages/flutter_debug_dock && flutter gen-l10n)
+(cd example && flutter gen-l10n)
+./tool/check.sh
+```
+
+When adding a language, include its native name in `dockLanguageName` and extend the language tests. Check the dock, an inspection overlay and a confirmation dialog on a narrow screen.
+
 ## Try a change
 
 From the repository root, run `flutter pub get`, then `cd example` and `flutter run`. See the [playground guide](example/README.md) for reproducible examples. Use mock data for screenshots and issue reports.

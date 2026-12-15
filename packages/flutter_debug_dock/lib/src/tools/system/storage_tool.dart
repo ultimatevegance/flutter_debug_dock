@@ -16,6 +16,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/debug_kit_controller.dart';
 import '../../core/debug_storage_adapter.dart';
 import '../../core/debug_tool.dart';
+import '../../l10n/dock_locale.dart';
 import '../../theme/hero_theme.dart';
 import '../../theme/hero_tokens.dart';
 import '../../ui/confirm_action.dart';
@@ -118,7 +119,7 @@ class _StoragePanelState extends State<_StoragePanel> {
   String? _editingKey;
   _StorageValueKind _formKind = _StorageValueKind.string;
   bool _boolDraft = true;
-  String? _formError;
+  String Function(DockLocalizations)? _formError;
 
   bool _loadingFiles = false;
   List<_SandboxFileItem> _sandboxFiles = const <_SandboxFileItem>[];
@@ -166,6 +167,13 @@ class _StoragePanelState extends State<_StoragePanel> {
 
   bool get _isSandboxTab =>
       _selectedTabIndex >= widget.controller.storageAdapters.length;
+
+  String _storeName(DebugStorageAdapter? adapter) {
+    if (adapter is MapStorageAdapter) {
+      return adapter.nameOr(context.dockL10n.memoryStore);
+    }
+    return adapter?.name ?? context.dockL10n.storage;
+  }
 
   DebugStorageAdapter? get _activeAdapter {
     final adapters = widget.controller.storageAdapters;
@@ -354,11 +362,11 @@ class _StoragePanelState extends State<_StoragePanel> {
     final sourceKey = _editingKey;
     final key = _keyController.text.trim();
     if (sourceKey != key && _entries.containsKey(key)) {
-      setState(() => _formError = 'That key already exists. Edit it directly.');
+      setState(() => _formError = (strings) => strings.duplicateKey);
       return;
     }
     if (key.isEmpty) {
-      setState(() => _formError = 'Key cannot be empty.');
+      setState(() => _formError = (strings) => strings.emptyKey);
       return;
     }
 
@@ -374,7 +382,7 @@ class _StoragePanelState extends State<_StoragePanel> {
       };
     } catch (_) {
       setState(() {
-        _formError = 'Invalid ${_formKind.label} value.';
+        _formError = (strings) => strings.invalidValue(_formKind.label);
       });
       return;
     }
@@ -397,13 +405,16 @@ class _StoragePanelState extends State<_StoragePanel> {
       if (!mounted) {
         return;
       }
-      widget.controller.showToast('Saved "$key"', tone: HeroToastTone.success);
+      widget.controller.showToast(
+        context.dockL10n.savedKey(key),
+        tone: HeroToastTone.success,
+      );
     } catch (error) {
       if (!mounted) {
         return;
       }
       if (identical(_activeAdapter, adapter)) {
-        setState(() => _formError = error.toString());
+        setState(() => _formError = (_) => error.toString());
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -426,11 +437,14 @@ class _StoragePanelState extends State<_StoragePanel> {
       if (!mounted) {
         return;
       }
-      widget.controller.showToast('Deleted "$key"', tone: HeroToastTone.info);
+      widget.controller.showToast(
+        context.dockL10n.deletedKey(key),
+        tone: HeroToastTone.info,
+      );
     } catch (error) {
       if (!mounted) return;
       widget.controller.showToast(
-        'Delete failed: $error',
+        context.dockL10n.deleteFailed(error.toString()),
         tone: HeroToastTone.danger,
       );
     }
@@ -455,13 +469,13 @@ class _StoragePanelState extends State<_StoragePanel> {
         return;
       }
       widget.controller.showToast(
-        'Cleared ${adapter.name}',
+        context.dockL10n.clearedStore(_storeName(adapter)),
         tone: HeroToastTone.warning,
       );
     } catch (error) {
       if (!mounted) return;
       widget.controller.showToast(
-        'Clear failed: $error',
+        context.dockL10n.clearFailed(error.toString()),
         tone: HeroToastTone.danger,
       );
     }
@@ -472,8 +486,8 @@ class _StoragePanelState extends State<_StoragePanel> {
     final adapters = widget.controller.storageAdapters;
     final tabItems = <HeroTabItem<int>>[
       for (var i = 0; i < adapters.length; i++)
-        HeroTabItem<int>(value: i, label: adapters[i].name),
-      HeroTabItem<int>(value: adapters.length, label: 'Sandbox Files'),
+        HeroTabItem<int>(value: i, label: _storeName(adapters[i])),
+      HeroTabItem<int>(value: adapters.length, label: context.dockL10n.sandbox),
     ];
 
     return Column(
@@ -525,37 +539,38 @@ class _StoragePanelState extends State<_StoragePanel> {
       children: <Widget>[
         HeroSearchField(
           controller: _searchController,
-          placeholder: 'Filter keys or values...',
+          placeholder: context.dockL10n.filterStorage,
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: HeroTokens.space2),
-        Row(
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: HeroTokens.space2,
+          runSpacing: HeroTokens.space2,
           children: <Widget>[
             HeroButton(
-              label: 'Add Key',
+              label: context.dockL10n.addKey,
               icon: Icons.add_rounded,
               variant: HeroButtonVariant.flat,
               size: HeroButtonSize.sm,
               onPressed: _openAddForm,
             ),
-            const SizedBox(width: HeroTokens.space2),
             HeroIconButton(
               icon: Icons.refresh_rounded,
-              tooltip: 'Refresh entries',
+              tooltip: context.dockL10n.refreshEntries,
               size: 30,
               iconSize: 16,
               onPressed: _loadingKv ? null : _loadActiveAdapter,
             ),
-            const Spacer(),
             ConfirmAction(
               key: ObjectKey(_activeAdapter),
-              prompt:
-                  'Delete all entries in ${_activeAdapter?.name}? This also removes entries outside the current filter.',
-              label: 'Delete all',
+              prompt: context.dockL10n.confirmClear(_storeName(_activeAdapter)),
+              label: context.dockL10n.deleteAll,
               destructive: true,
               onConfirm: _saving || _entries.isEmpty ? null : _clearAll,
               builder: (open) => HeroButton(
-                label: 'Clear All',
+                label: context.dockL10n.clearAll,
                 icon: Icons.delete_sweep_rounded,
                 variant: HeroButtonVariant.danger,
                 size: HeroButtonSize.sm,
@@ -579,7 +594,9 @@ class _StoragePanelState extends State<_StoragePanel> {
           ),
         ] else if (_loadingKv) ...<Widget>[
           const SizedBox(height: HeroTokens.space4),
-          Center(child: Text('Loading entries...', style: theme.bodySm)),
+          Center(
+            child: Text(context.dockL10n.loadingEntries, style: theme.bodySm),
+          ),
         ] else if (filteredKeys.isEmpty) ...<Widget>[
           const SizedBox(height: HeroTokens.space3),
           HeroCard(
@@ -590,8 +607,8 @@ class _StoragePanelState extends State<_StoragePanel> {
                 ),
                 child: Text(
                   _entries.isEmpty
-                      ? 'No keys stored in ${_activeAdapter?.name ?? 'adapter'}.'
-                      : 'No keys match "${_searchController.text}".',
+                      ? context.dockL10n.emptyStore(_storeName(_activeAdapter))
+                      : context.dockL10n.noKeyMatches(_searchController.text),
                   style: theme.bodySm,
                 ),
               ),
@@ -617,11 +634,16 @@ class _StoragePanelState extends State<_StoragePanel> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            _editingKey == null ? 'Add Entry' : 'Edit "${_editingKey!}"',
+            _editingKey == null
+                ? context.dockL10n.addEntry
+                : context.dockL10n.editKey(_editingKey!),
             style: theme.titleSm,
           ),
           const SizedBox(height: HeroTokens.space2),
-          _FormInputBox(controller: _keyController, placeholder: 'Key name'),
+          _FormInputBox(
+            controller: _keyController,
+            placeholder: context.dockL10n.keyName,
+          ),
           const SizedBox(height: HeroTokens.space2),
           Wrap(
             spacing: 6,
@@ -682,9 +704,9 @@ class _StoragePanelState extends State<_StoragePanel> {
             _FormInputBox(
               controller: _valueController,
               placeholder: switch (_formKind) {
-                _StorageValueKind.string => 'String value',
-                _StorageValueKind.integer => 'Integer (e.g. 42)',
-                _StorageValueKind.decimal => 'Double (e.g. 3.14)',
+                _StorageValueKind.string => context.dockL10n.stringValue,
+                _StorageValueKind.integer => context.dockL10n.integerValue,
+                _StorageValueKind.decimal => context.dockL10n.decimalValue,
                 _StorageValueKind.json => '{"enabled": true}',
                 _StorageValueKind.boolean => '',
               },
@@ -694,7 +716,7 @@ class _StoragePanelState extends State<_StoragePanel> {
           if (_formError != null) ...<Widget>[
             const SizedBox(height: HeroTokens.space2),
             Text(
-              _formError!,
+              _formError!(context.dockL10n),
               style: theme.bodySm.copyWith(color: colors.danger),
             ),
           ],
@@ -703,7 +725,7 @@ class _StoragePanelState extends State<_StoragePanel> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: <Widget>[
               HeroButton(
-                label: 'Cancel',
+                label: context.dockL10n.cancel,
                 variant: HeroButtonVariant.ghost,
                 size: HeroButtonSize.sm,
                 onPressed: () {
@@ -716,7 +738,7 @@ class _StoragePanelState extends State<_StoragePanel> {
               ),
               const SizedBox(width: HeroTokens.space2),
               HeroButton(
-                label: 'Save',
+                label: context.dockL10n.save,
                 icon: Icons.check_rounded,
                 variant: HeroButtonVariant.solid,
                 size: HeroButtonSize.sm,
@@ -755,13 +777,13 @@ class _StoragePanelState extends State<_StoragePanel> {
               const SizedBox(width: HeroTokens.space1),
               HeroIconButton(
                 icon: Icons.copy_rounded,
-                tooltip: 'Copy value',
+                tooltip: context.dockL10n.copyValue,
                 size: 28,
                 iconSize: 14,
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: preview));
                   widget.controller.showToast(
-                    'Copied "$key"',
+                    context.dockL10n.copiedKey(key),
                     tone: HeroToastTone.info,
                   );
                 },
@@ -769,13 +791,16 @@ class _StoragePanelState extends State<_StoragePanel> {
               const SizedBox(width: HeroTokens.space1),
               ConfirmAction(
                 key: ValueKey((_activeAdapter, key)),
-                prompt: 'Delete "$key" from ${_activeAdapter?.name}?',
-                label: 'Delete',
+                prompt: context.dockL10n.confirmDelete(
+                  key,
+                  _storeName(_activeAdapter),
+                ),
+                label: context.dockL10n.delete,
                 destructive: true,
                 onConfirm: _saving ? null : () => _deleteKey(key),
                 builder: (open) => HeroIconButton(
                   icon: Icons.delete_outline_rounded,
-                  tooltip: 'Delete key',
+                  tooltip: context.dockL10n.deleteKey,
                   size: 28,
                   iconSize: 15,
                   accentColor: colors.danger,
@@ -809,10 +834,7 @@ class _StoragePanelState extends State<_StoragePanel> {
         padding: const EdgeInsets.all(HeroTokens.space3),
         children: <Widget>[
           HeroCard(
-            child: Text(
-              'Sandbox file browsing is unavailable on Web.',
-              style: theme.bodySm,
-            ),
+            child: Text(context.dockL10n.noWebSandbox, style: theme.bodySm),
           ),
         ],
       );
@@ -830,13 +852,16 @@ class _StoragePanelState extends State<_StoragePanel> {
           children: <Widget>[
             Expanded(
               child: Text(
-                'Top-level sandbox entries (${_sandboxFiles.length}/$_maxSandboxItems)',
+                context.dockL10n.sandboxCount(
+                  _sandboxFiles.length,
+                  _maxSandboxItems,
+                ),
                 style: theme.bodySm,
               ),
             ),
             HeroIconButton(
               icon: Icons.refresh_rounded,
-              tooltip: 'Refresh files',
+              tooltip: context.dockL10n.refreshFiles,
               size: 30,
               iconSize: 16,
               onPressed: _loadingFiles ? null : _loadSandboxFiles,
@@ -856,10 +881,7 @@ class _StoragePanelState extends State<_StoragePanel> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: HeroTokens.space4),
             child: Center(
-              child: Text(
-                'Scanning sandbox directories...',
-                style: theme.bodySm,
-              ),
+              child: Text(context.dockL10n.scanning, style: theme.bodySm),
             ),
           )
         else if (_sandboxFiles.isEmpty)
@@ -869,7 +891,7 @@ class _StoragePanelState extends State<_StoragePanel> {
                 padding: const EdgeInsets.symmetric(
                   vertical: HeroTokens.space3,
                 ),
-                child: Text('No sandbox files found.', style: theme.bodySm),
+                child: Text(context.dockL10n.emptySandbox, style: theme.bodySm),
               ),
             ),
           )
@@ -1044,7 +1066,9 @@ class _SandboxEntryCard extends StatelessWidget {
           ),
           const SizedBox(width: HeroTokens.space2),
           HeroChip(
-            label: item.isDirectory ? 'DIR' : _formatBytes(item.sizeBytes),
+            label: item.isDirectory
+                ? context.dockL10n.directory
+                : _formatBytes(item.sizeBytes),
             tone: item.isDirectory
                 ? HeroChipTone.warning
                 : HeroChipTone.neutral,
