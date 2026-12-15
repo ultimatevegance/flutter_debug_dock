@@ -25,17 +25,69 @@ language.href = url.href;
 
 const themeButton = document.querySelector('.theme');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-function updateThemeButton() {
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const screenshots = document.querySelectorAll('.phone picture, .gallery picture');
+function syncTheme() {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
   themeButton.setAttribute('aria-pressed', String(dark));
+  // The browser chooses the system version until the visitor overrides it.
+  screenshots.forEach(picture => {
+    const source = picture.querySelector('source');
+    if (root.dataset.theme) source.media = dark ? 'all' : 'not all';
+    picture.closest('a').href = dark ? source.srcset : picture.querySelector('img').src;
+  });
+  if (dialog.open) showSlide(current);
 }
-themeButton.addEventListener('click', () => {
+function toggleTheme() {
   root.dataset.theme = themeButton.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
   try { localStorage.setItem('debug-dock-theme', root.dataset.theme); } catch {}
-  updateThemeButton();
+  syncTheme();
+}
+themeButton.addEventListener('click', () => {
+  if (!document.startViewTransition || !motion.matches) return toggleTheme();
+  document.startViewTransition(toggleTheme);
 });
-systemTheme.addEventListener('change', updateThemeButton);
-updateThemeButton();
+systemTheme.addEventListener('change', syncTheme);
+
+// The comparison is a local preview. It never writes to the page preference.
+const comparison = document.querySelector('.comparison');
+const slider = comparison.querySelector('input');
+const presets = document.querySelectorAll('[data-split]');
+function previewSplit(value, animate = false) {
+  comparison.classList.remove('previewing');
+  comparison.classList.toggle('sliding', animate);
+  comparison.style.setProperty('--split', value + '%');
+  slider.value = value;
+  slider.setAttribute('aria-valuetext', chinese
+    ? '浅色 ' + value + '%，深色 ' + (100 - value) + '%'
+    : value + '% light, ' + (100 - value) + '% dark');
+  const selected = value === 0 || value === 100 ? value : 50;
+  presets.forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.split) === selected));
+  });
+}
+slider.addEventListener('input', () => previewSplit(slider.valueAsNumber));
+presets.forEach(button => {
+  button.addEventListener('click', () => previewSplit(Number(button.dataset.split), true));
+});
+previewSplit(slider.valueAsNumber);
+
+// Demonstrate the divider once, then leave it entirely under the visitor's control.
+if (motion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(async ([entry]) => {
+    if (entry.intersectionRatio < .45) return;
+    reveal.disconnect();
+    try {
+      await Promise.all([...comparison.querySelectorAll('img')].map(img => img.decode()));
+    } catch { return; }
+    if (motion.matches && slider.valueAsNumber === 50 && !comparison.matches(':focus-within, .sliding')) {
+      comparison.classList.add('previewing');
+    }
+  }, {threshold: .45});
+  reveal.observe(comparison);
+  slider.addEventListener('pointerdown', () => comparison.classList.remove('previewing'));
+  comparison.addEventListener('animationend', () => comparison.classList.remove('previewing'));
+}
 
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
@@ -149,4 +201,5 @@ document.querySelectorAll('.copy').forEach(button => {
   });
 });
 
+syncTheme();
 root.classList.add('ready');

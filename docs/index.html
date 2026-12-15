@@ -30,14 +30,14 @@
     }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>
     try {
       const theme = localStorage.getItem('debug-dock-theme');
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
@@ -45,6 +45,7 @@
     <div class="wrap bar">
       <a href="#top" class="brand"><img src="assets/favicon.svg" width="35" height="35" alt="">Debug Dock</a>
       <nav id="nav" aria-label="Main" data-label="主导航">
+        <a href="#themes" data-zh="明暗对比">Themes</a>
         <a href="#features" data-zh="功能">Features</a>
         <a href="#start" data-zh="快速接入">Quick start</a>
         <a href="#integrations" data-zh="扩展包">Integrations</a>
@@ -90,8 +91,11 @@
           <svg class="flight" aria-hidden="true" viewBox="0 0 290 390" fill="none">
             <path d="M71 10C282 40 269 167 205 178C123 193 173 62 235 174C278 251 199 322 41 341"/>
           </svg>
-          <a href="assets/screens/dock.webp" class="phone" data-tour>
-            <img src="assets/screens/dock.webp" alt="Open the tour of Debug Dock’s tools on iOS" data-alt="打开 Debug Dock 的 iOS 界面导览" width="880" height="1912" fetchpriority="high">
+          <a href="assets/screens/light/dock.webp" class="phone" data-tour>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/screens/dock.webp">
+              <img src="assets/screens/light/dock.webp" alt="Open the tour of Debug Dock’s tools on iOS" data-alt="打开 Debug Dock 的 iOS 界面导览" width="880" height="1912" fetchpriority="high">
+            </picture>
           </a>
           <img class="mascot" src="assets/bug.webp" width="512" height="512" alt="">
           <div class="key key-code" aria-hidden="true"><svg><use href="#code"/></svg></div>
@@ -114,6 +118,40 @@
       </div>
     </div>
 
+    <section id="themes" class="wrap section themes" aria-labelledby="themes-title">
+      <div class="theme-intro">
+        <h2 id="themes-title" data-zh="浅色还是深色？">Light or dark?</h2>
+        <p data-zh="轻点调试面板上的太阳或月亮，随时切换面板外观。应用本身的主题保持不变。">Tap the sun or moon in Debug Dock to change the panel’s appearance without changing your app’s theme.</p>
+        <div class="theme-presets js" role="group" aria-label="Preview a theme" data-label="预览面板主题">
+          <button data-split="100" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#sun"/></svg><span data-zh="浅色">Light</span>
+          </button>
+          <button data-split="50" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            </svg><span data-zh="对比">Compare</span>
+          </button>
+          <button data-split="0" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#moon"/></svg><span data-zh="深色">Dark</span>
+          </button>
+        </div>
+        <p class="drag-hint js" id="drag-hint" data-zh="左右拖动分界线，对比两种外观。">Drag the divider to compare both themes.</p>
+      </div>
+      <div class="comparison">
+        <div class="scene night">
+          <img loading="lazy" src="assets/screens/dock.webp" width="880" height="1912" alt="Debug Dock in dark mode" data-alt="深色调试面板">
+        </div>
+        <div class="scene day">
+          <img loading="lazy" src="assets/screens/light/dock.webp" width="880" height="1912" alt="The same tool grid in light mode" data-alt="浅色模式下的同一组调试工具">
+        </div>
+        <span class="divider js" aria-hidden="true">
+          <svg><use href="#chevron-left"/></svg><svg><use href="#chevron-right"/></svg>
+        </span>
+        <input class="js" type="range" min="0" max="100" value="50"
+               aria-label="Light and dark theme comparison" data-label="对比浅色和深色主题" aria-describedby="drag-hint">
+      </div>
+    </section>
+
     <section class="wrap section" id="features" aria-labelledby="features-title">
       <div class="section-bar">
         <h2 id="features-title" data-zh="探索调试面板">Inside the dock</h2>
@@ -123,43 +161,67 @@
         </div>
       </div>
       <div class="gallery">
-        <a href="assets/screens/network.webp">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/network.webp" alt="HTTP status codes and response times" data-alt="HTTP 状态码和响应时间"></div>
+        <a href="assets/screens/light/network.webp">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/network.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/network.webp" alt="HTTP status codes and response times" data-alt="HTTP 状态码和响应时间">
+          </picture>
           <h3 data-zh="网络请求">Network</h3>
           <p data-zh="按状态码筛选请求，再比较耗时。点开出错的请求，查看请求头和 JSON 响应。">Filter by status code, compare response times, and open a failed request to see its headers and JSON.</p>
         </a>
-        <a href="assets/screens/state.webp">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/state.webp" alt="A timeline of Bloc, Cubit and Riverpod updates" data-alt="Bloc、Cubit 和 Riverpod 更新的时间线"></div>
+        <a href="assets/screens/light/state.webp">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/state.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/state.webp" alt="A timeline of Bloc, Cubit and Riverpod updates" data-alt="Bloc、Cubit 和 Riverpod 更新的时间线">
+          </picture>
           <h3 data-zh="状态检查器">State Inspector</h3>
           <p data-zh="通过扩展包把 Bloc、Cubit 和 Riverpod 的变化放进同一条时间线。打开一个 Bloc 事件，对比它改动的字段。">Follow Bloc, Cubit, and Riverpod updates in one timeline. Open a Bloc event to compare the fields it changed.</p>
         </a>
-        <a href="assets/screens/inspector.webp">
-          <div class="shot inspector"><img loading="lazy" width="880" height="1912" src="assets/screens/inspector.webp" alt="Measurements between two widgets on the demo screen" data-alt="示例页面中两个组件之间的距离"></div>
+        <a href="assets/screens/light/inspector.webp">
+          <picture class="shot inspector">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/inspector.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/inspector.webp" alt="Measurements between two widgets on the demo screen" data-alt="示例页面中两个组件之间的距离">
+          </picture>
           <h3 data-zh="组件检查器">Widget Inspector</h3>
           <p data-zh="轻点组件查看边界，固定参照物测量间距，再用取色器核对屏幕上的颜色。">Tap a widget to see its bounds. Pin a reference to measure spacing or use the color loupe to sample a pixel.</p>
         </a>
-        <a href="assets/screens/response.webp">
-          <div class="shot response"><img loading="lazy" width="880" height="1912" src="assets/screens/response.webp" alt="A checkout response with PAYMENT_GATEWAY_TIMEOUT" data-alt="结算接口返回 PAYMENT_GATEWAY_TIMEOUT"></div>
+        <a href="assets/screens/light/response.webp">
+          <picture class="shot response">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/response.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/response.webp" alt="A checkout response with PAYMENT_GATEWAY_TIMEOUT" data-alt="结算接口返回 PAYMENT_GATEWAY_TIMEOUT">
+          </picture>
           <h3 data-zh="检查 Dio 响应">Dio responses</h3>
           <p data-zh="从结算失败的响应中找到超时原因，复制已过滤的 cURL 命令。Dio 扩展包还能用原客户端重发符合条件的请求。">Find the checkout timeout in the response and copy a filtered cURL command. The Dio adapter can replay eligible requests.</p>
         </a>
-        <a href="assets/screens/checkout.webp">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/checkout.webp" alt="Status and error code changes in CheckoutBloc" data-alt="CheckoutBloc 中状态和错误码的变化"></div>
+        <a href="assets/screens/light/checkout.webp">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/checkout.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/checkout.webp" alt="Status and error code changes in CheckoutBloc" data-alt="CheckoutBloc 中状态和错误码的变化">
+          </picture>
           <h3 data-zh="追踪 Bloc 事件">Bloc events</h3>
           <p data-zh="展开 PlaceOrder，只看变化的字段。订单状态从提交中变为失败，错误码显示支付超时。">Open PlaceOrder and choose Changes only. The status moves from submitting to failed, and the error code explains why.</p>
         </a>
-        <a href="assets/screens/cart.webp">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/cart.webp" alt="The shipping fee drops to zero when the cart reaches the minimum" data-alt="购物车达到免邮门槛后运费降为零"></div>
+        <a href="assets/screens/light/cart.webp">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/cart.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/cart.webp" alt="The shipping fee drops to zero when the cart reaches the minimum" data-alt="购物车达到免邮门槛后运费降为零">
+          </picture>
           <h3 data-zh="对比 Riverpod 状态">Riverpod snapshots</h3>
           <p data-zh="选择适合记录的字段，比较嵌套值。示例里添加第二件商品后，购物车金额达到免邮门槛，运费降为零。">Choose safe fields to compare across updates. In this cart, adding a second item drops the shipping fee to zero.</p>
         </a>
-        <a href="assets/screens/languages.webp">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/languages.webp" alt="Nine language choices in Debug Dock" data-alt="调试面板的九种语言选项"></div>
+        <a href="assets/screens/light/languages.webp">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/languages.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/languages.webp" alt="Nine language choices in Debug Dock" data-alt="调试面板的九种语言选项">
+          </picture>
           <h3 data-zh="九种面板语言">Nine languages</h3>
           <p data-zh="面板默认使用英文，可独立切换语言。应用语言、日志和已捕获的请求都保持不变。">The dock starts in English. Switch languages while keeping your app’s locale, logs, and captured requests intact.</p>
         </a>
-        <a href="assets/screens/dock.webp" id="dock">
-          <div class="shot"><img loading="lazy" width="880" height="1912" src="assets/screens/dock.webp" alt="Console and Performance tools in the dock" data-alt="调试面板中的控制台和性能工具"></div>
+        <a href="assets/screens/light/dock.webp" id="dock">
+          <picture class="shot">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/screens/dock.webp">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/dock.webp" alt="Console and Performance tools in the dock" data-alt="调试面板中的控制台和性能工具">
+          </picture>
           <h3 data-zh="打开调试面板">Open Debug Dock</h3>
           <p data-zh="轻点悬浮条，打开控制台查看异常堆栈。滑动卡顿时，进入性能面板对比 UI 和光栅线程耗时。">Tap the floating bar. Open Console to read a stack trace or Performance to compare UI and raster times.</p>
         </a>
