@@ -1,6 +1,6 @@
 name: flutter_debug_dock
 description: An in-app Flutter debug panel for inspecting HTTP requests, logs, frame timings, widget layout, colors and storage on your device.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock
 issue_tracker: https://github.com/ultimatevegance/flutter_debug_dock/issues
 

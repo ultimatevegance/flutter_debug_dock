@@ -108,6 +108,92 @@ void main() {
       }
     });
 
+    for (final (size, scale) in [
+      (const Size(320, 568), 1.5),
+      (const Size(390, 844), 1.0),
+      (const Size(440, 956), 1.0),
+      (const Size(667, 375), 1.0),
+    ]) {
+      testWidgets(
+        'network request details fit the half sheet at $size with ${scale}x text',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = size;
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+          final controller = DebugKitController();
+          addTearDown(controller.dispose);
+          controller.selectTool(const NetworkTool());
+          final collector = controller.networkCollector;
+          final id = collector.recordPending(
+            method: 'POST',
+            uri: Uri.parse('https://example.com/api/v1/checkout'),
+            requestSizeBytes: 192 * 1024,
+          );
+          collector.recordComplete(
+            id,
+            statusCode: 500,
+            durationMs: 1320,
+            responseBody: '{"retryable":true}',
+            responseSizeBytes: 320 * 1024,
+          );
+
+          await tester.pumpWidget(
+            DebugKit(
+              controller: controller,
+              enableHttpOverrides: false,
+              child: const MaterialApp(home: SizedBox()),
+            ),
+          );
+          try {
+            await tester.pumpAndSettle();
+            final checkout = find.text('/api/v1/checkout');
+            await tester.ensureVisible(checkout);
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+
+            await tester.tap(checkout);
+            await tester.pumpAndSettle();
+            expect(tester.takeException(), isNull);
+            await tester.drag(find.text('Copy cURL'), const Offset(0, -100));
+            await tester.pumpAndSettle();
+            final copy = find.text('Copy URL');
+            await tester.ensureVisible(copy);
+            await tester.pumpAndSettle();
+            expect(copy.hitTestable(), findsOneWidget);
+            expect(_isTruncated(tester, 'Copy URL'), isFalse);
+            expect(tester.getTopRight(copy).dx, lessThanOrEqualTo(size.width));
+
+            final response = find.text('Response');
+            expect(response.hitTestable(), findsOneWidget);
+            await tester.tap(response);
+            await tester.pumpAndSettle();
+            expect(
+              tester.getTopLeft(find.text('Response Body')).dy,
+              greaterThan(tester.getBottomLeft(response).dy),
+            );
+            final leaf = find
+                .textContaining('retryable', findRichText: true)
+                .last;
+            await tester.ensureVisible(leaf);
+            await tester.pumpAndSettle();
+            expect(leaf.hitTestable(), findsOneWidget);
+            expect(response.hitTestable(), findsOneWidget);
+            expect(
+              find.bySemanticsLabel('Back to transaction list').hitTestable(),
+              findsOneWidget,
+            );
+            expect(tester.takeException(), isNull);
+          } finally {
+            await tester.pumpWidget(const SizedBox());
+          }
+        },
+      );
+    }
+
     for (final size in [
       const Size(440, 956),
       const Size(375, 812),

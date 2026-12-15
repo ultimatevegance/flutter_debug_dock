@@ -453,6 +453,69 @@ class _StatItem extends StatelessWidget {
   }
 }
 
+class _TransactionSummary extends StatelessWidget {
+  const _TransactionSummary({required this.record, required this.showSize});
+
+  final HttpTransactionRecord record;
+  final bool showSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = HeroThemeScope.of(context).colors;
+    final status = _statusPresentation(record);
+    final duration = record.durationMs;
+    final bytes = record.responseSizeBytes > 0
+        ? record.responseSizeBytes
+        : record.requestSizeBytes;
+
+    // Keep the badges together and let the measurements move to a new line.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: HeroTokens.space2,
+      runSpacing: HeroTokens.space1,
+      children: <Widget>[
+        Wrap(
+          spacing: 6,
+          runSpacing: HeroTokens.space1,
+          children: <Widget>[
+            HeroChip(
+              label: record.method,
+              tone: _methodTone(record.method),
+              compact: true,
+            ),
+            HeroChip(label: status.label, tone: status.tone, compact: true),
+          ],
+        ),
+        Wrap(
+          spacing: HeroTokens.space2,
+          runSpacing: HeroTokens.space1,
+          children: <Widget>[
+            Text(
+              duration == null
+                  ? (showSize ? '...' : 'Pending')
+                  : (showSize ? '${duration}ms' : '$duration ms'),
+              style: HeroTokens.monoStyle(
+                fontSize: showSize ? 11 : 12,
+                fontWeight: FontWeight.w600,
+                color: colors.foregroundMuted,
+              ),
+            ),
+            if (showSize)
+              Text(
+                _formatBytes(bytes),
+                style: HeroTokens.monoStyle(
+                  fontSize: 11,
+                  color: colors.foregroundSubtle,
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 class _TransactionCard extends StatelessWidget {
   const _TransactionCard({required this.record, required this.onTap});
 
@@ -463,14 +526,10 @@ class _TransactionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = HeroThemeScope.of(context);
     final colors = theme.colors;
-    final statusBadge = _statusPresentation(record);
     final displayPath = record.uri.path.isEmpty ? '/' : record.uri.path;
     final hostText = record.uri.hasAuthority
         ? record.uri.host
         : record.uri.toString();
-    final totalBytes = record.responseSizeBytes > 0
-        ? record.responseSizeBytes
-        : record.requestSizeBytes;
 
     return HeroCard(
       onTap: onTap,
@@ -479,42 +538,9 @@ class _TransactionCard extends StatelessWidget {
           ? colors.danger.withValues(alpha: 0.28)
           : colors.divider,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          Row(
-            children: <Widget>[
-              HeroChip(
-                label: record.method,
-                tone: _methodTone(record.method),
-                variant: HeroChipVariant.flat,
-                compact: true,
-              ),
-              const SizedBox(width: 6),
-              HeroChip(
-                label: statusBadge.label,
-                tone: statusBadge.tone,
-                variant: HeroChipVariant.flat,
-                compact: true,
-              ),
-              const Spacer(),
-              Text(
-                record.durationMs != null ? '${record.durationMs}ms' : '...',
-                style: HeroTokens.monoStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: colors.foregroundMuted,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                _formatBytes(totalBytes),
-                style: HeroTokens.monoStyle(
-                  fontSize: 11,
-                  color: colors.foregroundSubtle,
-                ),
-              ),
-            ],
-          ),
+          _TransactionSummary(record: record, showSize: true),
           const SizedBox(height: 6),
           Text(
             displayPath,
@@ -572,9 +598,7 @@ class _NetworkDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = HeroThemeScope.of(context);
-    final colors = theme.colors;
-    final statusBadge = _statusPresentation(record);
+    final colors = HeroThemeScope.of(context).colors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -586,147 +610,176 @@ class _NetworkDetailView extends StatelessWidget {
             HeroTokens.space3,
             HeroTokens.space2,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
             children: <Widget>[
-              Row(
-                children: <Widget>[
-                  HeroIconButton(
-                    icon: Icons.arrow_back_rounded,
-                    size: 32,
-                    iconSize: 17,
-                    tooltip: 'Back to transaction list',
-                    onPressed: onBack,
-                  ),
-                  const SizedBox(width: HeroTokens.space2),
-                  HeroChip(
-                    label: record.method,
-                    tone: _methodTone(record.method),
-                    compact: true,
-                  ),
-                  const SizedBox(width: 6),
-                  HeroChip(
-                    label: statusBadge.label,
-                    tone: statusBadge.tone,
-                    compact: true,
-                  ),
-                  const Spacer(),
-                  Text(
-                    record.durationMs != null
-                        ? '${record.durationMs} ms'
-                        : 'Pending',
-                    style: HeroTokens.monoStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: colors.foregroundMuted,
-                    ),
-                  ),
-                ],
+              HeroIconButton(
+                icon: Icons.arrow_back_rounded,
+                size: 32,
+                iconSize: 17,
+                tooltip: 'Back to transaction list',
+                onPressed: onBack,
               ),
-              const SizedBox(height: HeroTokens.space2),
-              Text(
-                record.uri.toString(),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: HeroTokens.monoStyle(
-                  fontSize: 12,
-                  color: colors.foreground,
-                  height: 1.35,
-                ),
-              ),
-              const SizedBox(height: HeroTokens.space2),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: HeroButton(
-                      label: 'Copy cURL',
-                      icon: Icons.terminal_rounded,
-                      size: HeroButtonSize.sm,
-                      variant: HeroButtonVariant.flat,
-                      isFullWidth: true,
-                      onPressed: onCopyCurl,
-                    ),
-                  ),
-                  const SizedBox(width: HeroTokens.space2),
-                  Expanded(
-                    child: ConfirmAction(
-                      key: ValueKey(record.id),
-                      prompt:
-                          'Send ${record.method} ${record.uri.path} again? This will send a real request and may repeat changes on the server.',
-                      label: 'Send again',
-                      onConfirm: isReplaying || !record.canReplay
-                          ? null
-                          : onReplay,
-                      builder: (open) => HeroButton(
-                        label: isReplaying ? 'Replaying...' : 'Replay',
-                        icon: Icons.replay_rounded,
-                        size: HeroButtonSize.sm,
-                        variant: HeroButtonVariant.solid,
-                        isFullWidth: true,
-                        onPressed: open,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: HeroTokens.space2),
-              HeroTabs<_NetworkDetailTab>(
-                items: const <HeroTabItem<_NetworkDetailTab>>[
-                  HeroTabItem<_NetworkDetailTab>(
-                    value: _NetworkDetailTab.overview,
-                    label: 'Overview',
-                  ),
-                  HeroTabItem<_NetworkDetailTab>(
-                    value: _NetworkDetailTab.headers,
-                    label: 'Headers',
-                  ),
-                  HeroTabItem<_NetworkDetailTab>(
-                    value: _NetworkDetailTab.request,
-                    label: 'Request',
-                  ),
-                  HeroTabItem<_NetworkDetailTab>(
-                    value: _NetworkDetailTab.response,
-                    label: 'Response',
-                  ),
-                ],
-                selectedValue: activeTab,
-                onChanged: onTabChanged,
+              const SizedBox(width: HeroTokens.space2),
+              Expanded(
+                child: _TransactionSummary(record: record, showSize: false),
               ),
             ],
           ),
         ),
-        Container(height: 1, color: colors.divider),
+        // Keep Back and the tab selector reachable even on a half-height sheet.
+        // Scrolling the body first moves the URL and replay actions out of view.
         Expanded(
-          child: switch (activeTab) {
-            _NetworkDetailTab.overview => _OverviewTab(
-              record: record,
-              onCopyText: onCopyText,
-            ),
-            _NetworkDetailTab.headers => _HeadersTab(
-              record: record,
-              onCopyText: onCopyText,
-            ),
-            _NetworkDetailTab.request => _PayloadTab(
-              title: 'Request Body',
-              emptyLabel: 'No request body',
-              body: record.requestBody,
-              byteCount: record.requestSizeBytes,
-              onCopyText: onCopyText,
-              onJsonLeafCopied: onJsonLeafCopied,
-            ),
-            _NetworkDetailTab.response => _PayloadTab(
-              title: 'Response Body',
-              emptyLabel: 'No response body',
-              body: record.responseBody,
-              byteCount: record.responseSizeBytes,
-              onCopyText: onCopyText,
-              onJsonLeafCopied: onJsonLeafCopied,
-            ),
-          },
+          child: CustomScrollView(
+            primary: false,
+            slivers: [
+              SliverToBoxAdapter(child: _buildRequestActions(colors)),
+              SliverLayoutBuilder(
+                builder: (context, constraints) => PinnedHeaderSliver(
+                  child: _buildTabs(colors, (tab) {
+                    if (tab == activeTab) return;
+                    // A new tab starts at the top of its content. Leave any
+                    // URL and actions already visible in the same position.
+                    if (constraints.scrollOffset > 0) {
+                      final position = Scrollable.of(context).position;
+                      position.jumpTo(
+                        position.pixels - constraints.scrollOffset,
+                      );
+                    }
+                    onTabChanged(tab);
+                  }),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: KeyedSubtree(
+                  key: ValueKey(activeTab),
+                  child: _buildTab(),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
+
+  Widget _buildTabs(
+    HeroColorScheme colors,
+    ValueChanged<_NetworkDetailTab> onChanged,
+  ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: HeroTokens.space3,
+        vertical: HeroTokens.space2,
+      ),
+      decoration: BoxDecoration(
+        color: colors.glassSurface.withValues(alpha: 1),
+        border: Border(bottom: BorderSide(color: colors.divider)),
+      ),
+      child: HeroTabs<_NetworkDetailTab>(
+        items: const <HeroTabItem<_NetworkDetailTab>>[
+          HeroTabItem<_NetworkDetailTab>(
+            value: _NetworkDetailTab.overview,
+            label: 'Overview',
+          ),
+          HeroTabItem<_NetworkDetailTab>(
+            value: _NetworkDetailTab.headers,
+            label: 'Headers',
+          ),
+          HeroTabItem<_NetworkDetailTab>(
+            value: _NetworkDetailTab.request,
+            label: 'Request',
+          ),
+          HeroTabItem<_NetworkDetailTab>(
+            value: _NetworkDetailTab.response,
+            label: 'Response',
+          ),
+        ],
+        selectedValue: activeTab,
+        onChanged: onChanged,
+      ),
+    );
+  }
+
+  Widget _buildRequestActions(HeroColorScheme colors) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: HeroTokens.space3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            record.uri.toString(),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: HeroTokens.monoStyle(
+              fontSize: 12,
+              color: colors.foreground,
+              height: 1.35,
+            ),
+          ),
+          const SizedBox(height: HeroTokens.space2),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: HeroButton(
+                  label: 'Copy cURL',
+                  icon: Icons.terminal_rounded,
+                  size: HeroButtonSize.sm,
+                  variant: HeroButtonVariant.flat,
+                  isFullWidth: true,
+                  onPressed: onCopyCurl,
+                ),
+              ),
+              const SizedBox(width: HeroTokens.space2),
+              Expanded(
+                child: ConfirmAction(
+                  key: ValueKey(record.id),
+                  prompt:
+                      'Send ${record.method} ${record.uri.path} again? This will send a real request and may repeat changes on the server.',
+                  label: 'Send again',
+                  onConfirm: isReplaying || !record.canReplay ? null : onReplay,
+                  builder: (open) => HeroButton(
+                    label: isReplaying ? 'Replaying...' : 'Replay',
+                    icon: Icons.replay_rounded,
+                    size: HeroButtonSize.sm,
+                    variant: HeroButtonVariant.solid,
+                    isFullWidth: true,
+                    onPressed: open,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTab() => switch (activeTab) {
+    _NetworkDetailTab.overview => _OverviewTab(
+      record: record,
+      onCopyText: onCopyText,
+    ),
+    _NetworkDetailTab.headers => _HeadersTab(
+      record: record,
+      onCopyText: onCopyText,
+    ),
+    _NetworkDetailTab.request => _PayloadTab(
+      title: 'Request Body',
+      emptyLabel: 'No request body',
+      body: record.requestBody,
+      byteCount: record.requestSizeBytes,
+      onCopyText: onCopyText,
+      onJsonLeafCopied: onJsonLeafCopied,
+    ),
+    _NetworkDetailTab.response => _PayloadTab(
+      title: 'Response Body',
+      emptyLabel: 'No response body',
+      body: record.responseBody,
+      byteCount: record.responseSizeBytes,
+      onCopyText: onCopyText,
+      onJsonLeafCopied: onJsonLeafCopied,
+    ),
+  };
 }
 
 class _OverviewTab extends StatelessWidget {
@@ -750,14 +803,14 @@ class _OverviewTab extends StatelessWidget {
         : (record.requestSizeBytes / totalBytes).clamp(0.05, 0.95);
     final queryParams = record.uri.queryParametersAll;
 
-    return SingleChildScrollView(
+    return Padding(
       padding: const EdgeInsets.all(HeroTokens.space3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           HeroCard(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,
@@ -812,7 +865,10 @@ class _OverviewTab extends StatelessWidget {
                   monospace: true,
                 ),
                 const SizedBox(height: HeroTokens.space2),
-                Row(
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: HeroTokens.space2,
+                  runSpacing: HeroTokens.space1,
                   children: <Widget>[
                     Text(
                       '↑ ${_formatBytes(record.requestSizeBytes)}',
@@ -821,42 +877,6 @@ class _OverviewTab extends StatelessWidget {
                         color: colors.primary,
                       ),
                     ),
-                    const SizedBox(width: HeroTokens.space2),
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                          HeroTokens.radiusPill,
-                        ),
-                        child: SizedBox(
-                          height: 6,
-                          child: totalBytes == 0
-                              ? ColoredBox(color: colors.content3)
-                              : Row(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    Expanded(
-                                      flex: math.max(
-                                        1,
-                                        (reqFraction * 100).round(),
-                                      ),
-                                      child: ColoredBox(color: colors.primary),
-                                    ),
-                                    Expanded(
-                                      flex: math.max(
-                                        1,
-                                        ((1.0 - reqFraction) * 100).round(),
-                                      ),
-                                      child: ColoredBox(
-                                        color: colors.secondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: HeroTokens.space2),
                     Text(
                       '↓ ${_formatBytes(record.responseSizeBytes)}',
                       style: HeroTokens.monoStyle(
@@ -866,16 +886,44 @@ class _OverviewTab extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: HeroTokens.space1),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(HeroTokens.radiusPill),
+                  child: SizedBox(
+                    height: 6,
+                    child: totalBytes == 0
+                        ? ColoredBox(color: colors.content3)
+                        : Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              Expanded(
+                                flex: math.max(1, (reqFraction * 100).round()),
+                                child: ColoredBox(color: colors.primary),
+                              ),
+                              Expanded(
+                                flex: math.max(
+                                  1,
+                                  ((1.0 - reqFraction) * 100).round(),
+                                ),
+                                child: ColoredBox(color: colors.secondary),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
               ],
             ),
           ),
           const SizedBox(height: HeroTokens.space2),
           HeroCard(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: HeroTokens.space2,
+                  runSpacing: HeroTokens.space1,
                   children: <Widget>[
                     Text('Status & Details', style: theme.titleSm),
                     HeroButton(
@@ -1000,7 +1048,7 @@ class _HeadersTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return Padding(
       padding: const EdgeInsets.all(HeroTokens.space3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1196,37 +1244,35 @@ class _PayloadTab extends StatelessWidget {
             ],
           ),
         ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(HeroTokens.space3),
-            child: HeroCard(
-              backgroundColor: colors.content2,
-              child: isJson
-                  ? LayoutBuilder(
-                      builder: (context, constraints) {
-                        return SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              minWidth: constraints.maxWidth,
-                            ),
-                            child: HeroJsonTree(
-                              data: decodedJson,
-                              onCopied: onJsonLeafCopied,
-                            ),
+        Padding(
+          padding: const EdgeInsets.all(HeroTokens.space3),
+          child: HeroCard(
+            backgroundColor: colors.content2,
+            child: isJson
+                ? LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: constraints.maxWidth,
                           ),
-                        );
-                      },
-                    )
-                  : Text(
-                      raw,
-                      style: HeroTokens.monoStyle(
-                        fontSize: 12,
-                        color: colors.foreground,
-                        height: 1.45,
-                      ),
+                          child: HeroJsonTree(
+                            data: decodedJson,
+                            onCopied: onJsonLeafCopied,
+                          ),
+                        ),
+                      );
+                    },
+                  )
+                : Text(
+                    raw,
+                    style: HeroTokens.monoStyle(
+                      fontSize: 12,
+                      color: colors.foreground,
+                      height: 1.45,
                     ),
-            ),
+                  ),
           ),
         ),
       ],
