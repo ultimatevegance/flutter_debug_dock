@@ -203,3 +203,20 @@ document.querySelectorAll('.copy').forEach(button => {
 
 syncTheme();
 root.classList.add('ready');
+
+async function updateDownloads() {
+  try {
+    const response = await fetch('https://pub.dev/api/packages/flutter_debug_dock/score', {
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) return;
+    const { downloadCount30Days: count } = await response.json();
+    if (!Number.isSafeInteger(count) || count < 0) return;
+    document.querySelector('.download-count').textContent = count.toLocaleString(root.lang);
+    if (!chinese && count === 1) document.querySelector('#stats-title').textContent = 'Download in the last 30 days';
+  } catch {
+    // The link to pub.dev still works when the count is unavailable.
+  }
+}
+updateDownloads();
