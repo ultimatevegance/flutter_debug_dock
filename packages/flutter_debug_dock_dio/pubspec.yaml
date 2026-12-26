@@ -1,5 +1,5 @@
 name: flutter_debug_dock_dio
-description: Inspect Dio requests, JSON responses and failures inside Flutter Debug Dock. Copy filtered cURL commands and replay eligible requests.
+description: A Dio inspector for Flutter Debug Dock. Add an interceptor to view HTTP requests, JSON responses and errors, copy filtered cURL commands and replay eligible requests.
 version: 0.1.1
 homepage: https://ultimatevegance.github.io/flutter_debug_dock/
 repository: https://github.com/ultimatevegance/flutter_debug_dock/tree/main/packages/flutter_debug_dock_dio
