@@ -25,6 +25,17 @@ Edit the English template and the matching ARB files in `packages/flutter_debug_
 
 When adding a language, include its native name in `dockLanguageName` and extend the language tests. Check the dock, an inspection overlay and a confirmation dialog on a narrow screen.
 
+## Update the website
+
+GitHub Pages serves `docs/` directly. Edit both languages in `tool/site.html.erb` and the page titles and descriptions in `tool/build_site.rb`. Run these commands from the repository root with Ruby:
+
+```sh
+ruby tool/build_site.rb
+ruby tool/build_site.rb --check
+```
+
+Include the generated `docs/index.html`, `docs/zh/index.html` and `docs/sitemap.xml` in the change. The check reports stale files without writing to them. Preview both pages and test the language switch with and without JavaScript.
+
 ## Try a change
 
 From the repository root, run `flutter pub get`, then `cd example` and `flutter run`. See the [playground guide](example/README.md) for reproducible examples. Use mock data for screenshots and issue reports.

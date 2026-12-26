@@ -1,0 +1,391 @@
+<% prefix = t("", "../") -%>
+<% other_lang = t("zh-Hans", "en") -%>
+<% share_image = SITE_URL + "assets/share.png" -%>
+<% share_alt = t("Debug Dock’s Flutter debugging tools on a phone beside the blue bug mascot", "手机上的 Debug Dock 调试工具和蓝色吉祥物") -%>
+<!doctype html>
+<!-- Generated from tool/site.html.erb. Run ruby tool/build_site.rb to update. -->
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= h(title) %></title>
+  <meta name="description" content="<%= h(description) %>">
+  <link rel="canonical" href="<%= url %>">
+  <link rel="alternate" hreflang="en" href="<%= SITE_URL %>">
+  <link rel="alternate" hreflang="zh-Hans" href="<%= SITE_URL %>zh/">
+  <link rel="alternate" hreflang="x-default" href="<%= SITE_URL %>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Debug Dock">
+  <meta property="og:locale" content="<%= t("en_US", "zh_CN") %>">
+  <meta property="og:locale:alternate" content="<%= t("zh_CN", "en_US") %>">
+  <meta property="og:title" content="<%= h(title) %>">
+  <meta property="og:description" content="<%= h(description) %>">
+  <meta property="og:url" content="<%= url %>">
+  <meta property="og:image" content="<%= share_image %>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="<%= share_alt %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= h(title) %>">
+  <meta name="twitter:description" content="<%= h(description) %>">
+  <meta name="twitter:image" content="<%= share_image %>">
+  <meta name="twitter:image:alt" content="<%= share_alt %>">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "Debug Dock",
+      "alternateName": "flutter_debug_dock",
+      "url": "<%= url %>",
+      "inLanguage": "<%= lang %>",
+      "description": <%= JSON.generate(description) %>,
+      "image": "<%= share_image %>",
+      "isAccessibleForFree": true,
+      "programmingLanguage": "Dart",
+      "runtimePlatform": "Flutter",
+      "codeRepository": "https://github.com/ultimatevegance/flutter_debug_dock",
+      "license": "https://github.com/ultimatevegance/flutter_debug_dock/blob/main/LICENSE",
+      "sameAs": "https://pub.dev/packages/flutter_debug_dock"
+    }
+  </script>
+  <link rel="icon" href="<%= prefix %>assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="<%= prefix %>style.css?v=3">
+  <script>
+    try {
+      const theme = localStorage.getItem('debug-dock-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <script defer src="<%= prefix %>site.js?v=4"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main"><%= t("Skip to content", "跳到正文") %></a>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="<%= prefix %>assets/favicon.svg" width="35" height="35" alt="">Debug Dock</a>
+      <nav id="nav" aria-label="<%= t("Main", "主导航") %>">
+        <a href="#themes"><%= t("Themes", "明暗对比") %></a>
+        <a href="#features"><%= t("Features", "功能") %></a>
+        <a href="#start"><%= t("Quick start", "快速接入") %></a>
+        <a href="#integrations"><%= t("Integrations", "扩展包") %></a>
+        <a href="https://pub.dev/packages/flutter_debug_dock">pub.dev <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+      </nav>
+      <div class="actions">
+        <a class="language" href="<%= t("zh/", "../") %>" hreflang="<%= other_lang %>" lang="<%= other_lang %>">
+          <svg aria-hidden="true"><use href="#world"/></svg><span><%= t("中文", "EN") %></span>
+        </a>
+        <button class="icon-button theme js" aria-label="<%= t("Dark mode", "深色模式") %>" aria-pressed="false">
+          <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <a class="github button" href="https://github.com/ultimatevegance/flutter_debug_dock" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#brand-github"/></svg><span>GitHub</span>
+        </a>
+        <button class="icon-button menu js" aria-expanded="false" aria-controls="nav" aria-label="<%= t("Menu", "菜单") %>">
+          <svg aria-hidden="true"><use href="#menu-2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <a class="badge" href="https://pub.dev/packages/flutter_debug_dock">
+            <svg aria-hidden="true"><use href="#brand-flutter"/></svg>
+            <span><%= t("Open-source Flutter debug panel", "Flutter 开源调试面板") %></span>
+          </a>
+          <h1 id="title"><span><%= t("Debug Flutter", "调试 Flutter，") %></span><br><span><%= t("on the fly.", "不用离开应用。") %></span></h1>
+          <p><%= t("Inspect HTTP requests, trace state changes, and check layouts without leaving your app.", "在当前页面查看 HTTP 请求、追踪状态变化、检查布局，找出刚才出错的原因。") %></p>
+          <div class="buttons">
+            <a class="button primary" href="#start"><span><%= t("Get started", "快速接入") %></span> <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a class="button secondary" href="#features" data-tour>
+              <svg aria-hidden="true"><use href="#player-play"/></svg> <span><%= t("Take a tour", "浏览演示") %></span>
+            </a>
+          </div>
+        </div>
+        <div class="art">
+          <div class="blueprint" aria-hidden="true"></div>
+          <svg class="flight" aria-hidden="true" viewBox="0 0 290 390" fill="none">
+            <path d="M71 10C282 40 269 167 205 178C123 193 173 62 235 174C278 251 199 322 41 341"/>
+          </svg>
+          <a href="<%= prefix %>assets/screens/light/dock.webp" class="phone" data-tour>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="<%= prefix %>assets/screens/dock.webp">
+              <img src="<%= prefix %>assets/screens/light/dock.webp" alt="<%= t("Explore the Debug Dock panel in a Flutter app on iOS", "查看 iOS 上 Flutter 应用中的 Debug Dock 调试面板") %>" width="880" height="1912" fetchpriority="high">
+            </picture>
+          </a>
+          <img class="mascot" src="<%= prefix %>assets/bug.webp" width="512" height="512" alt="">
+          <div class="key key-code" aria-hidden="true"><svg><use href="#code"/></svg></div>
+          <div class="key key-terminal" aria-hidden="true"><svg><use href="#terminal-2"/></svg></div>
+          <div class="key key-activity" aria-hidden="true"><svg><use href="#activity"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="platforms">
+      <div class="wrap">
+        <span><%= t("Runs on", "支持平台") %></span>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#brand-android"/></svg>Android</li>
+          <li><svg aria-hidden="true"><use href="#brand-apple"/></svg>iOS</li>
+          <li><svg aria-hidden="true"><use href="#device-imac"/></svg>macOS</li>
+          <li><svg aria-hidden="true"><use href="#brand-windows"/></svg>Windows</li>
+          <li><svg aria-hidden="true"><use href="#brand-linux"/></svg>Linux</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="themes" class="wrap section themes" aria-labelledby="themes-title">
+      <div class="theme-intro">
+        <h2 id="themes-title"><%= t("Light or dark?", "浅色还是深色？") %></h2>
+        <p><%= t("Tap the sun or moon in Debug Dock to change the panel’s appearance without changing your app’s theme.", "轻点调试面板上的太阳或月亮，随时切换面板外观。应用本身的主题保持不变。") %></p>
+        <div class="theme-presets js" role="group" aria-label="<%= t("Preview a theme", "预览面板主题") %>">
+          <button data-split="100" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#sun"/></svg><span><%= t("Light", "浅色") %></span>
+          </button>
+          <button data-split="50" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            </svg><span><%= t("Compare", "对比") %></span>
+          </button>
+          <button data-split="0" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#moon"/></svg><span><%= t("Dark", "深色") %></span>
+          </button>
+        </div>
+        <p class="drag-hint js" id="drag-hint"><%= t("Drag the divider to compare both themes.", "左右拖动分界线，对比两种外观。") %></p>
+      </div>
+      <div class="comparison">
+        <div class="scene night">
+          <img loading="lazy" src="<%= prefix %>assets/screens/dock.webp" width="880" height="1912" alt="<%= t("Debug Dock in dark mode", "深色调试面板") %>">
+        </div>
+        <div class="scene day">
+          <img loading="lazy" src="<%= prefix %>assets/screens/light/dock.webp" width="880" height="1912" alt="<%= t("The same tool grid in light mode", "浅色模式下的同一组调试工具") %>">
+        </div>
+        <span class="divider js" aria-hidden="true">
+          <svg><use href="#chevron-left"/></svg><svg><use href="#chevron-right"/></svg>
+        </span>
+        <input class="js" type="range" min="0" max="100" value="50"
+               aria-label="<%= t("Light and dark theme comparison", "对比浅色和深色主题") %>" aria-describedby="drag-hint">
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-bar">
+        <h2 id="features-title"><%= t("Inside Debug Dock", "探索调试面板") %></h2>
+        <div class="controls js">
+          <button class="icon-button prev" aria-label="<%= t("Previous feature", "上一个功能") %>"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
+          <button class="icon-button next" aria-label="<%= t("Next feature", "下一个功能") %>"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+        </div>
+      </div>
+      <div class="gallery">
+<%
+  features = [
+    ["network", t("Network Inspector", "网络请求检查器"),
+      t("HTTP requests with status codes and response times", "HTTP 请求列表中的状态码和响应时间"),
+      t("Filter HTTP requests by status code and compare response times. Open a failed request to see its headers and JSON response.",
+        "按状态码筛选 HTTP 请求，再比较耗时。点开出错的请求，查看请求头和 JSON 响应。")],
+    ["state", t("State Inspector", "状态检查器"),
+      t("A timeline of Bloc, Cubit and Riverpod updates", "Bloc、Cubit 和 Riverpod 更新的时间线"),
+      t("Use the adapters to follow Bloc, Cubit, and Riverpod updates in one timeline. Open a Bloc event to compare the fields it changed.",
+        "通过扩展包把 Bloc、Cubit 和 Riverpod 的变化放进同一条时间线。打开一个 Bloc 事件，对比它改动的字段。")],
+    ["inspector", t("Widget Inspector", "组件检查器"),
+      t("Measurements between two Flutter widgets on the demo screen", "示例页面中两个 Flutter 组件之间的距离"),
+      t("Tap a widget to see its bounds. Pin a reference to measure spacing or use the color loupe to sample a pixel.",
+        "轻点组件查看边界，固定参照物测量间距，再用取色器核对屏幕上的颜色。")],
+    ["response", t("Dio responses", "检查 Dio 响应"),
+      t("A checkout response with PAYMENT_GATEWAY_TIMEOUT", "结算接口返回 PAYMENT_GATEWAY_TIMEOUT"),
+      t("Find the timeout behind an HTTP 500 error and copy a filtered cURL command. The Dio adapter can replay eligible requests.",
+        "从 HTTP 500 响应中找到支付超时的原因，复制已过滤的 cURL 命令。Dio 扩展包还能用原客户端重发符合条件的请求。")],
+    ["checkout", t("Bloc events", "追踪 Bloc 事件"),
+      t("Status and error code changes in CheckoutBloc", "CheckoutBloc 中状态和错误码的变化"),
+      t("Open PlaceOrder and choose Changes only. The status moves from submitting to failed, and the error code explains why.",
+        "展开 PlaceOrder，只看变化的字段。订单状态从提交中变为失败，错误码显示支付超时。")],
+    ["cart", t("Riverpod snapshots", "对比 Riverpod 状态"),
+      t("The shipping fee drops to zero when the cart reaches the minimum", "购物车达到免邮门槛后运费降为零"),
+      t("Choose safe fields to compare across updates. In this cart, adding a second item drops the shipping fee to zero.",
+        "选择适合记录的字段，比较嵌套值。示例里添加第二件商品后，购物车金额达到免邮门槛，运费降为零。")],
+    ["languages", t("Nine languages", "九种面板语言"),
+      t("Nine language choices in Debug Dock", "调试面板的九种语言选项"),
+      t("The dock starts in English. Switch languages while keeping your app’s locale, logs, and captured requests intact.",
+        "面板默认使用英文，可独立切换语言。应用语言、日志和已捕获的请求都保持不变。")],
+    ["dock", t("Open Debug Dock", "打开调试面板"),
+      t("Console and Performance tools in the dock", "调试面板中的控制台和性能工具"),
+      t("Tap the floating bar. Open Console to read a stack trace or Performance to compare UI and raster times.",
+        "轻点悬浮条，打开控制台查看异常堆栈。滑动卡顿时，进入性能面板对比 UI 和光栅线程耗时。")]
+  ]
+  features.each do |screen, heading, alt, caption|
+    light = "#{prefix}assets/screens/light/#{screen}.webp"
+-%>
+        <a href="<%= light %>" id="<%= screen %>">
+          <picture class="shot <%= screen %>">
+            <source media="(prefers-color-scheme: dark)" srcset="<%= prefix %>assets/screens/<%= screen %>.webp">
+            <img loading="lazy" width="880" height="1912" src="<%= light %>" alt="<%= alt %>">
+          </picture>
+          <h3><%= heading %></h3>
+          <p><%= caption %></p>
+        </a>
+<% end -%>
+      </div>
+    </section>
+
+    <section id="start" class="setup" aria-labelledby="start-title">
+      <div class="wrap section setup-inner">
+        <div>
+          <h2 id="start-title"><%= t("Quick start", "快速接入") %></h2>
+          <p><%= t("Install the package and wrap your root widget in DebugKit. Run a debug build and tap the floating bar to open the dock.", "添加主包，用 DebugKit 包住传给 runApp 的根组件。以调试模式运行，轻点屏幕边缘的悬浮条即可打开面板。") %></p>
+          <p><%= t("Enable Material icons in your existing pubspec.yaml. By default, the dock runs only in debug builds and keeps history in memory.", "在已有的 pubspec.yaml 配置中启用 Material 图标。面板默认仅在调试模式下运行，历史记录保存在内存中。") %></p>
+          <p><%= t("Requires Flutter 3.47+ and Dart 3.13+. Flutter web is unsupported.", "需要 Flutter 3.47+ 和 Dart 3.13+。暂不支持 Flutter Web。") %></p>
+          <a class="link" href="https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example"><span><%= t("Try the offline example", "运行离线示例") %></span><svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+        <div class="code-panel">
+          <div class="snippet">
+            <div class="filename">
+              <svg aria-hidden="true"><use href="#terminal-2"/></svg>
+              <span><%= t("Terminal", "终端") %></span>
+              <button class="copy js" aria-label="<%= t("Copy install command", "复制安装命令") %>">
+                <span><%= t("Copy", "复制") %></span><svg aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+            </div>
+            <pre><code>flutter pub add flutter_debug_dock</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="filename">
+              <svg aria-hidden="true"><use href="#brand-flutter"/></svg>main.dart
+              <button class="copy js" aria-label="<%= t("Copy Dart snippet", "复制 Dart 代码") %>">
+                <span><%= t("Copy", "复制") %></span><svg aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+            </div>
+            <pre><code><b>import</b> <i>'package:flutter/widgets.dart'</i>;
+<b>import</b> <i>'package:flutter_debug_dock/<wbr>flutter_debug_dock.dart'</i>;
+
+<b>void</b> main() {
+  runApp(
+    <b>const</b> <strong>DebugKit</strong>(child: MyApp()),
+  );
+}</code></pre>
+          </div>
+          <div class="snippet">
+            <div class="filename">
+              <svg aria-hidden="true"><use href="#package"/></svg>pubspec.yaml
+              <button class="copy js" aria-label="<%= t("Copy Material icons setting", "复制 Material 图标配置") %>">
+                <span><%= t("Copy", "复制") %></span><svg aria-hidden="true"><use href="#copy"/></svg>
+              </button>
+            </div>
+            <pre><code>flutter:
+  uses-material-design: <b>true</b></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations" class="wrap section integrations" aria-labelledby="packages-title">
+      <h2 id="packages-title"><%= t("Optional integrations", "按需选择扩展包") %></h2>
+      <p><%= t("Start with the core package. Add an adapter for the libraries your app uses.", "主包可独立使用。按应用实际使用的网络和状态管理库添加扩展包。") %></p>
+      <div class="packages">
+        <a href="https://pub.dev/packages/flutter_debug_dock_dio">
+          <svg aria-hidden="true"><use href="#world"/></svg>
+          <h3>Dio</h3>
+          <p><%= t("Inspect responses and replay eligible requests.", "查看响应，重发符合条件的请求。") %></p>
+          <code>flutter_debug_dock_dio</code>
+          <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+        <a href="https://pub.dev/packages/flutter_debug_dock_bloc">
+          <svg aria-hidden="true"><use href="#stack-2"/></svg>
+          <h3>Bloc &amp; Cubit</h3>
+          <p><%= t("Match events to the states they produce.", "关联事件与状态变化。") %></p>
+          <code>flutter_debug_dock_bloc</code>
+          <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+        <a href="https://pub.dev/packages/flutter_debug_dock_riverpod">
+          <svg aria-hidden="true"><use href="#hierarchy-2"/></svg>
+          <h3>Riverpod 3</h3>
+          <p><%= t("Compare selected provider values.", "比较选定的 Provider 字段。") %></p>
+          <code>flutter_debug_dock_riverpod</code>
+          <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section id="stats" class="stats" aria-labelledby="stats-title">
+      <a class="wrap downloads" href="https://pub.dev/packages/flutter_debug_dock/score">
+        <strong class="download-count">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+          </svg>
+        </strong>
+        <div>
+          <h2 id="stats-title"><%= t("Downloads in the last 30 days", "近 30 天下载量") %></h2>
+          <code>flutter_debug_dock</code>
+        </div>
+        <span class="link">
+          <span><%= t("View stats on pub.dev", "在 pub.dev 查看统计") %></span>
+          <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
+        </span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="credit">
+        <a href="#top" class="brand"><img src="<%= prefix %>assets/favicon.svg" width="28" height="28" alt="">Debug Dock</a>
+        <a href="https://github.com/ultimatevegance"><span><%= t("by", "作者") %></span> @ultimatevegance</a>
+      </div>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock<%= t("#readme", "/blob/main/README.zh-CN.md") %>"><%= t("Documentation", "文档") %></a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/issues"><%= t("Issues", "反馈问题") %></a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/CONTRIBUTING.md"><%= t("Contribute", "参与贡献") %></a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/LICENSE"><%= t("MIT license", "MIT 许可证") %></a>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="slide-name" aria-describedby="slide-description">
+    <div class="viewer">
+      <button class="icon-button close" aria-label="<%= t("Close tour", "关闭导览") %>" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+      <img class="slide" width="880" height="1912" alt="">
+      <div class="caption">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="counter"></div>
+          <h2 id="slide-name"></h2>
+          <p id="slide-description"></p>
+        </div>
+        <div class="controls">
+          <button class="icon-button prev" aria-label="<%= t("Previous screenshot", "上一张截图") %>"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
+          <button class="icon-button next" aria-label="<%= t("Next screenshot", "下一张截图") %>"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+          <a class="icon-button full" href="<%= prefix %>assets/screens/dock.webp" target="_blank" rel="noopener" aria-label="<%= t("Open full screenshot in a new tab", "在新标签中查看原图") %>"><svg aria-hidden="true"><use href="#zoom-in"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <div class="notice" role="status"></div>
+  <!-- Tabler Icons, MIT. See assets/tabler-LICENSE.txt. Inline for file:// previews. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8l4 -16l3 8h4" /></symbol>
+    <symbol id="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></symbol>
+    <symbol id="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></symbol>
+    <symbol id="brand-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></symbol>
+    <symbol id="brand-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M15.079 5.999l.239 .012c1.43 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.44c-.05 .028 -.372 .158 -.497 .217a4.15 4.15 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.04 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.5 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.87 1.786 -6.92 5.286 -6.92c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z" /><path d="M14 1a1 1 0 0 1 1 1a3 3 0 0 1 -3 3a1 1 0 0 1 -1 -1a3 3 0 0 1 3 -3z" /></symbol>
+    <symbol id="brand-flutter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14l-3 -3l8 -8h6l-11 11" /><path d="M14 21l-5 -5l5 -5h5l-5 5l5 5l-5 0" /></symbol>
+    <symbol id="brand-github" viewBox="0 0 24 24" fill="currentColor"><path d="M5.315 2.1c.791 -.113 1.9 .145 3.333 .966l.272 .161l.16 .1l.397 -.083a13.3 13.3 0 0 1 4.59 -.08l.456 .08l.396 .083l.161 -.1c1.385 -.84 2.487 -1.17 3.322 -1.148l.164 .008l.147 .017l.076 .014l.05 .011l.144 .047a1 1 0 0 1 .53 .514a5.2 5.2 0 0 1 .397 2.91l-.047 .267l-.046 .196l.123 .163c.574 .795 .93 1.728 1.03 2.707l.023 .295l.007 .272c0 3.855 -1.659 5.883 -4.644 6.68l-.245 .061l-.132 .029l.014 .161l.008 .157l.004 .365l-.002 .213l-.003 3.834a1 1 0 0 1 -.883 .993l-.117 .007h-6a1 1 0 0 1 -.993 -.883l-.007 -.117v-.734c-1.818 .26 -3.03 -.424 -4.11 -1.878l-.535 -.766c-.28 -.396 -.455 -.579 -.589 -.644l-.048 -.019a1 1 0 0 1 .564 -1.918c.642 .188 1.074 .568 1.57 1.239l.538 .769c.76 1.079 1.36 1.459 2.609 1.191l.001 -.678l-.018 -.168a5.03 5.03 0 0 1 -.021 -.824l.017 -.185l.019 -.12l-.108 -.024c-2.976 -.71 -4.703 -2.573 -4.875 -6.139l-.01 -.31l-.004 -.292a5.6 5.6 0 0 1 .908 -3.051l.152 -.222l.122 -.163l-.045 -.196a5.2 5.2 0 0 1 .145 -2.642l.1 -.282l.106 -.253a1 1 0 0 1 .529 -.514l.144 -.047l.154 -.03z" /></symbol>
+    <symbol id="brand-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7a3.5 3.5 0 0 1 7 0c0 2 1.1 3.8 2 5l3 4l-1.5 -1c0 3.5 -3 6 -7 6s-7 -2.5 -7 -6l-1.5 1l3 -4c.9 -1.2 2 -3 2 -5" /><path d="M11.25 10l.75 -.5l.75 .5l-.75 .5l-.75 -.5" /></symbol>
+    <symbol id="brand-windows" viewBox="0 0 24 24" fill="currentColor"><path d="M21 13v5c0 1.57 -1.248 2.832 -2.715 2.923l-.113 .003l-.042 .018a1 1 0 0 1 -.336 .056l-.118 -.008l-4.676 -.585v-7.407zm-10 0v7.157l-5.3 -.662c-1.514 -.151 -2.7 -1.383 -2.7 -2.895v-3.6zm0 -9.158v7.158h-8v-3.6c0 -1.454 1.096 -2.648 2.505 -2.87zm10 2.058v5.1h-8v-7.409l4.717 -.589c1.759 -.145 3.283 1.189 3.283 2.898" /></symbol>
+    <symbol id="chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6l6 6" /></symbol>
+    <symbol id="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6l-6 6" /></symbol>
+    <symbol id="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
+    <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol>
+    <symbol id="device-imac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-12" /><path d="M3 13h18" /><path d="M8 21h8" /><path d="M10 17l-.5 4" /><path d="M14 17l.5 4" /></symbol>
+    <symbol id="hierarchy-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v4h-4l0 -4" /><path d="M3 17h4v4h-4l0 -4" /><path d="M17 17h4v4h-4l0 -4" /><path d="M7 17l5 -4l5 4" /><path d="M12 7l0 6" /></symbol>
+    <symbol id="menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></symbol>
+    <symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+    <symbol id="package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" /><path d="M16 5.25l-8 4.5" /></symbol>
+    <symbol id="player-play" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></symbol>
+    <symbol id="stack-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" /></symbol>
+    <symbol id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+    <symbol id="terminal-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l3 3l-3 3" /><path d="M13 15l3 0" /><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12" /></symbol>
+    <symbol id="world" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+    <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol>
+    <symbol id="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M7 10l6 0" /><path d="M10 7l0 6" /><path d="M21 21l-6 -6" /></symbol>
+  </svg>
+</body>
+</html>

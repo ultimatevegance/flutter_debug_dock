@@ -1,27 +1,19 @@
 const root = document.documentElement;
-const url = new URL(location.href);
-const chinese = url.searchParams.get('lang') === 'zh';
+const chinese = root.lang === 'zh-Hans';
 const language = document.querySelector('.language');
 
-// Only an explicit language link overrides the English page.
-if (chinese) {
-  root.lang = 'zh-Hans';
-  document.title = 'Debug Dock • Flutter 应用内调试工具';
-  document.querySelectorAll('[data-zh]').forEach(el => el.textContent = el.dataset.zh);
-  document.querySelectorAll('[data-alt]').forEach(el => el.alt = el.dataset.alt);
-  document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
-  document.querySelectorAll('[data-zh-href]').forEach(el => el.href = el.dataset.zhHref);
-  language.querySelector('span').textContent = 'EN';
-  language.lang = language.hreflang = 'en';
-  url.searchParams.delete('lang');
-} else {
-  url.searchParams.set('lang', 'zh');
-}
-language.addEventListener('click', () => {
-  url.hash = location.hash;
-  language.href = url.href;
-});
-language.href = url.href;
+// Keep the current section and query parameters when switching languages.
+const alternate = new URL(language.href);
+if (location.protocol === 'file:') alternate.pathname += 'index.html';
+alternate.search = location.search;
+const legacyChinese = alternate.searchParams.get('lang') === 'zh';
+if (alternate.searchParams.has('lang')) alternate.searchParams.delete('lang');
+alternate.hash = location.hash;
+language.href = alternate.href;
+window.addEventListener('hashchange', () => language.hash = location.hash);
+
+// Preserve links shared before the Chinese page had its own URL.
+if (legacyChinese && !chinese) location.replace(language.href);
 
 const themeButton = document.querySelector('.theme');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');

@@ -1,32 +1,47 @@
 <!doctype html>
+<!-- Generated from tool/site.html.erb. Run ruby tool/build_site.rb to update. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Debug Dock • In-app debugging for Flutter</title>
-  <meta name="description" content="Inspect network requests, compare state changes and measure widgets inside your running Flutter app. Debug Dock is free, open source and available on pub.dev.">
+  <title>Debug Dock – Flutter Debug Panel and Network Inspector</title>
+  <meta name="description" content="Inspect HTTP requests, search logs and measure widgets in your Flutter app. Add adapters to inspect Dio responses and compare Bloc, Cubit and Riverpod states.">
   <link rel="canonical" href="https://ultimatevegance.github.io/flutter_debug_dock/">
+  <link rel="alternate" hreflang="en" href="https://ultimatevegance.github.io/flutter_debug_dock/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://ultimatevegance.github.io/flutter_debug_dock/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://ultimatevegance.github.io/flutter_debug_dock/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Debug Dock">
-  <meta property="og:title" content="Debug Dock • In-app debugging for Flutter">
-  <meta property="og:description" content="Inspect requests, state changes, logs and layouts without leaving your Flutter app.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Debug Dock – Flutter Debug Panel and Network Inspector">
+  <meta property="og:description" content="Inspect HTTP requests, search logs and measure widgets in your Flutter app. Add adapters to inspect Dio responses and compare Bloc, Cubit and Riverpod states.">
   <meta property="og:url" content="https://ultimatevegance.github.io/flutter_debug_dock/">
   <meta property="og:image" content="https://ultimatevegance.github.io/flutter_debug_dock/assets/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Debug Dock open on a phone alongside its flying blue bug mascot">
+  <meta property="og:image:alt" content="Debug Dock’s Flutter debugging tools on a phone beside the blue bug mascot">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Debug Dock – Flutter Debug Panel and Network Inspector">
+  <meta name="twitter:description" content="Inspect HTTP requests, search logs and measure widgets in your Flutter app. Add adapters to inspect Dio responses and compare Bloc, Cubit and Riverpod states.">
+  <meta name="twitter:image" content="https://ultimatevegance.github.io/flutter_debug_dock/assets/share.png">
+  <meta name="twitter:image:alt" content="Debug Dock’s Flutter debugging tools on a phone beside the blue bug mascot">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareSourceCode",
       "name": "Debug Dock",
-      "description": "An in-app debugging toolkit for Flutter.",
+      "alternateName": "flutter_debug_dock",
+      "url": "https://ultimatevegance.github.io/flutter_debug_dock/",
+      "inLanguage": "en",
+      "description": "Inspect HTTP requests, search logs and measure widgets in your Flutter app. Add adapters to inspect Dio responses and compare Bloc, Cubit and Riverpod states.",
+      "image": "https://ultimatevegance.github.io/flutter_debug_dock/assets/share.png",
+      "isAccessibleForFree": true,
       "programmingLanguage": "Dart",
       "runtimePlatform": "Flutter",
       "codeRepository": "https://github.com/ultimatevegance/flutter_debug_dock",
       "license": "https://github.com/ultimatevegance/flutter_debug_dock/blob/main/LICENSE",
-      "downloadUrl": "https://pub.dev/packages/flutter_debug_dock"
+      "sameAs": "https://pub.dev/packages/flutter_debug_dock"
     }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -37,32 +52,32 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script defer src="site.js?v=3"></script>
+  <script defer src="site.js?v=4"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main" data-zh="跳到正文">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
       <a href="#top" class="brand"><img src="assets/favicon.svg" width="35" height="35" alt="">Debug Dock</a>
-      <nav id="nav" aria-label="Main" data-label="主导航">
-        <a href="#themes" data-zh="明暗对比">Themes</a>
-        <a href="#features" data-zh="功能">Features</a>
-        <a href="#start" data-zh="快速接入">Quick start</a>
-        <a href="#integrations" data-zh="扩展包">Integrations</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#themes">Themes</a>
+        <a href="#features">Features</a>
+        <a href="#start">Quick start</a>
+        <a href="#integrations">Integrations</a>
         <a href="https://pub.dev/packages/flutter_debug_dock">pub.dev <svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
       </nav>
       <div class="actions">
-        <a class="language js" href="?lang=zh" hreflang="zh-Hans" lang="zh-Hans">
+        <a class="language" href="zh/" hreflang="zh-Hans" lang="zh-Hans">
           <svg aria-hidden="true"><use href="#world"/></svg><span>中文</span>
         </a>
-        <button class="icon-button theme js" aria-label="Dark mode" data-label="深色模式" aria-pressed="false">
+        <button class="icon-button theme js" aria-label="Dark mode" aria-pressed="false">
           <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
           <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
         </button>
         <a class="github button" href="https://github.com/ultimatevegance/flutter_debug_dock" aria-label="GitHub">
           <svg aria-hidden="true"><use href="#brand-github"/></svg><span>GitHub</span>
         </a>
-        <button class="icon-button menu js" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单">
+        <button class="icon-button menu js" aria-expanded="false" aria-controls="nav" aria-label="Menu">
           <svg aria-hidden="true"><use href="#menu-2"/></svg>
         </button>
       </div>
@@ -75,14 +90,14 @@
         <div class="intro">
           <a class="badge" href="https://pub.dev/packages/flutter_debug_dock">
             <svg aria-hidden="true"><use href="#brand-flutter"/></svg>
-            <span data-zh="Flutter 开源调试工具">Open-source Flutter toolkit</span>
+            <span>Open-source Flutter debug panel</span>
           </a>
-          <h1 id="title"><span data-zh="调试 Flutter，">Debug Flutter</span><br><span data-zh="不用离开应用。">on the fly.</span></h1>
-          <p data-zh="在当前页面查看网络请求、追踪状态变化、检查布局，找出刚才出错的原因。">Inspect requests, trace state changes, and check layouts without leaving your app.</p>
+          <h1 id="title"><span>Debug Flutter</span><br><span>on the fly.</span></h1>
+          <p>Inspect HTTP requests, trace state changes, and check layouts without leaving your app.</p>
           <div class="buttons">
-            <a class="button primary" href="#start"><span data-zh="快速接入">Get started</span> <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
+            <a class="button primary" href="#start"><span>Get started</span> <svg aria-hidden="true"><use href="#arrow-right"/></svg></a>
             <a class="button secondary" href="#features" data-tour>
-              <svg aria-hidden="true"><use href="#player-play"/></svg> <span data-zh="浏览演示">Take a tour</span>
+              <svg aria-hidden="true"><use href="#player-play"/></svg> <span>Take a tour</span>
             </a>
           </div>
         </div>
@@ -94,7 +109,7 @@
           <a href="assets/screens/light/dock.webp" class="phone" data-tour>
             <picture>
               <source media="(prefers-color-scheme: dark)" srcset="assets/screens/dock.webp">
-              <img src="assets/screens/light/dock.webp" alt="Open the tour of Debug Dock’s tools on iOS" data-alt="打开 Debug Dock 的 iOS 界面导览" width="880" height="1912" fetchpriority="high">
+              <img src="assets/screens/light/dock.webp" alt="Explore the Debug Dock panel in a Flutter app on iOS" width="880" height="1912" fetchpriority="high">
             </picture>
           </a>
           <img class="mascot" src="assets/bug.webp" width="512" height="512" alt="">
@@ -107,7 +122,7 @@
 
     <div class="platforms">
       <div class="wrap">
-        <span data-zh="支持平台">Runs on</span>
+        <span>Runs on</span>
         <ul>
           <li><svg aria-hidden="true"><use href="#brand-android"/></svg>Android</li>
           <li><svg aria-hidden="true"><use href="#brand-apple"/></svg>iOS</li>
@@ -120,110 +135,110 @@
 
     <section id="themes" class="wrap section themes" aria-labelledby="themes-title">
       <div class="theme-intro">
-        <h2 id="themes-title" data-zh="浅色还是深色？">Light or dark?</h2>
-        <p data-zh="轻点调试面板上的太阳或月亮，随时切换面板外观。应用本身的主题保持不变。">Tap the sun or moon in Debug Dock to change the panel’s appearance without changing your app’s theme.</p>
-        <div class="theme-presets js" role="group" aria-label="Preview a theme" data-label="预览面板主题">
+        <h2 id="themes-title">Light or dark?</h2>
+        <p>Tap the sun or moon in Debug Dock to change the panel’s appearance without changing your app’s theme.</p>
+        <div class="theme-presets js" role="group" aria-label="Preview a theme">
           <button data-split="100" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#sun"/></svg><span data-zh="浅色">Light</span>
+            <svg aria-hidden="true"><use href="#sun"/></svg><span>Light</span>
           </button>
           <button data-split="50" aria-pressed="true">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
-            </svg><span data-zh="对比">Compare</span>
+            </svg><span>Compare</span>
           </button>
           <button data-split="0" aria-pressed="false">
-            <svg aria-hidden="true"><use href="#moon"/></svg><span data-zh="深色">Dark</span>
+            <svg aria-hidden="true"><use href="#moon"/></svg><span>Dark</span>
           </button>
         </div>
-        <p class="drag-hint js" id="drag-hint" data-zh="左右拖动分界线，对比两种外观。">Drag the divider to compare both themes.</p>
+        <p class="drag-hint js" id="drag-hint">Drag the divider to compare both themes.</p>
       </div>
       <div class="comparison">
         <div class="scene night">
-          <img loading="lazy" src="assets/screens/dock.webp" width="880" height="1912" alt="Debug Dock in dark mode" data-alt="深色调试面板">
+          <img loading="lazy" src="assets/screens/dock.webp" width="880" height="1912" alt="Debug Dock in dark mode">
         </div>
         <div class="scene day">
-          <img loading="lazy" src="assets/screens/light/dock.webp" width="880" height="1912" alt="The same tool grid in light mode" data-alt="浅色模式下的同一组调试工具">
+          <img loading="lazy" src="assets/screens/light/dock.webp" width="880" height="1912" alt="The same tool grid in light mode">
         </div>
         <span class="divider js" aria-hidden="true">
           <svg><use href="#chevron-left"/></svg><svg><use href="#chevron-right"/></svg>
         </span>
         <input class="js" type="range" min="0" max="100" value="50"
-               aria-label="Light and dark theme comparison" data-label="对比浅色和深色主题" aria-describedby="drag-hint">
+               aria-label="Light and dark theme comparison" aria-describedby="drag-hint">
       </div>
     </section>
 
     <section class="wrap section" id="features" aria-labelledby="features-title">
       <div class="section-bar">
-        <h2 id="features-title" data-zh="探索调试面板">Inside the dock</h2>
+        <h2 id="features-title">Inside Debug Dock</h2>
         <div class="controls js">
-          <button class="icon-button prev" aria-label="Previous feature" data-label="上一个功能"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
-          <button class="icon-button next" aria-label="Next feature" data-label="下一个功能"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+          <button class="icon-button prev" aria-label="Previous feature"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
+          <button class="icon-button next" aria-label="Next feature"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
         </div>
       </div>
       <div class="gallery">
-        <a href="assets/screens/light/network.webp">
-          <picture class="shot">
+        <a href="assets/screens/light/network.webp" id="network">
+          <picture class="shot network">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/network.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/network.webp" alt="HTTP status codes and response times" data-alt="HTTP 状态码和响应时间">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/network.webp" alt="HTTP requests with status codes and response times">
           </picture>
-          <h3 data-zh="网络请求">Network</h3>
-          <p data-zh="按状态码筛选请求，再比较耗时。点开出错的请求，查看请求头和 JSON 响应。">Filter by status code, compare response times, and open a failed request to see its headers and JSON.</p>
+          <h3>Network Inspector</h3>
+          <p>Filter HTTP requests by status code and compare response times. Open a failed request to see its headers and JSON response.</p>
         </a>
-        <a href="assets/screens/light/state.webp">
-          <picture class="shot">
+        <a href="assets/screens/light/state.webp" id="state">
+          <picture class="shot state">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/state.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/state.webp" alt="A timeline of Bloc, Cubit and Riverpod updates" data-alt="Bloc、Cubit 和 Riverpod 更新的时间线">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/state.webp" alt="A timeline of Bloc, Cubit and Riverpod updates">
           </picture>
-          <h3 data-zh="状态检查器">State Inspector</h3>
-          <p data-zh="通过扩展包把 Bloc、Cubit 和 Riverpod 的变化放进同一条时间线。打开一个 Bloc 事件，对比它改动的字段。">Follow Bloc, Cubit, and Riverpod updates in one timeline. Open a Bloc event to compare the fields it changed.</p>
+          <h3>State Inspector</h3>
+          <p>Use the adapters to follow Bloc, Cubit, and Riverpod updates in one timeline. Open a Bloc event to compare the fields it changed.</p>
         </a>
-        <a href="assets/screens/light/inspector.webp">
+        <a href="assets/screens/light/inspector.webp" id="inspector">
           <picture class="shot inspector">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/inspector.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/inspector.webp" alt="Measurements between two widgets on the demo screen" data-alt="示例页面中两个组件之间的距离">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/inspector.webp" alt="Measurements between two Flutter widgets on the demo screen">
           </picture>
-          <h3 data-zh="组件检查器">Widget Inspector</h3>
-          <p data-zh="轻点组件查看边界，固定参照物测量间距，再用取色器核对屏幕上的颜色。">Tap a widget to see its bounds. Pin a reference to measure spacing or use the color loupe to sample a pixel.</p>
+          <h3>Widget Inspector</h3>
+          <p>Tap a widget to see its bounds. Pin a reference to measure spacing or use the color loupe to sample a pixel.</p>
         </a>
-        <a href="assets/screens/light/response.webp">
+        <a href="assets/screens/light/response.webp" id="response">
           <picture class="shot response">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/response.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/response.webp" alt="A checkout response with PAYMENT_GATEWAY_TIMEOUT" data-alt="结算接口返回 PAYMENT_GATEWAY_TIMEOUT">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/response.webp" alt="A checkout response with PAYMENT_GATEWAY_TIMEOUT">
           </picture>
-          <h3 data-zh="检查 Dio 响应">Dio responses</h3>
-          <p data-zh="从结算失败的响应中找到超时原因，复制已过滤的 cURL 命令。Dio 扩展包还能用原客户端重发符合条件的请求。">Find the checkout timeout in the response and copy a filtered cURL command. The Dio adapter can replay eligible requests.</p>
+          <h3>Dio responses</h3>
+          <p>Find the timeout behind an HTTP 500 error and copy a filtered cURL command. The Dio adapter can replay eligible requests.</p>
         </a>
-        <a href="assets/screens/light/checkout.webp">
-          <picture class="shot">
+        <a href="assets/screens/light/checkout.webp" id="checkout">
+          <picture class="shot checkout">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/checkout.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/checkout.webp" alt="Status and error code changes in CheckoutBloc" data-alt="CheckoutBloc 中状态和错误码的变化">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/checkout.webp" alt="Status and error code changes in CheckoutBloc">
           </picture>
-          <h3 data-zh="追踪 Bloc 事件">Bloc events</h3>
-          <p data-zh="展开 PlaceOrder，只看变化的字段。订单状态从提交中变为失败，错误码显示支付超时。">Open PlaceOrder and choose Changes only. The status moves from submitting to failed, and the error code explains why.</p>
+          <h3>Bloc events</h3>
+          <p>Open PlaceOrder and choose Changes only. The status moves from submitting to failed, and the error code explains why.</p>
         </a>
-        <a href="assets/screens/light/cart.webp">
-          <picture class="shot">
+        <a href="assets/screens/light/cart.webp" id="cart">
+          <picture class="shot cart">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/cart.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/cart.webp" alt="The shipping fee drops to zero when the cart reaches the minimum" data-alt="购物车达到免邮门槛后运费降为零">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/cart.webp" alt="The shipping fee drops to zero when the cart reaches the minimum">
           </picture>
-          <h3 data-zh="对比 Riverpod 状态">Riverpod snapshots</h3>
-          <p data-zh="选择适合记录的字段，比较嵌套值。示例里添加第二件商品后，购物车金额达到免邮门槛，运费降为零。">Choose safe fields to compare across updates. In this cart, adding a second item drops the shipping fee to zero.</p>
+          <h3>Riverpod snapshots</h3>
+          <p>Choose safe fields to compare across updates. In this cart, adding a second item drops the shipping fee to zero.</p>
         </a>
-        <a href="assets/screens/light/languages.webp">
-          <picture class="shot">
+        <a href="assets/screens/light/languages.webp" id="languages">
+          <picture class="shot languages">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/languages.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/languages.webp" alt="Nine language choices in Debug Dock" data-alt="调试面板的九种语言选项">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/languages.webp" alt="Nine language choices in Debug Dock">
           </picture>
-          <h3 data-zh="九种面板语言">Nine languages</h3>
-          <p data-zh="面板默认使用英文，可独立切换语言。应用语言、日志和已捕获的请求都保持不变。">The dock starts in English. Switch languages while keeping your app’s locale, logs, and captured requests intact.</p>
+          <h3>Nine languages</h3>
+          <p>The dock starts in English. Switch languages while keeping your app’s locale, logs, and captured requests intact.</p>
         </a>
         <a href="assets/screens/light/dock.webp" id="dock">
-          <picture class="shot">
+          <picture class="shot dock">
             <source media="(prefers-color-scheme: dark)" srcset="assets/screens/dock.webp">
-            <img loading="lazy" width="880" height="1912" src="assets/screens/light/dock.webp" alt="Console and Performance tools in the dock" data-alt="调试面板中的控制台和性能工具">
+            <img loading="lazy" width="880" height="1912" src="assets/screens/light/dock.webp" alt="Console and Performance tools in the dock">
           </picture>
-          <h3 data-zh="打开调试面板">Open Debug Dock</h3>
-          <p data-zh="轻点悬浮条，打开控制台查看异常堆栈。滑动卡顿时，进入性能面板对比 UI 和光栅线程耗时。">Tap the floating bar. Open Console to read a stack trace or Performance to compare UI and raster times.</p>
+          <h3>Open Debug Dock</h3>
+          <p>Tap the floating bar. Open Console to read a stack trace or Performance to compare UI and raster times.</p>
         </a>
       </div>
     </section>
@@ -231,19 +246,19 @@
     <section id="start" class="setup" aria-labelledby="start-title">
       <div class="wrap section setup-inner">
         <div>
-          <h2 id="start-title" data-zh="快速接入">Quick start</h2>
-          <p data-zh="添加主包，用 DebugKit 包住传给 runApp 的根组件。以调试模式运行，轻点屏幕边缘的悬浮条即可打开面板。">Install the package and wrap your root widget in DebugKit. Run a debug build and tap the floating bar to open the dock.</p>
-          <p data-zh="在已有的 pubspec.yaml 配置中启用 Material 图标。面板默认仅在调试模式下运行，历史记录保存在内存中。">Enable Material icons in your existing pubspec.yaml. By default, the dock runs only in debug builds and keeps history in memory.</p>
-          <p data-zh="需要 Flutter 3.47+ 和 Dart 3.13+。暂不支持 Flutter Web。">Requires Flutter 3.47+ and Dart 3.13+. Flutter web is unsupported.</p>
-          <a class="link" href="https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example"><span data-zh="运行离线示例">Try the offline example</span><svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <h2 id="start-title">Quick start</h2>
+          <p>Install the package and wrap your root widget in DebugKit. Run a debug build and tap the floating bar to open the dock.</p>
+          <p>Enable Material icons in your existing pubspec.yaml. By default, the dock runs only in debug builds and keeps history in memory.</p>
+          <p>Requires Flutter 3.47+ and Dart 3.13+. Flutter web is unsupported.</p>
+          <a class="link" href="https://github.com/ultimatevegance/flutter_debug_dock/tree/main/example"><span>Try the offline example</span><svg aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
         </div>
         <div class="code-panel">
           <div class="snippet">
             <div class="filename">
               <svg aria-hidden="true"><use href="#terminal-2"/></svg>
-              <span data-zh="终端">Terminal</span>
-              <button class="copy js" aria-label="Copy install command" data-label="复制安装命令">
-                <span data-zh="复制">Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
+              <span>Terminal</span>
+              <button class="copy js" aria-label="Copy install command">
+                <span>Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
               </button>
             </div>
             <pre><code>flutter pub add flutter_debug_dock</code></pre>
@@ -251,8 +266,8 @@
           <div class="snippet">
             <div class="filename">
               <svg aria-hidden="true"><use href="#brand-flutter"/></svg>main.dart
-              <button class="copy js" aria-label="Copy Dart snippet" data-label="复制 Dart 代码">
-                <span data-zh="复制">Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
+              <button class="copy js" aria-label="Copy Dart snippet">
+                <span>Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
               </button>
             </div>
             <pre><code><b>import</b> <i>'package:flutter/widgets.dart'</i>;
@@ -267,8 +282,8 @@
           <div class="snippet">
             <div class="filename">
               <svg aria-hidden="true"><use href="#package"/></svg>pubspec.yaml
-              <button class="copy js" aria-label="Copy Material icons setting" data-label="复制 Material 图标配置">
-                <span data-zh="复制">Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
+              <button class="copy js" aria-label="Copy Material icons setting">
+                <span>Copy</span><svg aria-hidden="true"><use href="#copy"/></svg>
               </button>
             </div>
             <pre><code>flutter:
@@ -279,27 +294,27 @@
     </section>
 
     <section id="integrations" class="wrap section integrations" aria-labelledby="packages-title">
-      <h2 id="packages-title" data-zh="按需选择扩展包">Optional integrations</h2>
-      <p data-zh="主包可独立使用。按应用实际使用的网络和状态管理库添加扩展包。">Start with the core package. Add an adapter for the libraries your app uses.</p>
+      <h2 id="packages-title">Optional integrations</h2>
+      <p>Start with the core package. Add an adapter for the libraries your app uses.</p>
       <div class="packages">
         <a href="https://pub.dev/packages/flutter_debug_dock_dio">
           <svg aria-hidden="true"><use href="#world"/></svg>
           <h3>Dio</h3>
-          <p data-zh="检查并重发符合条件的请求。">Inspect and replay eligible requests.</p>
+          <p>Inspect responses and replay eligible requests.</p>
           <code>flutter_debug_dock_dio</code>
           <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
         </a>
         <a href="https://pub.dev/packages/flutter_debug_dock_bloc">
           <svg aria-hidden="true"><use href="#stack-2"/></svg>
           <h3>Bloc &amp; Cubit</h3>
-          <p data-zh="关联事件与状态变化。">Match events to the states they produce.</p>
+          <p>Match events to the states they produce.</p>
           <code>flutter_debug_dock_bloc</code>
           <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
         </a>
         <a href="https://pub.dev/packages/flutter_debug_dock_riverpod">
           <svg aria-hidden="true"><use href="#hierarchy-2"/></svg>
           <h3>Riverpod 3</h3>
-          <p data-zh="比较选定的 Provider 字段。">Compare selected provider values.</p>
+          <p>Compare selected provider values.</p>
           <code>flutter_debug_dock_riverpod</code>
           <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
         </a>
@@ -314,11 +329,11 @@
           </svg>
         </strong>
         <div>
-          <h2 id="stats-title" data-zh="近 30 天下载量">Downloads in the last 30 days</h2>
+          <h2 id="stats-title">Downloads in the last 30 days</h2>
           <code>flutter_debug_dock</code>
         </div>
         <span class="link">
-          <span data-zh="在 pub.dev 查看统计">View stats on pub.dev</span>
+          <span>View stats on pub.dev</span>
           <svg aria-hidden="true"><use href="#arrow-up-right"/></svg>
         </span>
       </a>
@@ -329,18 +344,18 @@
     <div class="wrap">
       <div class="credit">
         <a href="#top" class="brand"><img src="assets/favicon.svg" width="28" height="28" alt="">Debug Dock</a>
-        <a href="https://github.com/ultimatevegance"><span data-zh="作者">by</span> @ultimatevegance</a>
+        <a href="https://github.com/ultimatevegance"><span>by</span> @ultimatevegance</a>
       </div>
-      <a href="https://github.com/ultimatevegance/flutter_debug_dock#readme" data-zh-href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/README.zh-CN.md" data-zh="文档">Documentation</a>
-      <a href="https://github.com/ultimatevegance/flutter_debug_dock/issues" data-zh="反馈问题">Issues</a>
-      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/CONTRIBUTING.md" data-zh="参与贡献">Contribute</a>
-      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/LICENSE" data-zh="MIT 许可证">MIT license</a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock#readme">Documentation</a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/issues">Issues</a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/ultimatevegance/flutter_debug_dock/blob/main/LICENSE">MIT license</a>
     </div>
   </footer>
 
   <dialog aria-labelledby="slide-name" aria-describedby="slide-description">
     <div class="viewer">
-      <button class="icon-button close" aria-label="Close tour" data-label="关闭导览" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+      <button class="icon-button close" aria-label="Close tour" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
       <img class="slide" width="880" height="1912" alt="">
       <div class="caption">
         <div aria-live="polite" aria-atomic="true">
@@ -349,9 +364,9 @@
           <p id="slide-description"></p>
         </div>
         <div class="controls">
-          <button class="icon-button prev" aria-label="Previous screenshot" data-label="上一张截图"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
-          <button class="icon-button next" aria-label="Next screenshot" data-label="下一张截图"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
-          <a class="icon-button full" href="assets/screens/dock.webp" target="_blank" rel="noopener" aria-label="Open full screenshot in a new tab" data-label="在新标签中查看原图"><svg aria-hidden="true"><use href="#zoom-in"/></svg></a>
+          <button class="icon-button prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#chevron-left"/></svg></button>
+          <button class="icon-button next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#chevron-right"/></svg></button>
+          <a class="icon-button full" href="assets/screens/dock.webp" target="_blank" rel="noopener" aria-label="Open full screenshot in a new tab"><svg aria-hidden="true"><use href="#zoom-in"/></svg></a>
         </div>
       </div>
     </div>
