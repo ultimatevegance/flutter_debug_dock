@@ -473,6 +473,40 @@ class DockLocalizationsFr extends DockLocalizations {
   String get rawCopied => 'Données brutes copiées';
 
   @override
+  String get searchJson => 'Rechercher une clé ou une valeur…';
+
+  @override
+  String get previousJsonMatch => 'Résultat précédent';
+
+  @override
+  String get nextJsonMatch => 'Résultat suivant';
+
+  @override
+  String get noJsonMatches => 'Aucun résultat';
+
+  @override
+  String get expandAllJson => 'Tout déplier';
+
+  @override
+  String get collapseAllJson => 'Tout replier';
+
+  @override
+  String get copyJsonKey => 'Copier la clé';
+
+  @override
+  String get copyJsonPath => 'Copier le chemin';
+
+  @override
+  String get jsonKeyCopied => 'Clé copiée';
+
+  @override
+  String get jsonPathCopied => 'Chemin copié';
+
+  @override
+  String get jsonCopyUnavailable =>
+      'Impossible de copier cette valeur au format JSON. Utilisez « Copier le brut ».';
+
+  @override
   String get noNetworkMatches => 'Aucune requête correspondante';
 
   @override

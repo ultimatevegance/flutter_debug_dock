@@ -16,7 +16,8 @@ where you left off.
 
 ## What can you check?
 
-- **HTTP requests.** Filter by status and inspect headers and JSON bodies.
+- **HTTP requests.** Filter by status, inspect headers and search JSON keys
+  or values in request and response bodies. Long-press a field to copy its path.
   With the Dio adapter, you can replay eligible requests on the same client.
 - **State changes.** Trace an event to the state it produced. Compare selected
   fields in Bloc, Cubit and Riverpod, including nested values.
@@ -44,7 +45,9 @@ flutter run
 
 1. Tap **POST 500 Error** to simulate a failed checkout.
 1. Tap **Open Dock** → **Network** and select `/api/v1/checkout`.
-1. Open **Response** to find `PAYMENT_GATEWAY_TIMEOUT` and `retryable: true`.
+1. Open **Response** and search for `timeout`. Tap the highlighted value to
+   copy `PAYMENT_GATEWAY_TIMEOUT`. The next field, `retryable: true`, tells
+   you the checkout can be retried.
 
 Tap the globe in the app bar to try another language. The demo updates both
 the page and the dock while keeping your requests and logs.

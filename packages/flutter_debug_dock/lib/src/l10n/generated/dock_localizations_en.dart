@@ -492,6 +492,40 @@ class DockLocalizationsEn extends DockLocalizations {
   String get rawCopied => 'Raw payload copied';
 
   @override
+  String get searchJson => 'Search keys or values…';
+
+  @override
+  String get previousJsonMatch => 'Previous match';
+
+  @override
+  String get nextJsonMatch => 'Next match';
+
+  @override
+  String get noJsonMatches => 'No matches';
+
+  @override
+  String get expandAllJson => 'Expand all';
+
+  @override
+  String get collapseAllJson => 'Collapse all';
+
+  @override
+  String get copyJsonKey => 'Copy key';
+
+  @override
+  String get copyJsonPath => 'Copy path';
+
+  @override
+  String get jsonKeyCopied => 'Key copied';
+
+  @override
+  String get jsonPathCopied => 'Path copied';
+
+  @override
+  String get jsonCopyUnavailable =>
+      'Cannot copy this value as JSON. Use Copy Raw.';
+
+  @override
   String get noNetworkMatches => 'No matching requests';
 
   @override

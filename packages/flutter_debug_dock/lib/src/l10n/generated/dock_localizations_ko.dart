@@ -471,6 +471,39 @@ class DockLocalizationsKo extends DockLocalizations {
   String get rawCopied => '원본 데이터 복사됨';
 
   @override
+  String get searchJson => '키 또는 값 검색…';
+
+  @override
+  String get previousJsonMatch => '이전 검색 결과';
+
+  @override
+  String get nextJsonMatch => '다음 검색 결과';
+
+  @override
+  String get noJsonMatches => '검색 결과 없음';
+
+  @override
+  String get expandAllJson => '모두 펼치기';
+
+  @override
+  String get collapseAllJson => '모두 접기';
+
+  @override
+  String get copyJsonKey => '키 복사';
+
+  @override
+  String get copyJsonPath => '경로 복사';
+
+  @override
+  String get jsonKeyCopied => '키 복사됨';
+
+  @override
+  String get jsonPathCopied => '경로 복사됨';
+
+  @override
+  String get jsonCopyUnavailable => '이 값을 JSON으로 복사할 수 없습니다. ‘원문 복사’를 사용하세요.';
+
+  @override
   String get noNetworkMatches => '일치하는 요청이 없습니다';
 
   @override

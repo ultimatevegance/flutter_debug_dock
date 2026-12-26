@@ -471,6 +471,39 @@ class DockLocalizationsJa extends DockLocalizations {
   String get rawCopied => '元のデータをコピーしました';
 
   @override
+  String get searchJson => 'キーまたは値を検索…';
+
+  @override
+  String get previousJsonMatch => '前の一致項目';
+
+  @override
+  String get nextJsonMatch => '次の一致項目';
+
+  @override
+  String get noJsonMatches => '一致する項目なし';
+
+  @override
+  String get expandAllJson => 'すべて展開';
+
+  @override
+  String get collapseAllJson => 'すべて折りたたむ';
+
+  @override
+  String get copyJsonKey => 'キーをコピー';
+
+  @override
+  String get copyJsonPath => 'パスをコピー';
+
+  @override
+  String get jsonKeyCopied => 'キーをコピーしました';
+
+  @override
+  String get jsonPathCopied => 'パスをコピーしました';
+
+  @override
+  String get jsonCopyUnavailable => 'この値は JSON としてコピーできません。「原文をコピー」を使用してください。';
+
+  @override
   String get noNetworkMatches => '一致するリクエストがありません';
 
   @override

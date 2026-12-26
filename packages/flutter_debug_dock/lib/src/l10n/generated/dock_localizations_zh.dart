@@ -471,6 +471,39 @@ class DockLocalizationsZh extends DockLocalizations {
   String get rawCopied => '原始内容已复制';
 
   @override
+  String get searchJson => '搜索键或值…';
+
+  @override
+  String get previousJsonMatch => '上一个匹配项';
+
+  @override
+  String get nextJsonMatch => '下一个匹配项';
+
+  @override
+  String get noJsonMatches => '无匹配项';
+
+  @override
+  String get expandAllJson => '全部展开';
+
+  @override
+  String get collapseAllJson => '全部折叠';
+
+  @override
+  String get copyJsonKey => '复制键';
+
+  @override
+  String get copyJsonPath => '复制路径';
+
+  @override
+  String get jsonKeyCopied => '键已复制';
+
+  @override
+  String get jsonPathCopied => '路径已复制';
+
+  @override
+  String get jsonCopyUnavailable => '无法将该值复制为 JSON，请使用「复制原文」。';
+
+  @override
   String get noNetworkMatches => '没有匹配的请求';
 
   @override
@@ -1484,6 +1517,39 @@ class DockLocalizationsZhHant extends DockLocalizationsZh {
 
   @override
   String get rawCopied => '原始內容已複製';
+
+  @override
+  String get searchJson => '搜尋鍵或值…';
+
+  @override
+  String get previousJsonMatch => '上一個相符項目';
+
+  @override
+  String get nextJsonMatch => '下一個相符項目';
+
+  @override
+  String get noJsonMatches => '沒有相符項目';
+
+  @override
+  String get expandAllJson => '全部展開';
+
+  @override
+  String get collapseAllJson => '全部收合';
+
+  @override
+  String get copyJsonKey => '複製鍵';
+
+  @override
+  String get copyJsonPath => '複製路徑';
+
+  @override
+  String get jsonKeyCopied => '鍵已複製';
+
+  @override
+  String get jsonPathCopied => '路徑已複製';
+
+  @override
+  String get jsonCopyUnavailable => '無法將此值複製為 JSON，請使用「複製原文」。';
 
   @override
   String get noNetworkMatches => '找不到符合的請求';

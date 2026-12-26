@@ -1,3 +1,9 @@
+## 0.2.1
+
+- Search JSON keys and values in Network’s Request and Response tabs. Step through highlighted matches, including those inside collapsed objects and arrays. Clear the search to restore your folds.
+- Expand or collapse the entire JSON tree. Tap a value to copy it, or long-press (right-click on desktop) to copy a value, key or path such as `items[0].id`.
+- Search and copy use the same filtered preview as Copy Raw. The new controls are available in all nine dock languages.
+
 ## 0.2.0
 
 - Inspect Bloc, Cubit and Riverpod activity in one read-only timeline with the optional `flutter_debug_dock_bloc` and `flutter_debug_dock_riverpod` observers.

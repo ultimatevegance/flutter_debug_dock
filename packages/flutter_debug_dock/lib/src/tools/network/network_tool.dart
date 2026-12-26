@@ -16,11 +16,11 @@ import '../../theme/hero_tokens.dart';
 import '../../ui/confirm_action.dart';
 import '../../ui/hero_button.dart';
 import '../../ui/hero_chip.dart';
-import '../../ui/hero_json_tree.dart';
 import '../../ui/hero_search_field.dart';
 import '../../ui/hero_surface.dart';
 import '../../ui/hero_tabs.dart';
 import '../../ui/hero_toast.dart';
+import 'network_json_view.dart';
 
 /// Diagnostic sheet panel for inspecting HTTP traffic, JSON payloads, cURL
 /// commands, and request replay.
@@ -178,12 +178,6 @@ class _NetworkPanelState extends State<_NetworkPanel> {
             ),
             onReplay: () => _replayRecord(selectedRecord),
             onCopyText: _copyText,
-            onJsonLeafCopied: (_) {
-              widget.controller.showToast(
-                context.dockL10n.valueCopied,
-                tone: HeroToastTone.success,
-              );
-            },
           );
         }
 
@@ -592,7 +586,6 @@ class _NetworkDetailView extends StatelessWidget {
     required this.onCopyCurl,
     required this.onReplay,
     required this.onCopyText,
-    required this.onJsonLeafCopied,
   });
 
   final HttpTransactionRecord record;
@@ -603,7 +596,6 @@ class _NetworkDetailView extends StatelessWidget {
   final VoidCallback onCopyCurl;
   final VoidCallback onReplay;
   final Future<void> Function(String text, String toastMessage) onCopyText;
-  final ValueChanged<String> onJsonLeafCopied;
 
   @override
   Widget build(BuildContext context) {
@@ -658,12 +650,7 @@ class _NetworkDetailView extends StatelessWidget {
                   }),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: KeyedSubtree(
-                  key: ValueKey(activeTab),
-                  child: _buildTab(context),
-                ),
-              ),
+              KeyedSubtree(key: ValueKey(activeTab), child: _buildTab(context)),
             ],
           ),
         ),
@@ -769,13 +756,11 @@ class _NetworkDetailView extends StatelessWidget {
   }
 
   Widget _buildTab(BuildContext context) => switch (activeTab) {
-    _NetworkDetailTab.overview => _OverviewTab(
-      record: record,
-      onCopyText: onCopyText,
+    _NetworkDetailTab.overview => SliverToBoxAdapter(
+      child: _OverviewTab(record: record, onCopyText: onCopyText),
     ),
-    _NetworkDetailTab.headers => _HeadersTab(
-      record: record,
-      onCopyText: onCopyText,
+    _NetworkDetailTab.headers => SliverToBoxAdapter(
+      child: _HeadersTab(record: record, onCopyText: onCopyText),
     ),
     _NetworkDetailTab.request => _PayloadTab(
       title: context.dockL10n.requestBody,
@@ -783,7 +768,6 @@ class _NetworkDetailView extends StatelessWidget {
       body: record.requestBody,
       byteCount: record.requestSizeBytes,
       onCopyText: onCopyText,
-      onJsonLeafCopied: onJsonLeafCopied,
     ),
     _NetworkDetailTab.response => _PayloadTab(
       title: context.dockL10n.responseBody,
@@ -791,7 +775,6 @@ class _NetworkDetailView extends StatelessWidget {
       body: record.responseBody,
       byteCount: record.responseSizeBytes,
       onCopyText: onCopyText,
-      onJsonLeafCopied: onJsonLeafCopied,
     ),
   };
 }
@@ -1165,139 +1148,141 @@ class _HeadersCard extends StatelessWidget {
   }
 }
 
-class _PayloadTab extends StatelessWidget {
-  const _PayloadTab({
+class _PayloadTab extends StatefulWidget {
+  _PayloadTab({
     required this.title,
     required this.emptyLabel,
     required this.body,
     required this.byteCount,
     required this.onCopyText,
-    required this.onJsonLeafCopied,
-  });
+  }) : super(key: ValueKey(body));
 
   final String title;
   final String emptyLabel;
   final String? body;
   final int byteCount;
   final Future<void> Function(String text, String toastMessage) onCopyText;
-  final ValueChanged<String> onJsonLeafCopied;
+
+  @override
+  State<_PayloadTab> createState() => _PayloadTabState();
+}
+
+class _PayloadTabState extends State<_PayloadTab> {
+  // The tab is keyed by its filtered body. Unrelated traffic must not reparse
+  // this preview or reset its search and folds.
+  late final _decoded = _tryParseJson(widget.body ?? '');
 
   @override
   Widget build(BuildContext context) {
     final theme = HeroThemeScope.of(context);
     final colors = theme.colors;
-    final raw = body;
+    final raw = widget.body;
 
     if (raw == null || raw.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(HeroTokens.space5),
-          child: HeroCard(
-            backgroundColor: colors.content2,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Icon(
-                  Icons.data_object_rounded,
-                  size: 26,
-                  color: colors.foregroundSubtle,
-                ),
-                const SizedBox(height: HeroTokens.space2),
-                Text(emptyLabel, style: theme.bodyMd),
-              ],
+      return SliverToBoxAdapter(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(HeroTokens.space5),
+            child: HeroCard(
+              backgroundColor: colors.content2,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Icon(
+                    Icons.data_object_rounded,
+                    size: 26,
+                    color: colors.foregroundSubtle,
+                  ),
+                  const SizedBox(height: HeroTokens.space2),
+                  Text(widget.emptyLabel, style: theme.bodyMd),
+                ],
+              ),
             ),
           ),
         ),
       );
     }
 
-    final decodedJson = _tryParseJson(raw);
+    final decodedJson = _decoded;
     final isJson = decodedJson != null;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            HeroTokens.space3,
-            HeroTokens.space2,
-            HeroTokens.space3,
-            0,
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(
+        HeroTokens.space3,
+        HeroTokens.space2,
+        HeroTokens.space3,
+        0,
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: <Widget>[
+                Text(
+                  widget.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.titleSm,
+                ),
+                HeroChip(
+                  label: isJson ? 'JSON' : context.dockL10n.textFormat,
+                  tone: isJson ? HeroChipTone.primary : HeroChipTone.neutral,
+                  compact: true,
+                ),
+                Text(
+                  _formatBytes(
+                    widget.byteCount > 0 ? widget.byteCount : raw.length,
+                  ),
+                  style: HeroTokens.monoStyle(
+                    fontSize: 11,
+                    color: colors.foregroundMuted,
+                  ),
+                ),
+              ],
+            ),
           ),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.titleSm,
-                    ),
-                    HeroChip(
-                      label: isJson ? 'JSON' : context.dockL10n.textFormat,
-                      tone: isJson
-                          ? HeroChipTone.primary
-                          : HeroChipTone.neutral,
-                      compact: true,
-                    ),
-                    Text(
-                      _formatBytes(byteCount > 0 ? byteCount : raw.length),
-                      style: HeroTokens.monoStyle(
-                        fontSize: 11,
-                        color: colors.foregroundMuted,
-                      ),
-                    ),
-                  ],
+          const SizedBox(width: HeroTokens.space2),
+          HeroButton(
+            label: context.dockL10n.copyRaw,
+            icon: Icons.copy_rounded,
+            size: HeroButtonSize.sm,
+            variant: HeroButtonVariant.flat,
+            onPressed: () => widget.onCopyText(raw, context.dockL10n.rawCopied),
+          ),
+        ],
+      ),
+    );
+    if (isJson) {
+      return NetworkJsonView(
+        data: decodedJson,
+        header: header,
+        onCopyText: widget.onCopyText,
+      );
+    }
+    return SliverToBoxAdapter(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          header,
+          Padding(
+            padding: const EdgeInsets.all(HeroTokens.space3),
+            child: HeroCard(
+              backgroundColor: colors.content2,
+              child: Text(
+                raw,
+                style: HeroTokens.monoStyle(
+                  fontSize: 12,
+                  color: colors.foreground,
+                  height: 1.45,
                 ),
               ),
-              const SizedBox(width: HeroTokens.space2),
-              HeroButton(
-                label: context.dockL10n.copyRaw,
-                icon: Icons.copy_rounded,
-                size: HeroButtonSize.sm,
-                variant: HeroButtonVariant.flat,
-                onPressed: () => onCopyText(raw, context.dockL10n.rawCopied),
-              ),
-            ],
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(HeroTokens.space3),
-          child: HeroCard(
-            backgroundColor: colors.content2,
-            child: isJson
-                ? LayoutBuilder(
-                    builder: (context, constraints) {
-                      return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minWidth: constraints.maxWidth,
-                          ),
-                          child: HeroJsonTree(
-                            data: decodedJson,
-                            onCopied: onJsonLeafCopied,
-                          ),
-                        ),
-                      );
-                    },
-                  )
-                : Text(
-                    raw,
-                    style: HeroTokens.monoStyle(
-                      fontSize: 12,
-                      color: colors.foreground,
-                      height: 1.45,
-                    ),
-                  ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

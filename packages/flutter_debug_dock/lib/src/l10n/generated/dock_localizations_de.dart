@@ -474,6 +474,40 @@ class DockLocalizationsDe extends DockLocalizations {
   String get rawCopied => 'Rohdaten kopiert';
 
   @override
+  String get searchJson => 'Schlüssel oder Werte suchen…';
+
+  @override
+  String get previousJsonMatch => 'Vorheriger Treffer';
+
+  @override
+  String get nextJsonMatch => 'Nächster Treffer';
+
+  @override
+  String get noJsonMatches => 'Keine Treffer';
+
+  @override
+  String get expandAllJson => 'Alle aufklappen';
+
+  @override
+  String get collapseAllJson => 'Alle zuklappen';
+
+  @override
+  String get copyJsonKey => 'Schlüssel kopieren';
+
+  @override
+  String get copyJsonPath => 'Pfad kopieren';
+
+  @override
+  String get jsonKeyCopied => 'Schlüssel kopiert';
+
+  @override
+  String get jsonPathCopied => 'Pfad kopiert';
+
+  @override
+  String get jsonCopyUnavailable =>
+      'Dieser Wert lässt sich nicht als JSON kopieren. Verwende „Rohdaten kopieren“.';
+
+  @override
   String get noNetworkMatches => 'Keine passenden Anfragen';
 
   @override

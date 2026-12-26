@@ -970,6 +970,72 @@ abstract class DockLocalizations {
   /// **'Raw payload copied'**
   String get rawCopied;
 
+  /// No description provided for @searchJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Search keys or values…'**
+  String get searchJson;
+
+  /// No description provided for @previousJsonMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get previousJsonMatch;
+
+  /// No description provided for @nextJsonMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get nextJsonMatch;
+
+  /// No description provided for @noJsonMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noJsonMatches;
+
+  /// No description provided for @expandAllJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand all'**
+  String get expandAllJson;
+
+  /// No description provided for @collapseAllJson.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse all'**
+  String get collapseAllJson;
+
+  /// No description provided for @copyJsonKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy key'**
+  String get copyJsonKey;
+
+  /// No description provided for @copyJsonPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy path'**
+  String get copyJsonPath;
+
+  /// No description provided for @jsonKeyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Key copied'**
+  String get jsonKeyCopied;
+
+  /// No description provided for @jsonPathCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Path copied'**
+  String get jsonPathCopied;
+
+  /// No description provided for @jsonCopyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot copy this value as JSON. Use Copy Raw.'**
+  String get jsonCopyUnavailable;
+
   /// No description provided for @noNetworkMatches.
   ///
   /// In en, this message translates to:

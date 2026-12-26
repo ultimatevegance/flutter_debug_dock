@@ -63,6 +63,12 @@ By default, Debug Dock observes new `dart:io` HTTP clients created while the doc
 
 For Dio, add [flutter_debug_dock_dio](https://pub.dev/packages/flutter_debug_dock_dio) to the client your app uses. Set `enableHttpOverrides: false` on `DebugKit` to avoid collecting the same request twice.
 
+## Find a JSON field
+
+Open **Network**, select a request and choose **Request** or **Response**. In a JSON object or array, search for a key or value. The arrows move between matches, including those inside collapsed branches. Clear the search to restore the branches you had open.
+
+Tap a value to copy it. Long-press or right-click a field to copy its key, value or path. For example, `items[0].id` identifies the first item's `id`. Array elements have an index instead of a key. **Copy Raw** copies the full filtered preview, even during a search.
+
 ## Inspect state changes
 
 Use **State Inspector** to follow one instance through creation, changes,

@@ -474,6 +474,40 @@ class DockLocalizationsPt extends DockLocalizations {
   String get rawCopied => 'Dados originais copiados';
 
   @override
+  String get searchJson => 'Buscar chaves ou valores…';
+
+  @override
+  String get previousJsonMatch => 'Resultado anterior';
+
+  @override
+  String get nextJsonMatch => 'Próximo resultado';
+
+  @override
+  String get noJsonMatches => 'Nenhum resultado';
+
+  @override
+  String get expandAllJson => 'Expandir tudo';
+
+  @override
+  String get collapseAllJson => 'Recolher tudo';
+
+  @override
+  String get copyJsonKey => 'Copiar chave';
+
+  @override
+  String get copyJsonPath => 'Copiar caminho';
+
+  @override
+  String get jsonKeyCopied => 'Chave copiada';
+
+  @override
+  String get jsonPathCopied => 'Caminho copiado';
+
+  @override
+  String get jsonCopyUnavailable =>
+      'Não é possível copiar este valor como JSON. Use “Copiar original”.';
+
+  @override
   String get noNetworkMatches => 'Nenhuma requisição correspondente';
 
   @override

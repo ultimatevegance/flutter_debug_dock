@@ -36,7 +36,7 @@ specific fields. The adapters also work independently. See the smaller
 
 ## More things to try
 
-1. Tap **GET 200 JSON**, **Slow 320ms** and **POST 500 Error**. Open **Open Dock → Network** and inspect the checkout response.
+1. Tap **GET 200 JSON**, **Slow 320ms** and **POST 500 Error**. Open **Open Dock → Network** to compare the requests. Select `/api/v1/profile` → **Response** and search for `network`. Long-press the matching array element and choose **Copy path** to copy `permissions[1]`.
 2. Tap **Emit Console Logs**, then open **Console**. Filter by severity and expand the stack trace.
 3. Open **Widget Inspector**, tap a color swatch and pin a reference to measure a gap. Try **Color Loupe** on the same swatch.
 
